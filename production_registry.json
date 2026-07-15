@@ -520,6 +520,46 @@
       "acceptance": "Keyboard navigation, room clear gating, Boss entry, settlement payload, and required regressions pass for a P0 playable skeleton. Save, performance soak, Playtest scoring, final art, and full reward choice UX are not claimed.",
       "last_updated": "2026-07-15",
       "notes": "Report: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md. P0 Gate remains incomplete until Save Core, Performance P0, and Playtest/gate scoring pass."
+    },
+    {
+      "requirement_id": "REQ-P0-SAVE-001",
+      "task_id": "TASK-P0-SAVE-001",
+      "phase": "P0",
+      "system": "save",
+      "title": "P0 local session save/load core",
+      "design_section": "main_spec:23.3; data_spec:15; testing:9.3",
+      "data_ids": [
+        "save_p0_session_schema"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [
+        "res://core/save/save_manager.gd",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://data/schemas/p0_session_save.schema.json",
+        "res://tests/save/test_save_core.gd",
+        "res://tools/run_save_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn"
+      ],
+      "test_ids": [
+        "TEST-SAVE-EMPTY-001",
+        "TEST-SAVE-WRITE-002",
+        "TEST-SAVE-READ-003",
+        "TEST-SAVE-ATOMIC-004",
+        "TEST-SAVE-CORRUPT-005",
+        "TEST-SAVE-SESSION-006",
+        "TEST-SAVE-BOOTSTRAP-007"
+      ],
+      "dependencies": [
+        "TASK-P0-SESSION-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Local P0 session save/load core, schema record, atomic temp promotion with backup, corrupt active save recovery, runtime session restore, and required regressions pass. Cloud sync, accounts, release migration framework, save UI, performance soak, and Playtest scoring are not claimed.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md. P0 Gate remains incomplete until Performance P0 and Playtest/gate scoring pass."
     }
   ]
 }

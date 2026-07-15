@@ -6,6 +6,7 @@ signal session_settled(settlement: Dictionary)
 const DungeonGeneratorScript := preload("res://gameplay/dungeon/dungeon_generator.gd")
 const CombatRoomScene := preload("res://gameplay/rooms/SingleCombatRoom.tscn")
 const BossRoomScene := preload("res://gameplay/bosses/TutorialBossRoom.tscn")
+const SaveManagerScript := preload("res://core/save/save_manager.gd")
 
 const CELL_SIZE := Vector2(72, 56)
 const MAP_ORIGIN := Vector2(-160, -220)
@@ -20,6 +21,9 @@ var visited_node_ids: Array[String] = []
 var cleared_node_ids: Array[String] = []
 var settlement_payload: Dictionary = {}
 var session_state := "exploring"
+var save_manager: RefCounted
+var save_path := "user://p0_session_save.json"
+var autosave_enabled := true
 var map_layer: Node2D
 var room_layer: Node2D
 var status_label: Label
@@ -27,6 +31,7 @@ var status_label: Label
 
 func _ready() -> void:
 	generator = DungeonGeneratorScript.new()
+	save_manager = SaveManagerScript.new()
 	start_run(run_seed)
 
 
@@ -40,6 +45,8 @@ func start_run(seed: String) -> void:
 	session_state = "exploring"
 	_build_runtime_nodes()
 	_refresh_room()
+	if autosave_enabled:
+		save_current_session()
 
 
 func move_to_node(node_id: String) -> bool:
@@ -51,6 +58,8 @@ func move_to_node(node_id: String) -> bool:
 	if not visited_node_ids.has(current_node_id):
 		visited_node_ids.append(current_node_id)
 	_refresh_room()
+	if autosave_enabled:
+		save_current_session()
 	return true
 
 
@@ -79,6 +88,8 @@ func confirm_current_room() -> bool:
 				active_room.clear_alive_enemies_with_player_attack(3)
 				_mark_current_node_cleared()
 				_refresh_status_label()
+				if autosave_enabled:
+					save_current_session()
 				return true
 		"BOSS":
 			if active_room != null and active_room.has_method("force_defeat_for_test"):
@@ -87,6 +98,8 @@ func confirm_current_room() -> bool:
 		_:
 			_mark_current_node_cleared()
 			_refresh_status_label()
+			if autosave_enabled:
+				save_current_session()
 			return true
 	return false
 
@@ -118,10 +131,31 @@ func get_session_summary() -> Dictionary:
 		"state": session_state,
 		"current_node_id": current_node_id,
 		"current_type": get_current_node().get("type", ""),
+		"visited_node_ids": visited_node_ids.duplicate(),
+		"cleared_node_ids": cleared_node_ids.duplicate(),
 		"visited_count": visited_node_ids.size(),
 		"cleared_count": cleared_node_ids.size(),
 		"settlement": settlement_payload,
 	}
+
+
+func set_save_path(path: String) -> void:
+	save_path = path
+
+
+func save_current_session() -> Dictionary:
+	if save_manager == null:
+		save_manager = SaveManagerScript.new()
+	return save_manager.save_session(get_session_summary(), save_path)
+
+
+func load_saved_session() -> Dictionary:
+	if save_manager == null:
+		save_manager = SaveManagerScript.new()
+	var result: Dictionary = save_manager.load_session(save_path)
+	if result.get("status", "") in ["PASS", "RECOVERED"]:
+		_apply_session_summary(result.get("payload", {}).get("session", {}))
+	return result
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -247,7 +281,31 @@ func _on_boss_defeated(settlement: Dictionary) -> void:
 	settlement_payload = settlement
 	session_state = "settlement"
 	_refresh_status_label()
+	if autosave_enabled:
+		save_current_session()
 	session_settled.emit(settlement_payload)
+
+
+func _apply_session_summary(summary: Dictionary) -> void:
+	var was_autosave_enabled := autosave_enabled
+	autosave_enabled = false
+	start_run(str(summary.get("seed", run_seed)))
+	current_node_id = str(summary.get("current_node_id", current_node_id))
+	visited_node_ids = _string_array(summary.get("visited_node_ids", [current_node_id]))
+	cleared_node_ids = _string_array(summary.get("cleared_node_ids", []))
+	settlement_payload = summary.get("settlement", {})
+	session_state = str(summary.get("state", "exploring"))
+	_refresh_room()
+	_refresh_status_label()
+	autosave_enabled = was_autosave_enabled
+
+
+func _string_array(value: Variant) -> Array[String]:
+	var result: Array[String] = []
+	if value is Array:
+		for item in value:
+			result.append(str(item))
+	return result
 
 
 func _make_placeholder_room(node_type: String) -> Node2D:

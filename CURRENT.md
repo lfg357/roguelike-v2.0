@@ -18,17 +18,17 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: P0_SESSION_READY_SAVE_BLOCKED
+project_state: P0_SAVE_READY_PERFORMANCE_BLOCKED
 current_phase: P0
-current_subphase: P0_SAVE_CORE_NEXT
+current_subphase: P0_PERFORMANCE_NEXT
 phase_gate: P0_GATE_BLOCKED
-current_task_id: TASK-P0-SAVE-001
+current_task_id: TASK-P0-PERFORMANCE-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: true
 project_godot_exists: true
 production_registry_exists: true
-save_compatibility_required: false
+save_compatibility_required: true
 ```
 
 ## 1. 启动读取顺序
@@ -60,38 +60,38 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-SAVE-001
-objective: Implement the minimal P0 save/load core required after the playable session skeleton.
+task_id: TASK-P0-PERFORMANCE-001
+objective: Implement the minimal P0 performance smoke/soak runner and metrics report after Save Core.
 requirement_ids:
-  - REQ-P0-SAVE-001
+  - REQ-P0-PERFORMANCE-001
 allowed_scope:
-  - save_data_schema
-  - save_write_read_core
-  - session_summary_persistence
-  - save_core_tests
+  - performance_smoke_runner
+  - p0_runtime_metrics_capture
+  - performance_report
+  - impacted_regression_tests
   - update_production_registry
   - update_current
 forbidden_scope:
-  - cloud_save_or_accounts
-  - migration_framework_beyond_p0_schema
-  - performance_soak
+  - gameplay_balance_changes
+  - save_schema_changes
+  - full_release_optimization
   - playtest_gate_scoring
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
   - mark_unrun_tests_as_passed
 required_outputs:
-  - save/load core implementation
-  - SUITE-SAVE-CORE report
+  - performance smoke/soak runner
+  - SUITE-PERFORMANCE-P0 report
   - registry/current consistency update
 required_test_suites:
-  - SUITE-SAVE-CORE
+  - SUITE-PERFORMANCE-P0
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_SAVE_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_PERFORMANCE_001_CONTRACT
 acceptance:
   - Must not mark P0 Gate passed.
-  - Must actually run SUITE-SAVE-CORE and impacted regressions.
+  - Must actually run SUITE-PERFORMANCE-P0 and impacted regressions.
   - Must save test evidence and clearly distinguish PASS, FAIL, BLOCKED, SKIPPED, and NOT_RUN.
-rollback: Revert TASK-P0-SESSION-001 commit to return to P0_GATE_BLOCKED QA handoff.
+rollback: Revert TASK-P0-SAVE-001 commit to return to P0_SESSION_READY_SAVE_BLOCKED handoff.
 ```
 
 ## 4. 从零开发任务队列
@@ -175,6 +175,11 @@ completed:
       - REQ-P0-SESSION-001
     summary: Added P0 playable session skeleton: keyboard dungeon navigation, room clear gating, Boss entry, settlement payload, Session test runner, and impacted regression coverage.
     completed_at: 2026-07-15
+  - task_id: TASK-P0-SAVE-001
+    requirement_ids:
+      - REQ-P0-SAVE-001
+    summary: Added P0 local session save/load core, P0 session save schema record, atomic temp promotion with backup, corrupt active save recovery, runtime session restore, and SUITE-SAVE-CORE coverage.
+    completed_at: 2026-07-15
 partial:
   - task_id: TASK-P0-QA-001
     requirement_ids:
@@ -183,12 +188,12 @@ partial:
     partial_at: 2026-07-15
 blocked:
   - task_id: TASK-P0-QA-001
-    reason: P0 Gate cannot pass until SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, and Playtest/gate scoring exist and pass.
+    reason: P0 Gate cannot pass until SUITE-PERFORMANCE-P0 and Playtest/gate scoring exist and pass.
     blocked_at: 2026-07-15
 next_tasks:
-  - task_id: TASK-P0-SAVE-001
+  - task_id: TASK-P0-PERFORMANCE-001
     status: NEXT
-    note: Implement minimal save/load core next; do not start automatically until a new task turn.
+    note: Implement minimal P0 performance smoke/soak runner next; do not start automatically until a new task turn.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -233,49 +238,44 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-SESSION-TASK-P0-SESSION-001
-  report_path: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
+  run_id: RUN-20260715-SAVE-TASK-P0-SAVE-001
+  report_path: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
   suites_requested:
-    - SUITE-SESSION-P0
-    - visual_build_boss_dungeon_room_enemy_combat_data_bootstrap_regression
+    - SUITE-SAVE-CORE
+    - session_data_bootstrap_regression
   suites_executed:
+    - SUITE-SAVE-CORE
     - SUITE-SESSION-P0
-    - SUITE-VISUAL-P0
-    - SUITE-BUILD-ECONOMY-P0
-    - SUITE-BOSS-P0
-    - SUITE-DUNGEON-SEED
-    - SUITE-ENEMY-ROOM
-    - SUITE-ENEMY-COMPONENT-P0
-    - SUITE-ENEMY-AI-P0
-    - SUITE-COMBAT-CORE
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
-  passed: 46
+  passed: 17
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
 last_changed_files:
   - production_registry.json
   - CURRENT.md
+  - data/registry/data_registry.json
+  - data/schemas/p0_session_save.schema.json
+  - core/save/save_manager.gd
   - gameplay/dungeon/dungeon_runtime.gd
-  - tests/integration/test_session_p0.gd
-  - tests/integration/test_boss_p0.gd
-  - tools/run_session_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-SESSION-001/results.json
+  - tests/save/test_save_core.gd
+  - tools/run_save_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-SAVE-001/results.json
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Session and impacted regressions passed, but P0 Gate remains blocked.
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Save Core and impacted regressions passed, but P0 Gate remains blocked.
 known_issues:
-  - No save system implementation or SUITE-SAVE-CORE exists yet.
   - No P0 performance soak or benchmark runner exists yet.
   - No P0 Playtest/gate scoring evidence exists yet.
   - Session is a playable placeholder skeleton only: room clear, Boss defeat, and settlement are test/placeholder-driven; no full reward choice UX is claimed.
 technical_debt:
-  - Session test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
+  - Save test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
+  - Save Core is local-only and P0 schema-only; cloud sync, accounts, release migration framework, and save UI remain outside current scope.
   - Final art acceptance remains outside this placeholder session result.
 ```
 
@@ -284,35 +284,36 @@ technical_debt:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-SESSION-001
+  task_id: TASK-P0-SAVE-001
   result: DONE
-  summary: P0 playable session skeleton completed. Godot headless Session and impacted regressions ran with 46 passes and 0 failures. P0 Gate remains blocked by missing Save Core, Performance soak, and Playtest/gate scoring.
+  summary: P0 Save Core completed. Godot headless Save Core and impacted regressions ran with 17 passes and 0 failures. P0 Gate remains blocked by missing Performance soak and Playtest/gate scoring.
   changed_files:
     - production_registry.json
     - CURRENT.md
+    - data/registry/data_registry.json
+    - data/schemas/p0_session_save.schema.json
+    - core/save/save_manager.gd
     - gameplay/dungeon/dungeon_runtime.gd
-    - tests/integration/test_session_p0.gd
-    - tests/integration/test_boss_p0.gd
-    - tools/run_session_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-SESSION-001/results.json
+    - tests/save/test_save_core.gd
+    - tools/run_save_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-SAVE-001/results.json
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-SESSION-TASK-P0-SESSION-001
-    report_path: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
-    suites_requested: [SUITE-SESSION-P0, visual_build_boss_dungeon_room_enemy_combat_data_bootstrap_regression]
-    passed: 46
+    run_id: RUN-20260715-SAVE-TASK-P0-SAVE-001
+    report_path: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
+    suites_requested: [SUITE-SAVE-CORE, session_data_bootstrap_regression]
+    passed: 17
     failed: 0
     blocked: 0
     skipped: 0
     not_run: 0
   blockers:
-    - SUITE-SAVE-CORE missing save implementation and tests.
     - SUITE-PERFORMANCE-P0 missing soak/performance runner.
     - SUITE-P0-GATE missing Playtest/gate scoring.
-  next_task_id: TASK-P0-SAVE-001
-  resume_instructions: Start TASK-P0-SAVE-001 next. Do not mark P0 Gate passed until Save Core, Performance, and Playtest evidence exist and pass.
+  next_task_id: TASK-P0-PERFORMANCE-001
+  resume_instructions: Start TASK-P0-PERFORMANCE-001 next. Do not mark P0 Gate passed until Performance and Playtest evidence exist and pass.
 ```
 
 ## 9. 新会话恢复协议

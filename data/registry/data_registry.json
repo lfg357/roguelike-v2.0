@@ -41,7 +41,7 @@
       "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
       "registry_version": "0.1.0",
       "current_enabled_phase": "P0",
-      "record_count": 47,
+      "record_count": 48,
       "content_pool_ids": [],
       "requires_data_ids": []
     },
@@ -1982,6 +1982,29 @@
         "visual_profile_boss_placeholder",
         "vfx_profile_hit_t1_placeholder"
       ],
+      "content_pool_ids": []
+    },
+    {
+      "id": "save_p0_session_schema",
+      "schema": "SaveSchemaData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": ["REQ-P0-SAVE-001"],
+      "design_sections": ["main_spec:23.3", "data_spec:15", "testing:9.3"],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": ["res://core/save/save_manager.gd", "res://data/schemas/p0_session_save.schema.json"],
+      "test_ids": ["TEST-SAVE-EMPTY-001", "TEST-SAVE-WRITE-002", "TEST-SAVE-READ-003", "TEST-SAVE-ATOMIC-004", "TEST-SAVE-CORRUPT-005", "TEST-SAVE-SESSION-006"],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 local session save schema only; no cloud sync, account system, release migration framework, or P1/P2 meta save claimed.",
+      "save_schema_path": "res://data/schemas/p0_session_save.schema.json",
+      "runtime_save_path": "user://p0_session_save.json",
+      "requires_data_ids": [],
       "content_pool_ids": []
     }
   ]

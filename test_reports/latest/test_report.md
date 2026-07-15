@@ -1,16 +1,20 @@
-﻿# P0 Visual Pipeline Test Report
+﻿# P0 Gate QA Report
 
-test_run_id: RUN-20260715-VISUAL-TASK-P0-VISUAL-001
-task_id: TASK-P0-VISUAL-001
-conclusion: PASS
+test_run_id: RUN-20260715-QA-TASK-P0-QA-001
+task_id: TASK-P0-QA-001
+conclusion: BLOCKED
 
 ## Requested
 
-- SUITE-VISUAL-P0
-- build_boss_dungeon_room_enemy_combat_bootstrap_regression
+- SUITE-SESSION-P0
+- SUITE-SAVE-CORE
+- SUITE-PERFORMANCE-P0
+- SUITE-P0-GATE
 
 ## Executed
 
+- report_package_audit
+- registry_json_audit
 - SUITE-VISUAL-P0
 - SUITE-BUILD-ECONOMY-P0
 - SUITE-BOSS-P0
@@ -24,6 +28,8 @@ conclusion: PASS
 
 ## Passed
 
+- TEST-P0-GATE-REPORTS-001
+- TEST-P0-GATE-REGISTRY-002
 - TEST-VISUAL-PROFILE-001
 - TEST-VISUAL-PREVIEW-002
 - TEST-VISUAL-VFXMANAGER-003
@@ -64,6 +70,7 @@ conclusion: PASS
 - TEST-DATA-REFERENCES-003
 - TEST-DATA-PHASE-004
 - TEST-DATA-REGISTRY-005
+- TEST-P0-GATE-RUNTIME-003
 
 
 ## Failed
@@ -72,6 +79,11 @@ conclusion: PASS
 
 ## Blocked
 
+- SUITE-SESSION-P0 - No full session automation exists yet for start -> room -> dungeon -> Boss -> settlement.
+- SUITE-SAVE-CORE - No save system implementation or save-core test suite exists yet.
+- SUITE-PERFORMANCE-P0 - No soak/performance benchmark runner exists yet.
+- SUITE-P0-GATE - P0 Playtest and gate scoring are not complete; automated regressions cannot substitute for Playtest.
+- TEST-P0-GATE-BLOCKERS-005 - P0 Gate remains blocked until session, save, performance, visual inspection, and Playtest evidence are complete.
 
 
 ## Skipped
@@ -82,7 +94,16 @@ conclusion: PASS
 
 
 
+## Manual Visual Inspection
+
+- TEST-P0-GATE-VISUAL-004 PASS: Godot runtime launched through Windows control. Main runtime is not grey/blank; 5x6 dungeon map, START/BOSS/ELITE/SHOP/MONSTER markers, seed/status text, and START placeholder room are visible.
+- VisualPreview launched and displays three placeholder entity bodies plus one hit VFX placeholder; no final-art claim is made.
+- Runtime interaction is limited: DungeonRuntime currently has no mouse/keyboard navigation handler, so this is visual/runtime-start verification rather than full playable Session verification.
+- Screenshots:
+  - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_runtime_start.png
+  - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_visual_preview.png
+
 ## Risks
 
-- Visual work is a P0 pipeline skeleton using code-drawn placeholders only.
-- No AI/concept/final art asset, animation sheet, formal VFX, audio, readability QA, or human visual acceptance is claimed.
+- P0 Gate is blocked because session automation, save-core tests, performance soak, and Playtest scoring do not exist yet.
+- Existing automated regressions passing does not constitute P0 gate approval.

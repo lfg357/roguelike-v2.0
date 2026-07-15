@@ -18,10 +18,10 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: VISUAL_READY
+project_state: P0_GATE_BLOCKED
 current_phase: P0
-current_subphase: P0_QA_READY_TO_START
-phase_gate: VISUAL_PIPELINE_PASSED
+current_subphase: P0_QA_BLOCKED
+phase_gate: P0_GATE_BLOCKED
 current_task_id: TASK-P0-QA-001
 current_enabled_phase: P0
 future_content_enabled: false
@@ -164,8 +164,16 @@ completed:
       - REQ-VISUAL-P0-001
     summary: Created P0 placeholder visual profiles, VisualPreview scene, VFXProfile, VFXManager, registry links, and SUITE-VISUAL-P0 automated coverage; no final art or generated art asset is claimed.
     completed_at: 2026-07-15
-partial: []
-blocked: []
+partial:
+  - task_id: TASK-P0-QA-001
+    requirement_ids:
+      - REQ-P0-GATE-001
+    summary: P0 QA runner executed available regressions and report/registry checks; manual Godot runtime and VisualPreview screenshots captured.
+    partial_at: 2026-07-15
+blocked:
+  - task_id: TASK-P0-QA-001
+    reason: P0 Gate cannot pass until SUITE-SESSION-P0, SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, and Playtest/gate scoring exist and pass.
+    blocked_at: 2026-07-15
 next_tasks:
   - task_id: TASK-P0-QA-001
     status: NEXT
@@ -214,12 +222,16 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-VISUAL-TASK-P0-VISUAL-001
-  report_path: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
+  run_id: RUN-20260715-QA-TASK-P0-QA-001
+  report_path: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
   suites_requested:
-    - SUITE-VISUAL-P0
-    - build_boss_dungeon_room_enemy_combat_bootstrap_regression
+    - SUITE-SESSION-P0
+    - SUITE-SAVE-CORE
+    - SUITE-PERFORMANCE-P0
+    - SUITE-P0-GATE
   suites_executed:
+    - report_package_audit
+    - registry_json_audit
     - SUITE-VISUAL-P0
     - SUITE-BUILD-ECONOMY-P0
     - SUITE-BOSS-P0
@@ -230,46 +242,34 @@ last_test_results:
     - SUITE-COMBAT-CORE
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
-  passed: 40
+    - manual_godot_runtime_visual_inspection
+  passed: 44
   failed: 0
-  blocked: 0
+  blocked: 5
   skipped: 0
   not_run: 0
-  conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
+  conclusion: BLOCKED
+last_test_report_path: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
 last_changed_files:
   - production_registry.json
-  - data/registry/data_registry.json
-  - presentation/visual/animation_clip_spec.gd
-  - presentation/visual/entity_visual_profile.gd
-  - presentation/visual/vfx_profile.gd
-  - presentation/visual/vfx_manager.gd
-  - presentation/visual/visual_preview.gd
-  - presentation/visual/VisualPreview.tscn
-  - tests/visual/test_visual_p0.gd
-  - tools/run_visual_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-VISUAL-001/results.json
+  - CURRENT.md
+  - tools/run_p0_gate_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-QA-001/results.json
+  - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_runtime_start.png
+  - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_visual_preview.png
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Visual, Build, Boss, dungeon seed, combat room, enemy component/AI, combat core, data static, and bootstrap regression tests passed on 2026-07-15
+last_known_good_build: NOT_EXPORTED; available Godot 4.7 headless regressions passed, but P0 Gate remains blocked.
 known_issues:
-  - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
-  - No exported runtime build exists yet.
-  - Visual task creates code-drawn placeholder pipeline only; final art still requires human-reviewed asset production and visual acceptance.
+  - No full Session automation exists for start -> room -> dungeon -> Boss -> settlement.
+  - No save system implementation or SUITE-SAVE-CORE exists yet.
+  - No P0 performance soak or benchmark runner exists yet.
+  - No P0 Playtest/gate scoring evidence exists yet.
+  - Runtime visual inspection confirms non-blank main runtime and VisualPreview, but DungeonRuntime has no mouse/keyboard navigation handler, so this is not full playable Session verification.
 technical_debt:
-  - Visual test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
-  - Visual pipeline does not yet include final spritesheets, animation continuity QA, particle/audio assets, readability QA, performance budgets, or human art approval.
-tooling:
-  user_skill:
-    name: xiantu-task-executor
-    path: C:\\Users\\AdminLFG\\.agents\\skills\\xiantu-task-executor
-    status: CREATED_USER_LEVEL
-    validation:
-      - verify_spec_set.py: PASS
-      - scan_project_state.py: PASS
-      - validate_registry.py: PASS
-      - quick_validate.py: BLOCKED_MISSING_PYYAML
+  - P0 Gate runner uses fixed run id for this task; future test tooling should add timestamp granularity.
+  - QA report currently records placeholder visuals only; final art acceptance remains outside this blocked P0 gate result.
 ```
 
 ## 8. Handoff
@@ -277,40 +277,36 @@ tooling:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-VISUAL-001
-  result: PASS
-  summary: P0 visual pipeline skeleton completed: placeholder EntityVisualProfile, AnimationClipSpec, VFXProfile, VFXManager, VisualPreview scene, data registry records, and automated visual coverage all passed. No final art, generated art asset, audio, or human visual acceptance is claimed.
+  task_id: TASK-P0-QA-001
+  result: BLOCKED
+  summary: P0 Gate QA started. Available automated regressions and report/registry audits ran with 44 passes and 0 failures; Godot runtime and VisualPreview were opened via computer control and screenshots saved. P0 Gate is blocked by missing Session automation, Save Core, Performance soak, and Playtest/gate scoring.
   changed_files:
     - production_registry.json
-    - data/registry/data_registry.json
-    - presentation/visual/animation_clip_spec.gd
-    - presentation/visual/entity_visual_profile.gd
-    - presentation/visual/vfx_profile.gd
-    - presentation/visual/vfx_manager.gd
-    - presentation/visual/visual_preview.gd
-    - presentation/visual/VisualPreview.tscn
-    - tests/visual/test_visual_p0.gd
-    - tools/run_visual_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-VISUAL-001/results.json
+    - CURRENT.md
+    - tools/run_p0_gate_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-QA-001/results.json
+    - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_runtime_start.png
+    - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_visual_preview.png
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-VISUAL-TASK-P0-VISUAL-001
-    report_path: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
-    suites_requested: [SUITE-VISUAL-P0, build_boss_dungeon_room_enemy_combat_bootstrap_regression]
-    suites_executed: [SUITE-VISUAL-P0, SUITE-BUILD-ECONOMY-P0, SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
-    passed: 40
+    run_id: RUN-20260715-QA-TASK-P0-QA-001
+    report_path: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
+    suites_requested: [SUITE-SESSION-P0, SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, SUITE-P0-GATE]
+    passed: 44
     failed: 0
-    blocked: 0
+    blocked: 5
     skipped: 0
     not_run: 0
-  new_risks:
-    - Visuals are code-drawn placeholders only; final art production and human visual QA remain later work.
-    - No exported runtime build exists yet; F5/editor play remains the current manual verification path.
-  blockers: []
+  blockers:
+    - SUITE-SESSION-P0 missing full-session automation.
+    - SUITE-SAVE-CORE missing save implementation and tests.
+    - SUITE-PERFORMANCE-P0 missing soak/performance runner.
+    - SUITE-P0-GATE missing Playtest/gate scoring.
+    - Full playable Session verification is not possible because runtime navigation/input flow is not implemented.
   next_task_id: TASK-P0-QA-001
-  resume_instructions: Read AGENTS.md, CURRENT.md, TESTING.md P0 gate requirements, production_registry.json, and all latest task reports before executing TASK-P0-QA-001. Do not implement new gameplay or final art during QA unless CURRENT.md is explicitly updated by a separate task.
+  resume_instructions: Continue TASK-P0-QA-001 only within QA/gate scope. Do not mark P0 Gate passed until Session, Save, Performance, and Playtest evidence exist and pass.
 ```
 
 ## 9. 新会话恢复协议

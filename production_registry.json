@@ -437,6 +437,44 @@
       "acceptance": "P0 placeholder visual profiles, preview scene, VFXManager registration/preload/spawn/release, placeholder scene checks, and required regressions pass.",
       "last_updated": "2026-07-15",
       "notes": "P0 visual pipeline skeleton only; no AI/concept/final art asset, animation sheet, formal VFX, audio, readability QA, or human visual acceptance is claimed. Report: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-P0-GATE-001",
+      "task_id": "TASK-P0-QA-001",
+      "phase": "P0",
+      "system": "qa",
+      "title": "P0 gate QA audit and visual runtime inspection",
+      "design_section": "main_spec:3.2,22.4,23.3,23.5,32.3,F.1.12; testing:5,11,14",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body",
+        "placeholder_enemy_body",
+        "placeholder_boss_body",
+        "placeholder_hit_t1"
+      ],
+      "code_modules": [
+        "res://tools/run_p0_gate_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://presentation/visual/VisualPreview.tscn"
+      ],
+      "test_ids": [
+        "TEST-P0-GATE-REPORTS-001",
+        "TEST-P0-GATE-REGISTRY-002",
+        "TEST-P0-GATE-RUNTIME-003",
+        "TEST-P0-GATE-VISUAL-004",
+        "TEST-P0-GATE-BLOCKERS-005"
+      ],
+      "dependencies": [
+        "TASK-P0-VISUAL-001"
+      ],
+      "status": "BLOCKED",
+      "owner": "codex",
+      "acceptance": "P0 gate is not approved: available regressions and manual visual runtime inspection ran, but session automation, save-core tests, performance soak, and Playtest/gate scoring are missing.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md. Screenshots: godot_runtime_start.png and godot_visual_preview.png."
     }
   ]
 }

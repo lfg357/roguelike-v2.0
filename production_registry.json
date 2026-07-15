@@ -196,6 +196,46 @@
       "acceptance": "Three first-layer normal EnemyData records, BaseEnemy scene, chase/shielder/ranged AI state skeleton, damage/death/drop guards, and combat/data/bootstrap regressions pass.",
       "last_updated": "2026-07-15",
       "notes": "P0 enemy skeleton only; no elite, Boss, room spawn pool, projectile object, shield-facing mitigation, formal art, or economy loop claimed. Report: test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-ROOM-P0-001",
+      "task_id": "TASK-P0-ROOM-001",
+      "phase": "P0",
+      "system": "room",
+      "title": "Single combat room lock, spawn, clear, and door skeleton",
+      "design_section": "main_spec:6,20.1,F.1.5; data_spec:14.1",
+      "data_ids": [
+        "room_p0_single_combat_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_room_bounds"
+      ],
+      "code_modules": [
+        "res://gameplay/rooms/combat_room_controller.gd",
+        "res://gameplay/rooms/SingleCombatRoom.tscn",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/rooms/SingleCombatRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-ROOM-DATA-001",
+        "TEST-ROOM-SCENE-002",
+        "TEST-ROOM-LOCK-003",
+        "TEST-ROOM-SPAWN-CLEAR-004",
+        "TEST-ROOM-COMBAT-SMOKE-005",
+        "TEST-ROOM-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-COMBAT-001",
+        "TASK-P0-ENEMY-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "RoomData, single combat room scene, lock-on-enter, enemy spawning, clear-on-all-dead, exit unlock, and enemy/combat/data/bootstrap regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 single-room skeleton only; no dungeon graph, room transition, reward pickup, Boss, economy loop, or formal art claimed. Report: test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md"
     }
   ]
 }

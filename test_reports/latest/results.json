@@ -1,11 +1,12 @@
 ﻿{
-    "test_run_id":  "RUN-20260715-ENEMY-TASK-P0-ENEMY-001",
-    "task_id":  "TASK-P0-ENEMY-001",
+    "test_run_id":  "RUN-20260715-ROOM-TASK-P0-ROOM-001",
+    "task_id":  "TASK-P0-ROOM-001",
     "spec_set_version":  "6.0",
     "git_commit":  null,
     "build_id":  null,
     "data_snapshot":  "data/registry/data_registry.json",
     "suites_requested":  [
+                             "SUITE-ENEMY-ROOM",
                              "SUITE-ENEMY-COMPONENT-P0",
                              "SUITE-ENEMY-AI-P0",
                              "SUITE-COMBAT-CORE",
@@ -13,14 +14,15 @@
                              "SUITE-P0-BOOTSTRAP"
                          ],
     "suites_executed":  [
+                            "SUITE-ENEMY-ROOM",
                             "SUITE-ENEMY-COMPONENT-P0",
                             "SUITE-ENEMY-AI-P0",
                             "SUITE-COMBAT-CORE",
                             "SUITE-DATA-STATIC",
                             "SUITE-P0-BOOTSTRAP"
                         ],
-    "tests_total":  16,
-    "passed":  16,
+    "tests_total":  21,
+    "passed":  21,
     "failed":  0,
     "blocked":  0,
     "skipped":  0,
@@ -30,9 +32,14 @@
                         "os":  "Microsoft Windows NT 10.0.26200.0",
                         "godot_exe":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe"
                     },
-    "report_path":  "test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md",
+    "report_path":  "test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md",
     "conclusion":  "PASS",
     "passed_ids":  [
+                       "TEST-ROOM-DATA-001",
+                       "TEST-ROOM-SCENE-002",
+                       "TEST-ROOM-LOCK-003",
+                       "TEST-ROOM-SPAWN-CLEAR-004",
+                       "TEST-ROOM-COMBAT-SMOKE-005",
                        "TEST-ENEMY-DATA-001",
                        "TEST-ENEMY-COMPONENT-002",
                        "TEST-ENEMY-HURT-DEATH-004",
@@ -48,7 +55,7 @@
                        "TEST-DATA-REFERENCES-003",
                        "TEST-DATA-PHASE-004",
                        "TEST-DATA-REGISTRY-005",
-                       "TEST-ENEMY-BOOTSTRAP-006"
+                       "TEST-ROOM-BOOTSTRAP-006"
                    ],
     "failed_ids":  [
 

@@ -41,7 +41,7 @@
       "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
       "registry_version": "0.1.0",
       "current_enabled_phase": "P0",
-      "record_count": 8,
+      "record_count": 9,
       "content_pool_ids": [],
       "requires_data_ids": []
     },
@@ -550,6 +550,72 @@
       "visual_profile_id": "placeholder_enemy_body",
       "death_vfx_id": "placeholder_enemy_death",
       "requires_data_ids": [],
+      "content_pool_ids": []
+    },
+    {
+      "id": "room_p0_single_combat_001",
+      "schema": "RoomData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-ROOM-P0-001"
+      ],
+      "design_sections": [
+        "main_spec:6",
+        "main_spec:20.1",
+        "main_spec:F.1.5",
+        "data_spec:14.1"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_room_bounds"
+      ],
+      "code_modules": [
+        "res://gameplay/rooms/combat_room_controller.gd",
+        "res://gameplay/rooms/SingleCombatRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-ROOM-DATA-001",
+        "TEST-ROOM-SCENE-002",
+        "TEST-ROOM-LOCK-003",
+        "TEST-ROOM-SPAWN-CLEAR-004",
+        "TEST-ROOM-COMBAT-SMOKE-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 single combat room skeleton only; no dungeon graph, room transition, reward pickup, Boss, or economy loop claimed.",
+      "room_type": "MONSTER",
+      "region": 1,
+      "floor": 1,
+      "threat_budget_min": 75,
+      "threat_budget_max": 90,
+      "enemy_pool": [
+        "enemy_blade_spirit",
+        "enemy_bronze_guard",
+        "enemy_dart_thrower"
+      ],
+      "elite_pool": [],
+      "reward_table": [],
+      "event_table": [],
+      "layout_scene_id": "res://gameplay/rooms/SingleCombatRoom.tscn",
+      "hazard_profile": null,
+      "lock_rule": "LOCK_ON_ENTER",
+      "clear_rule": "ALL_ENEMIES_DEAD",
+      "min_depth": 1,
+      "max_depth": 1,
+      "weight": 1,
+      "generation_seed": "P0_ROOM_STATIC",
+      "layout_seed": "P0_ROOM_LAYOUT_STATIC",
+      "reward_seed": "P0_ROOM_REWARD_STATIC",
+      "requires_data_ids": [
+        "enemy_blade_spirit",
+        "enemy_bronze_guard",
+        "enemy_dart_thrower"
+      ],
       "content_pool_ids": []
     }
   ]

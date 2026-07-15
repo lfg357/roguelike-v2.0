@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: ENEMY_READY
+project_state: ROOM_READY
 current_phase: P0
-current_subphase: P0_ROOM_READY_TO_START
-phase_gate: ENEMY_COMPONENT_PASSED
-current_task_id: TASK-P0-ROOM-001
+current_subphase: P0_DUNGEON_READY_TO_START
+phase_gate: ROOM_LOOP_PASSED
+current_task_id: TASK-P0-DUNGEON-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: false
@@ -60,21 +60,20 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-ROOM-001
-objective: 实现单房战斗闭环和清房开门
+task_id: TASK-P0-DUNGEON-001
+objective: 实现5×6迷宫、房间切换、seed复现和Boss入口
 requirement_ids:
-  - REQ-ROOM-P0-001
+  - REQ-DUNGEON-P0-001
 allowed_scope:
-  - create_room_data_skeleton
-  - create_single_combat_room_scene
-  - create_room_spawn_and_clear_state_skeleton
-  - integrate_player_enemy_combat_room_smoke
-  - create_room_tests
-  - run_enemy_combat_player_bootstrap_regression
+  - create_dungeon_data_skeleton
+  - create_seeded_5x6_layout_generator
+  - create_room_transition_skeleton
+  - create_boss_entrance_placeholder
+  - create_dungeon_seed_tests
+  - run_room_enemy_combat_bootstrap_regression
   - update_production_registry
   - update_current
 forbidden_scope:
-  - implement_dungeon_generation
   - implement_boss_or_p1_p2_enemies
   - implement_full_economy_or_build_loop
   - generate_or_claim_final_art_assets
@@ -82,19 +81,19 @@ forbidden_scope:
   - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - room module paths to be determined by TASK-P0-ROOM-001 contract
-  - tests for SUITE-ENEMY-ROOM or room-specific subset
-  - room test report path to be determined by TASK-P0-ROOM-001 contract
+  - dungeon module paths to be determined by TASK-P0-DUNGEON-001 contract
+  - tests for SUITE-DUNGEON-SEED
+  - dungeon test report path to be determined by TASK-P0-DUNGEON-001 contract
 required_test_suites:
-  - SUITE-ENEMY-ROOM
-  - enemy_combat_player_bootstrap_regression
+  - SUITE-DUNGEON-SEED
+  - room_enemy_combat_bootstrap_regression
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_ROOM_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_DUNGEON_001_CONTRACT
 acceptance:
-  - 下一轮必须先读取房间/刷怪/清房/开门相关主设计、数据规格和TESTING章节并声明完整合同
-  - 不得在未声明合同前实现迷宫、Boss、构筑经济、P1或P2内容
-  - 必须实际运行房间测试和必要敌人、战斗、玩家、启动回归并保存报告
-rollback: 下一轮任务尚未开始；无需回滚本轮Enemy成果
+  - 下一轮必须先读取迷宫/Seed/房间切换/Boss入口相关主设计、数据规格和TESTING章节并声明完整合同
+  - 不得在未声明合同前实现Boss战、构筑经济、P1或P2内容
+  - 必须实际运行迷宫Seed测试和必要房间、敌人、战斗、启动回归并保存报告
+rollback: 下一轮任务尚未开始；无需回滚本轮Room成果
 ```
 
 ## 4. 从零开发任务队列
@@ -144,10 +143,15 @@ completed:
       - REQ-ENEMY-P0-001
     summary: 创建第1层三个普通敌人EnemyData、BaseEnemy场景、chase/shielder/ranged AI状态骨架、受击/死亡/掉落保护，并通过敌人组件、AI、战斗、数据和启动回归测试
     completed_at: 2026-07-15
+  - task_id: TASK-P0-ROOM-001
+    requirement_ids:
+      - REQ-ROOM-P0-001
+    summary: 创建P0单战斗房RoomData、SingleCombatRoom场景、锁门/刷怪/清房/开门状态和最小玩家清怪烟测，并通过房间、敌人、战斗、数据和启动回归测试
+    completed_at: 2026-07-15
 partial: []
 blocked: []
 next_tasks:
-  - task_id: TASK-P0-ROOM-001
+  - task_id: TASK-P0-DUNGEON-001
     status: NEXT
     note: 仅登记下一任务；本轮不得自动执行
 do_not_touch:
@@ -194,39 +198,39 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-ENEMY-TASK-P0-ENEMY-001
-  report_path: test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md
+  run_id: RUN-20260715-ROOM-TASK-P0-ROOM-001
+  report_path: test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md
   suites_requested:
+    - SUITE-ENEMY-ROOM
     - SUITE-ENEMY-COMPONENT-P0
     - SUITE-ENEMY-AI-P0
     - SUITE-COMBAT-CORE
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
   suites_executed:
+    - SUITE-ENEMY-ROOM
     - SUITE-ENEMY-COMPONENT-P0
     - SUITE-ENEMY-AI-P0
     - SUITE-COMBAT-CORE
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
-  passed: 16
+  passed: 21
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md
 last_changed_files:
   - production_registry.json
   - data/registry/data_registry.json
-  - gameplay/enemies/base_enemy.gd
-  - gameplay/enemies/enemy_ai_controller.gd
-  - gameplay/enemies/BaseEnemy.tscn
-  - tests/component/test_enemy_component.gd
-  - tests/component/test_enemy_ai.gd
-  - tools/run_enemy_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-ENEMY-001/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless enemy component/AI, combat core, data static, and bootstrap regression tests passed on 2026-07-15
+  - gameplay/rooms/combat_room_controller.gd
+  - gameplay/rooms/SingleCombatRoom.tscn
+  - tests/integration/test_combat_room.gd
+  - tools/run_room_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-ROOM-001/results.json
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless combat room, enemy component/AI, combat core, data static, and bootstrap regression tests passed on 2026-07-15
 known_issues:
   - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
   - No exported runtime build exists yet.
@@ -237,8 +241,10 @@ technical_debt:
   - Data static test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
   - Combat test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
   - Enemy test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
+  - Room test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
   - Combat skeleton does not yet cover TESTING.md future integration scenarios requiring enemies/rooms/object pools: low FPS, pause/resume, target death, attacker death, and object pool reuse.
   - Enemy skeleton does not yet implement projectile objects, shield-facing mitigation, room spawn pools, elite/Boss behavior, or economy pickup flow.
+  - Room skeleton does not yet implement dungeon graph transitions, reward pickup, interactive attack input, Boss rooms, or economy loop.
 tooling:
   user_skill:
     name: xiantu-task-executor
@@ -258,26 +264,29 @@ tooling:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-ENEMY-001
+  task_id: TASK-P0-ROOM-001
   result: PASS
-  summary: 第1层基础敌人骨架已完成：刀灵/铜甲/镖手EnemyData、BaseEnemy场景、chase/shielder/ranged AI状态、受击/死亡/掉落保护均通过自动测试
+  summary: P0单战斗房骨架已完成：RoomData、SingleCombatRoom场景、锁门/刷怪/清房/开门状态和最小玩家清怪烟测均通过自动测试
   changed_files:
     - production_registry.json
     - data/registry/data_registry.json
-    - gameplay/enemies/base_enemy.gd
-    - gameplay/enemies/enemy_ai_controller.gd
-    - gameplay/enemies/BaseEnemy.tscn
-    - tests/component/test_enemy_component.gd
-    - tests/component/test_enemy_ai.gd
-    - tools/run_enemy_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-ENEMY-001/results.json
+    - gameplay/rooms/combat_room_controller.gd
+    - gameplay/rooms/SingleCombatRoom.tscn
+    - tests/integration/test_combat_room.gd
+    - tools/run_room_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-ROOM-001/results.json
   tests:
-    run_id: RUN-20260715-ENEMY-TASK-P0-ENEMY-001
-    report_path: test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md
-    suites_requested: [SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
-    suites_executed: [SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
+    run_id: RUN-20260715-ROOM-TASK-P0-ROOM-001
+    report_path: test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md
+    suites_requested: [SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
+    suites_executed: [SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
     passed:
+      - TEST-ROOM-DATA-001
+      - TEST-ROOM-SCENE-002
+      - TEST-ROOM-LOCK-003
+      - TEST-ROOM-SPAWN-CLEAR-004
+      - TEST-ROOM-COMBAT-SMOKE-005
       - TEST-ENEMY-DATA-001
       - TEST-ENEMY-COMPONENT-002
       - TEST-ENEMY-HURT-DEATH-004
@@ -293,7 +302,7 @@ handoff:
       - TEST-DATA-REFERENCES-003
       - TEST-DATA-PHASE-004
       - TEST-DATA-REGISTRY-005
-      - TEST-ENEMY-BOOTSTRAP-006
+      - TEST-ROOM-BOOTSTRAP-006
     failed: []
     blocked: []
     skipped: []
@@ -302,10 +311,10 @@ handoff:
     - GitHub PR creation unavailable because gh CLI is not installed.
     - GitHub connector did not list lfg357 repositories during audit.
     - User-level Skill validator quick_validate.py is blocked by missing PyYAML; custom helper scripts passed.
-    - Enemy implementation is a P0 skeleton for three first-layer normal enemies only; no elite, Boss, room spawn pool, projectile object, shield-facing mitigation, formal art, or economy loop is claimed.
+    - Room implementation is a single P0 combat-room skeleton only; no dungeon graph, room transition, reward pickup, Boss, economy loop, interactive attack input, or formal art is claimed.
   blockers: []
-  next_task_id: TASK-P0-ROOM-001
-  resume_instructions: 读取AGENTS、CURRENT、主设计房间/刷怪/清房/开门相关章节、数据规格RoomData或等价结构和TESTING中的SUITE-ENEMY-ROOM要求后，执行TASK-P0-ROOM-001；不得自动启用迷宫、Boss、构筑经济、P1/P2
+  next_task_id: TASK-P0-DUNGEON-001
+  resume_instructions: 读取AGENTS、CURRENT、主设计迷宫/Seed/房间切换/Boss入口相关章节、数据规格迷宫/RoomData和TESTING中的SUITE-DUNGEON-SEED要求后，执行TASK-P0-DUNGEON-001；不得自动实现Boss战、构筑经济、P1/P2
 ```
 
 ## 9. 新会话恢复协议

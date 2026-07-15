@@ -1,11 +1,12 @@
-﻿# Enemy Component Test Report
+﻿# Combat Room Test Report
 
-test_run_id: RUN-20260715-ENEMY-TASK-P0-ENEMY-001
-task_id: TASK-P0-ENEMY-001
+test_run_id: RUN-20260715-ROOM-TASK-P0-ROOM-001
+task_id: TASK-P0-ROOM-001
 conclusion: PASS
 
 ## Requested
 
+- SUITE-ENEMY-ROOM
 - SUITE-ENEMY-COMPONENT-P0
 - SUITE-ENEMY-AI-P0
 - SUITE-COMBAT-CORE
@@ -14,6 +15,7 @@ conclusion: PASS
 
 ## Executed
 
+- SUITE-ENEMY-ROOM
 - SUITE-ENEMY-COMPONENT-P0
 - SUITE-ENEMY-AI-P0
 - SUITE-COMBAT-CORE
@@ -22,6 +24,11 @@ conclusion: PASS
 
 ## Passed
 
+- TEST-ROOM-DATA-001
+- TEST-ROOM-SCENE-002
+- TEST-ROOM-LOCK-003
+- TEST-ROOM-SPAWN-CLEAR-004
+- TEST-ROOM-COMBAT-SMOKE-005
 - TEST-ENEMY-DATA-001
 - TEST-ENEMY-COMPONENT-002
 - TEST-ENEMY-HURT-DEATH-004
@@ -37,7 +44,7 @@ conclusion: PASS
 - TEST-DATA-REFERENCES-003
 - TEST-DATA-PHASE-004
 - TEST-DATA-REGISTRY-005
-- TEST-ENEMY-BOOTSTRAP-006
+- TEST-ROOM-BOOTSTRAP-006
 
 
 ## Failed
@@ -58,15 +65,16 @@ conclusion: PASS
 
 ## Logs
 
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ENEMY-001\logs\enemy_component.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ENEMY-001\logs\enemy_ai.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ENEMY-001\logs\combat_attack_data_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ENEMY-001\logs\combat_damage_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ENEMY-001\logs\combat_controller_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ENEMY-001\logs\data_static_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ENEMY-001\logs\bootstrap_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_room.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\enemy_component_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\enemy_ai_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_attack_data_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_damage_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_controller_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\data_static_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\bootstrap_regression.log
 
 ## Risks
 
-- Enemy implementation is a P0 skeleton for three first-layer normal enemies only; no elite, Boss, room spawn pool, projectile object, shield facing mitigation, formal art, or economy loop is claimed.
-- Combat regression validates existing player attack data and damage plumbing; full mutual combat in rooms is deferred to later tasks.
+- Room implementation is a single P0 combat-room skeleton only; no dungeon graph, room transition, reward pickup, Boss, economy loop, or formal art is claimed.
+- Combat smoke clears enemies through direct test calls, not player input binding; interactive input remains for a later task.

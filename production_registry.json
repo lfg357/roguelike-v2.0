@@ -321,6 +321,74 @@
       "acceptance": "Tutorial Boss data, scene, phase transition, defeat-triggered settlement placeholder, dungeon Boss runtime entry, and required regressions pass.",
       "last_updated": "2026-07-15",
       "notes": "P0 Boss skeleton only; no final skill AI, reward choice economy, save/session flow, final art, audio, or P1/P2 Boss content claimed. Report: test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-BUILD-P0-001",
+      "task_id": "TASK-P0-BUILD-001",
+      "phase": "P0",
+      "system": "build_economy",
+      "title": "P0 weapons, relics, formations, and stone economy skeleton",
+      "design_section": "main_spec:C.1,D,F.1.6,F.1.8,F.1.9; data_spec:7.1,7.2,9.1,9.3,13.1,13.3,13.4,16.2",
+      "data_ids": [
+        "weapon_yan_blank_sword",
+        "weapon_yan_duanshui",
+        "weapon_yan_shuangren",
+        "weapon_yan_mohong",
+        "weapon_yan_lieshan",
+        "weapon_yan_yinxue",
+        "ink_blade",
+        "swift_step",
+        "iron_body",
+        "wood_heart",
+        "water_talisman",
+        "fire_pearl",
+        "earth_stone",
+        "gold_ring",
+        "spirit_sword",
+        "jade_pendant",
+        "black_ink",
+        "flame_talisman",
+        "mountain_stele",
+        "five_elements",
+        "pattern_gen_metal_water",
+        "pattern_gen_water_wood",
+        "pattern_gen_wood_fire",
+        "pattern_gen_fire_earth",
+        "pattern_gen_earth_metal",
+        "pattern_opp_metal_wood",
+        "pattern_opp_earth_water",
+        "pattern_chain_mwf",
+        "pattern_mix_mwf",
+        "pattern_all_five",
+        "economy_p0_floor_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_weapon_icon",
+        "placeholder_relic_icon",
+        "placeholder_pattern_icon"
+      ],
+      "code_modules": [
+        "res://gameplay/build/build_economy_evaluator.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [],
+      "test_ids": [
+        "TEST-BUILD-WEAPON-001",
+        "TEST-BUILD-RELIC-002",
+        "TEST-BUILD-PATTERN-003",
+        "TEST-ECONOMY-SIM-004",
+        "TEST-BUILD-LOOP-005",
+        "TEST-BUILD-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-BOSS-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "P0 weapon, relic, formation, and economy data pools plus deterministic evaluator pass build economy tests and required regressions.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 build/economy skeleton only; final inventory UI, five-element plate drag/drop, shop UI, altar UI, save/session economy, final icons, and full player-driven reward choices are not claimed. Report: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md"
     }
   ]
 }

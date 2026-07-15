@@ -1,11 +1,10 @@
 ﻿{
-    "test_run_id":  "RUN-20260715-BOSS-TASK-P0-BOSS-001",
-    "task_id":  "TASK-P0-BOSS-001",
+    "test_run_id":  "RUN-20260715-BUILD-TASK-P0-BUILD-001",
+    "task_id":  "TASK-P0-BUILD-001",
     "spec_set_version":  "6.0",
-    "git_commit":  null,
-    "build_id":  null,
     "data_snapshot":  "data/registry/data_registry.json",
     "suites_requested":  [
+                             "SUITE-BUILD-ECONOMY-P0",
                              "SUITE-BOSS-P0",
                              "SUITE-DUNGEON-SEED",
                              "SUITE-ENEMY-ROOM",
@@ -16,6 +15,7 @@
                              "SUITE-P0-BOOTSTRAP"
                          ],
     "suites_executed":  [
+                            "SUITE-BUILD-ECONOMY-P0",
                             "SUITE-BOSS-P0",
                             "SUITE-DUNGEON-SEED",
                             "SUITE-ENEMY-ROOM",
@@ -25,20 +25,20 @@
                             "SUITE-DATA-STATIC",
                             "SUITE-P0-BOOTSTRAP"
                         ],
-    "tests_total":  31,
-    "passed":  31,
+    "tests_total":  36,
+    "passed":  36,
     "failed":  0,
     "blocked":  0,
     "skipped":  0,
     "not_run":  0,
-    "duration_seconds":  0,
-    "environment":  {
-                        "os":  "Microsoft Windows NT 10.0.26200.0",
-                        "godot_exe":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe"
-                    },
-    "report_path":  "test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md",
+    "report_path":  "test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md",
     "conclusion":  "PASS",
     "passed_ids":  [
+                       "TEST-BUILD-WEAPON-001",
+                       "TEST-BUILD-RELIC-002",
+                       "TEST-BUILD-PATTERN-003",
+                       "TEST-ECONOMY-SIM-004",
+                       "TEST-BUILD-LOOP-005",
                        "TEST-BOSS-DATA-001",
                        "TEST-BOSS-SCENE-002",
                        "TEST-BOSS-PHASE-003",
@@ -69,7 +69,7 @@
                        "TEST-DATA-REFERENCES-003",
                        "TEST-DATA-PHASE-004",
                        "TEST-DATA-REGISTRY-005",
-                       "TEST-BOSS-BOOTSTRAP-006"
+                       "TEST-BUILD-BOOTSTRAP-006"
                    ],
     "failed_ids":  [
 

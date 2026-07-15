@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: BOSS_READY
+project_state: BUILD_READY
 current_phase: P0
-current_subphase: P0_BUILD_READY_TO_START
-phase_gate: BOSS_SETTLEMENT_PASSED
-current_task_id: TASK-P0-BUILD-001
+current_subphase: P0_VISUAL_READY_TO_START
+phase_gate: BUILD_ECONOMY_PASSED
+current_task_id: TASK-P0-VISUAL-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: false
@@ -60,40 +60,41 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-BUILD-001
-objective: 实现5把武器、14遗物、10格局和基础经济闭环
+task_id: TASK-P0-VISUAL-001
+objective: 建立Profile、Preview、VFXManager并接入通过验收的P0视觉资产
 requirement_ids:
-  - REQ-BUILD-P0-001
+  - REQ-VISUAL-P0-001
 allowed_scope:
-  - create_p0_weapon_data_skeleton
-  - create_p0_relic_data_skeleton
-  - create_p0_pattern_data_skeleton
-  - create_basic_stone_economy_skeleton
-  - create_build_economy_tests
-  - run_boss_dungeon_room_enemy_combat_bootstrap_regression
+  - create_visual_profile_skeleton
+  - create_preview_scene_skeleton
+  - create_vfx_manager_skeleton
+  - connect_approved_placeholder_p0_visuals
+  - create_visual_loading_tests
+  - run_build_boss_dungeon_room_enemy_combat_bootstrap_regression
   - update_production_registry
   - update_current
 forbidden_scope:
-  - implement_full_p1_or_p2_build_pool
-  - implement_p1_or_p2_bosses
+  - generate_or_claim_final_art_assets_without_visual_acceptance
+  - batch_generate_p1_or_p2_assets
+  - replace_placeholder_assets_with_unapproved_outputs
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
   - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - build/economy module paths to be determined by TASK-P0-BUILD-001 contract
-  - tests for SUITE-BUILD-ECONOMY-P0
-  - build/economy test report path to be determined by TASK-P0-BUILD-001 contract
+  - visual module paths to be determined by TASK-P0-VISUAL-001 contract
+  - tests for SUITE-VISUAL-P0
+  - visual test report path to be determined by TASK-P0-VISUAL-001 contract
 required_test_suites:
-  - SUITE-BUILD-ECONOMY-P0
-  - boss_dungeon_room_enemy_combat_bootstrap_regression
+  - SUITE-VISUAL-P0
+  - build_boss_dungeon_room_enemy_combat_bootstrap_regression
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_BUILD_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_VISUAL_001_CONTRACT
 acceptance:
-  - 下一轮必须先读取武器/遗物/格局/灵石经济相关主设计、数据规格和TESTING章节并声明完整合同
-  - 不得在未声明合同前启用P1/P2内容或完整未来Build池
-  - 必须实际运行Build经济测试和必要Boss、迷宫、房间、敌人、战斗、启动回归并保存报告
-rollback: 下一轮任务尚未开始；无需回滚本轮Boss成果
+  - 下一轮必须先读取视觉Profile、Preview、VFX、占位资产验收相关主设计、美术Prompt和TESTING章节并声明完整合同
+  - 不得把未验收AI图或概念图声明为正式资产
+  - 必须实际运行视觉装载测试和必要Build、Boss、迷宫、房间、敌人、战斗、启动回归并保存报告
+rollback: 下一轮任务尚未开始；无需回滚本轮Build成果
 ```
 
 ## 4. 从零开发任务队列
@@ -158,10 +159,15 @@ completed:
       - REQ-BOSS-P0-001
     summary: 创建P0教学Boss金甲将军数据、占位Boss场景、阶段状态、击败后层通关结算面板和Boss房运行时接入，并通过Boss、迷宫、房间、敌人、战斗、数据和启动回归测试
     completed_at: 2026-07-15
+  - task_id: TASK-P0-BUILD-001
+    requirement_ids:
+      - REQ-BUILD-P0-001
+    summary: 创建P0白板武器、燕无归5把正式武器、14件遗物、10条格局、基础灵石经济配置和Build经济评估器，并通过Build经济、Boss、迷宫、房间、敌人、战斗、数据和启动回归测试
+    completed_at: 2026-07-15
 partial: []
 blocked: []
 next_tasks:
-  - task_id: TASK-P0-BUILD-001
+  - task_id: TASK-P0-VISUAL-001
     status: NEXT
     note: 仅登记下一任务；本轮不得自动执行
 do_not_touch:
@@ -208,9 +214,10 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-BOSS-TASK-P0-BOSS-001
-  report_path: test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md
+  run_id: RUN-20260715-BUILD-TASK-P0-BUILD-001
+  report_path: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
   suites_requested:
+    - SUITE-BUILD-ECONOMY-P0
     - SUITE-BOSS-P0
     - SUITE-DUNGEON-SEED
     - SUITE-ENEMY-ROOM
@@ -220,6 +227,7 @@ last_test_results:
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
   suites_executed:
+    - SUITE-BUILD-ECONOMY-P0
     - SUITE-BOSS-P0
     - SUITE-DUNGEON-SEED
     - SUITE-ENEMY-ROOM
@@ -228,24 +236,22 @@ last_test_results:
     - SUITE-COMBAT-CORE
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
-  passed: 31
+  passed: 36
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
 last_changed_files:
   - production_registry.json
   - data/registry/data_registry.json
-  - gameplay/bosses/tutorial_boss_controller.gd
-  - gameplay/bosses/TutorialBossRoom.tscn
-  - gameplay/dungeon/dungeon_runtime.gd
-  - tests/integration/test_boss_p0.gd
-  - tools/run_boss_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-BOSS-001/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Boss, dungeon seed, combat room, enemy component/AI, combat core, data static, and bootstrap regression tests passed on 2026-07-15
+  - gameplay/build/build_economy_evaluator.gd
+  - tests/integration/test_build_economy_p0.gd
+  - tools/run_build_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-BUILD-001/results.json
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Build economy, Boss, dungeon seed, combat room, enemy component/AI, combat core, data static, and bootstrap regression tests passed on 2026-07-15
 known_issues:
   - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
   - No exported runtime build exists yet.
@@ -259,11 +265,13 @@ technical_debt:
   - Room test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
   - Dungeon test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
   - Boss test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
+  - Build test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
   - Combat skeleton does not yet cover TESTING.md future integration scenarios requiring enemies/rooms/object pools: low FPS, pause/resume, target death, attacker death, and object pool reuse.
   - Enemy skeleton does not yet implement projectile objects, shield-facing mitigation, room spawn pools, elite/Boss behavior, or economy pickup flow.
   - Room skeleton does not yet implement dungeon graph transitions, reward pickup, interactive attack input, Boss rooms, or economy loop.
   - Dungeon skeleton uses a debug map/runtime entry and placeholder START/BOSS rooms; formal minimap UI, save/session, rewards, and Boss battle remain later tasks.
   - Boss skeleton uses placeholder phase/settlement flow; full skill AI, player-driven Boss combat, reward choice economy, save/session, final art, and audio remain later tasks.
+  - Build/economy skeleton provides data pools, pattern evaluation, and deterministic economy simulation only; inventory UI, drag/drop five-element plate, shop UI, altar UI, reward choice UI, save/session economy, and final icons remain later tasks.
 tooling:
   user_skill:
     name: xiantu-task-executor
@@ -283,25 +291,28 @@ tooling:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-BOSS-001
+  task_id: TASK-P0-BUILD-001
   result: PASS
-  summary: P0教学Boss骨架已完成：金甲将军EnemyData、Boss场景、阶段切换、击败结算面板和Dungeon Boss房接入均通过自动测试
+  summary: P0 Build经济骨架已完成：白板武器、燕无归5把武器、14遗物、10格局、灵石经济配置、格局评估和经济模拟均通过自动测试
   changed_files:
     - production_registry.json
     - data/registry/data_registry.json
-    - gameplay/bosses/tutorial_boss_controller.gd
-    - gameplay/bosses/TutorialBossRoom.tscn
-    - gameplay/dungeon/dungeon_runtime.gd
-    - tests/integration/test_boss_p0.gd
-    - tools/run_boss_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-BOSS-001/results.json
+    - gameplay/build/build_economy_evaluator.gd
+    - tests/integration/test_build_economy_p0.gd
+    - tools/run_build_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-BUILD-001/results.json
   tests:
-    run_id: RUN-20260715-BOSS-TASK-P0-BOSS-001
-    report_path: test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md
-    suites_requested: [SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
-    suites_executed: [SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
+    run_id: RUN-20260715-BUILD-TASK-P0-BUILD-001
+    report_path: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
+    suites_requested: [SUITE-BUILD-ECONOMY-P0, SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
+    suites_executed: [SUITE-BUILD-ECONOMY-P0, SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
     passed:
+      - TEST-BUILD-WEAPON-001
+      - TEST-BUILD-RELIC-002
+      - TEST-BUILD-PATTERN-003
+      - TEST-ECONOMY-SIM-004
+      - TEST-BUILD-LOOP-005
       - TEST-BOSS-DATA-001
       - TEST-BOSS-SCENE-002
       - TEST-BOSS-PHASE-003
@@ -332,7 +343,7 @@ handoff:
       - TEST-DATA-REFERENCES-003
       - TEST-DATA-PHASE-004
       - TEST-DATA-REGISTRY-005
-      - TEST-BOSS-BOOTSTRAP-006
+      - TEST-BUILD-BOOTSTRAP-006
     failed: []
     blocked: []
     skipped: []
@@ -341,10 +352,10 @@ handoff:
     - GitHub PR creation unavailable because gh CLI is not installed.
     - GitHub connector did not list lfg357 repositories during audit.
     - User-level Skill validator quick_validate.py is blocked by missing PyYAML; custom helper scripts passed.
-    - Boss implementation is a P0 skeleton only; full skill AI, player-driven Boss combat, reward choice economy, save/session flow, final art, audio, and P1/P2 Bosses are not claimed.
+    - Build/economy implementation is a P0 skeleton only; final inventory UI, drag/drop five-element plate, shop UI, altar UI, reward choice UI, save/session economy, final icons, and full player-driven reward choices are not claimed.
   blockers: []
-  next_task_id: TASK-P0-BUILD-001
-  resume_instructions: 读取AGENTS、CURRENT、主设计武器/遗物/格局/灵石经济相关章节、数据规格Build经济记录和TESTING中的SUITE-BUILD-ECONOMY-P0要求后，执行TASK-P0-BUILD-001；不得自动启用P1/P2内容或完整未来Build池
+  next_task_id: TASK-P0-VISUAL-001
+  resume_instructions: 读取AGENTS、CURRENT、主设计视觉Profile/Preview/VFX相关章节、美术Prompt P0占位/验收要求和TESTING中的SUITE-VISUAL-P0要求后，执行TASK-P0-VISUAL-001；不得把未验收AI图或概念图声明为正式资产
 ```
 
 ## 9. 新会话恢复协议

@@ -1,22 +1,17 @@
-﻿# P0 Boss Test Report
+﻿# P0 Build Economy Test Report
 
-test_run_id: RUN-20260715-BOSS-TASK-P0-BOSS-001
-task_id: TASK-P0-BOSS-001
+test_run_id: RUN-20260715-BUILD-TASK-P0-BUILD-001
+task_id: TASK-P0-BUILD-001
 conclusion: PASS
 
 ## Requested
 
-- SUITE-BOSS-P0
-- SUITE-DUNGEON-SEED
-- SUITE-ENEMY-ROOM
-- SUITE-ENEMY-COMPONENT-P0
-- SUITE-ENEMY-AI-P0
-- SUITE-COMBAT-CORE
-- SUITE-DATA-STATIC
-- SUITE-P0-BOOTSTRAP
+- SUITE-BUILD-ECONOMY-P0
+- boss_dungeon_room_enemy_combat_bootstrap_regression
 
 ## Executed
 
+- SUITE-BUILD-ECONOMY-P0
 - SUITE-BOSS-P0
 - SUITE-DUNGEON-SEED
 - SUITE-ENEMY-ROOM
@@ -28,6 +23,11 @@ conclusion: PASS
 
 ## Passed
 
+- TEST-BUILD-WEAPON-001
+- TEST-BUILD-RELIC-002
+- TEST-BUILD-PATTERN-003
+- TEST-ECONOMY-SIM-004
+- TEST-BUILD-LOOP-005
 - TEST-BOSS-DATA-001
 - TEST-BOSS-SCENE-002
 - TEST-BOSS-PHASE-003
@@ -58,7 +58,7 @@ conclusion: PASS
 - TEST-DATA-REFERENCES-003
 - TEST-DATA-PHASE-004
 - TEST-DATA-REGISTRY-005
-- TEST-BOSS-BOOTSTRAP-006
+- TEST-BUILD-BOOTSTRAP-006
 
 
 ## Failed
@@ -79,5 +79,5 @@ conclusion: PASS
 
 ## Risks
 
-- Boss is a P0 skeleton: phase state, readable placeholder telegraph, forced defeat test path, and settlement panel only.
-- Full skill AI, player-driven Boss combat, reward choice economy, save/session flow, final art, audio, and P1/P2 Bosses are not claimed.
+- Build/economy is a P0 skeleton: data pool, evaluator, pattern matching, and deterministic floor economy simulation only.
+- Final inventory UI, drag/drop five-element plate, shop UI, altar UI, save/session economy, final icons, and full player-driven reward choices are not claimed.

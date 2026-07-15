@@ -41,7 +41,7 @@
       "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
       "registry_version": "0.1.0",
       "current_enabled_phase": "P0",
-      "record_count": 5,
+      "record_count": 8,
       "content_pool_ids": [],
       "requires_data_ids": []
     },
@@ -343,6 +343,213 @@
       "requires_data_ids": [
         "char_yan_wugui"
       ],
+      "content_pool_ids": []
+    },
+    {
+      "id": "enemy_blade_spirit",
+      "schema": "EnemyData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-ENEMY-P0-001"
+      ],
+      "design_sections": [
+        "main_spec:10",
+        "main_spec:A.2",
+        "main_spec:B.1",
+        "data_spec:11.1",
+        "data_spec:11.5"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_enemy_body"
+      ],
+      "code_modules": [
+        "res://gameplay/enemies/base_enemy.gd",
+        "res://gameplay/enemies/enemy_ai_controller.gd",
+        "res://gameplay/enemies/BaseEnemy.tscn"
+      ],
+      "test_ids": [
+        "TEST-ENEMY-DATA-001",
+        "TEST-ENEMY-COMPONENT-002",
+        "TEST-ENEMY-AI-003",
+        "TEST-ENEMY-HURT-DEATH-004",
+        "TEST-ENEMY-DROP-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 first-layer normal chase enemy skeleton; no final art, room spawn pool, or drop economy integration claimed.",
+      "display_name": "刀灵",
+      "tier": "Normal",
+      "region": 1,
+      "element": "metal",
+      "ai_type": "chase",
+      "max_hp": 28,
+      "attack": 10,
+      "armor": 0,
+      "move_speed": 180,
+      "poise": 25,
+      "status_resist": 1.0,
+      "knockback_resist": 0.0,
+      "detect_range": 260,
+      "preferred_range": 36,
+      "attack_range": 34,
+      "attack_windup": 0.35,
+      "attack_duration": 0.12,
+      "attack_recovery": 0.35,
+      "attack_set": [],
+      "behavior_params": {
+        "contact_damage": true
+      },
+      "stone_drop_min": 3,
+      "stone_drop_max": 5,
+      "relic_drop_table": [],
+      "threat_cost": 25,
+      "visual_profile_id": "placeholder_enemy_body",
+      "death_vfx_id": "placeholder_enemy_death",
+      "requires_data_ids": [],
+      "content_pool_ids": []
+    },
+    {
+      "id": "enemy_bronze_guard",
+      "schema": "EnemyData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-ENEMY-P0-001"
+      ],
+      "design_sections": [
+        "main_spec:10",
+        "main_spec:A.2",
+        "main_spec:B.1",
+        "data_spec:11.1",
+        "data_spec:11.5"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_enemy_body"
+      ],
+      "code_modules": [
+        "res://gameplay/enemies/base_enemy.gd",
+        "res://gameplay/enemies/enemy_ai_controller.gd",
+        "res://gameplay/enemies/BaseEnemy.tscn"
+      ],
+      "test_ids": [
+        "TEST-ENEMY-DATA-001",
+        "TEST-ENEMY-COMPONENT-002",
+        "TEST-ENEMY-AI-003",
+        "TEST-ENEMY-HURT-DEATH-004",
+        "TEST-ENEMY-DROP-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 first-layer normal shielder enemy skeleton; shield facing/mitigation details deferred to later combat tuning.",
+      "display_name": "铜甲",
+      "tier": "Normal",
+      "region": 1,
+      "element": "metal",
+      "ai_type": "shielder",
+      "max_hp": 46,
+      "attack": 8,
+      "armor": 20,
+      "move_speed": 145,
+      "poise": 42,
+      "status_resist": 1.0,
+      "knockback_resist": 0.2,
+      "detect_range": 240,
+      "preferred_range": 34,
+      "attack_range": 32,
+      "attack_windup": 0.45,
+      "attack_duration": 0.16,
+      "attack_recovery": 0.45,
+      "attack_set": [],
+      "behavior_params": {
+        "front_guard_placeholder": true
+      },
+      "stone_drop_min": 3,
+      "stone_drop_max": 5,
+      "relic_drop_table": [],
+      "threat_cost": 38,
+      "visual_profile_id": "placeholder_enemy_body",
+      "death_vfx_id": "placeholder_enemy_death",
+      "requires_data_ids": [],
+      "content_pool_ids": []
+    },
+    {
+      "id": "enemy_dart_thrower",
+      "schema": "EnemyData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-ENEMY-P0-001"
+      ],
+      "design_sections": [
+        "main_spec:10",
+        "main_spec:A.2",
+        "main_spec:B.1",
+        "data_spec:11.1",
+        "data_spec:11.5"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_enemy_body"
+      ],
+      "code_modules": [
+        "res://gameplay/enemies/base_enemy.gd",
+        "res://gameplay/enemies/enemy_ai_controller.gd",
+        "res://gameplay/enemies/BaseEnemy.tscn"
+      ],
+      "test_ids": [
+        "TEST-ENEMY-DATA-001",
+        "TEST-ENEMY-COMPONENT-002",
+        "TEST-ENEMY-AI-003",
+        "TEST-ENEMY-HURT-DEATH-004",
+        "TEST-ENEMY-DROP-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 first-layer normal ranged enemy skeleton; projectile creation is deferred and not claimed.",
+      "display_name": "镖手",
+      "tier": "Normal",
+      "region": 1,
+      "element": "metal",
+      "ai_type": "ranged",
+      "max_hp": 22,
+      "attack": 12,
+      "armor": 0,
+      "move_speed": 160,
+      "poise": 18,
+      "status_resist": 1.0,
+      "knockback_resist": 0.0,
+      "detect_range": 300,
+      "preferred_range": 150,
+      "attack_range": 170,
+      "attack_windup": 0.5,
+      "attack_duration": 0.12,
+      "attack_recovery": 0.6,
+      "attack_set": [],
+      "behavior_params": {
+        "projectile_placeholder": true
+      },
+      "stone_drop_min": 3,
+      "stone_drop_max": 5,
+      "relic_drop_table": [],
+      "threat_cost": 23,
+      "visual_profile_id": "placeholder_enemy_body",
+      "death_vfx_id": "placeholder_enemy_death",
+      "requires_data_ids": [],
       "content_pool_ids": []
     }
   ]

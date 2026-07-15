@@ -152,6 +152,50 @@
       "acceptance": "Yan Wugui P0 combo AttackData records, combat timeline validation, placeholder hitbox activation, direct damage formula, dodge/hurt iframe skeleton, feedback timing data, and player/bootstrap/data regressions pass.",
       "last_updated": "2026-07-15",
       "notes": "P0 combat skeleton only; no enemy integration, final animation, formal VFX/audio assets, input binding, low-FPS/pause/object-pool scenarios, or visual QA claimed. Report: test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-ENEMY-P0-001",
+      "task_id": "TASK-P0-ENEMY-001",
+      "phase": "P0",
+      "system": "enemy",
+      "title": "First-layer normal enemy data, base scene, and AI skeleton",
+      "design_section": "main_spec:10,A.2,B.1,F.1.4; data_spec:11.1,11.5",
+      "data_ids": [
+        "enemy_blade_spirit",
+        "enemy_bronze_guard",
+        "enemy_dart_thrower"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_enemy_body"
+      ],
+      "code_modules": [
+        "res://gameplay/enemies/base_enemy.gd",
+        "res://gameplay/enemies/enemy_ai_controller.gd",
+        "res://gameplay/enemies/BaseEnemy.tscn",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/enemies/BaseEnemy.tscn"
+      ],
+      "test_ids": [
+        "TEST-ENEMY-DATA-001",
+        "TEST-ENEMY-COMPONENT-002",
+        "TEST-ENEMY-AI-003",
+        "TEST-ENEMY-HURT-DEATH-004",
+        "TEST-ENEMY-DROP-005",
+        "TEST-ENEMY-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-DATA-001",
+        "TASK-P0-PLAYER-001",
+        "TASK-P0-COMBAT-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Three first-layer normal EnemyData records, BaseEnemy scene, chase/shielder/ranged AI state skeleton, damage/death/drop guards, and combat/data/bootstrap regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 enemy skeleton only; no elite, Boss, room spawn pool, projectile object, shield-facing mitigation, formal art, or economy loop claimed. Report: test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md"
     }
   ]
 }

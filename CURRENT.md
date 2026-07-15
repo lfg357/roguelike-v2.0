@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: P0_SAVE_READY_PERFORMANCE_BLOCKED
+project_state: P0_PERFORMANCE_READY_PLAYTEST_BLOCKED
 current_phase: P0
-current_subphase: P0_PERFORMANCE_NEXT
+current_subphase: P0_PLAYTEST_NEXT
 phase_gate: P0_GATE_BLOCKED
-current_task_id: TASK-P0-PERFORMANCE-001
+current_task_id: TASK-P0-PLAYTEST-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: true
@@ -60,14 +60,14 @@ save_compatibility_required: true
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-PERFORMANCE-001
-objective: Implement the minimal P0 performance smoke/soak runner and metrics report after Save Core.
+task_id: TASK-P0-PLAYTEST-001
+objective: Capture P0 playtest/gate scoring evidence and final P0 gate audit after performance smoke passes.
 requirement_ids:
-  - REQ-P0-PERFORMANCE-001
+  - REQ-P0-GATE-001
 allowed_scope:
-  - performance_smoke_runner
-  - p0_runtime_metrics_capture
-  - performance_report
+  - p0_playtest_evidence
+  - gate_scoring_report
+  - final_p0_gate_audit
   - impacted_regression_tests
   - update_production_registry
   - update_current
@@ -75,23 +75,23 @@ forbidden_scope:
   - gameplay_balance_changes
   - save_schema_changes
   - full_release_optimization
-  - playtest_gate_scoring
+  - new_gameplay_systems
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
   - mark_unrun_tests_as_passed
 required_outputs:
-  - performance smoke/soak runner
-  - SUITE-PERFORMANCE-P0 report
+  - P0 Playtest/gate scoring report
+  - SUITE-P0-GATE report
   - registry/current consistency update
 required_test_suites:
-  - SUITE-PERFORMANCE-P0
+  - SUITE-P0-GATE
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_PERFORMANCE_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_PLAYTEST_001_CONTRACT
 acceptance:
-  - Must not mark P0 Gate passed.
-  - Must actually run SUITE-PERFORMANCE-P0 and impacted regressions.
+  - Must not mark P0 Gate passed unless automated suites and Playtest/gate scoring evidence pass.
+  - Must actually run SUITE-P0-GATE and impacted regressions.
   - Must save test evidence and clearly distinguish PASS, FAIL, BLOCKED, SKIPPED, and NOT_RUN.
-rollback: Revert TASK-P0-SAVE-001 commit to return to P0_SESSION_READY_SAVE_BLOCKED handoff.
+rollback: Revert TASK-P0-PERFORMANCE-001 commit to return to P0_SAVE_READY_PERFORMANCE_BLOCKED handoff.
 ```
 
 ## 4. 从零开发任务队列
@@ -110,9 +110,9 @@ rollback: Revert TASK-P0-SAVE-001 commit to return to P0_SESSION_READY_SAVE_BLOC
 | 10 | `TASK-P0-VISUAL-001` | 建立Profile、Preview、VFXManager并接入通过验收的P0视觉资产 | 3–9 | `SUITE-VISUAL-P0` | `NOT_STARTED` |
 | 11 | `TASK-P0-QA-001` | 完成功能、回归、数据、性能和P0 Playtest闸口 | 1–10 | `SUITE-P0-GATE` | `NOT_STARTED` |
 | 12 | `TASK-P0-SESSION-001` | P0 playable session skeleton from dungeon navigation to Boss settlement | QA blockers | `SUITE-SESSION-P0` | `DONE` |
-| 13 | `TASK-P0-SAVE-001` | P0 save/load core for session state persistence | 12 | `SUITE-SAVE-CORE` | `NEXT` |
-| 14 | `TASK-P0-PERFORMANCE-001` | P0 performance smoke/soak runner and metrics report | 13 | `SUITE-PERFORMANCE-P0` | `NOT_STARTED` |
-| 15 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 14 | `SUITE-P0-GATE` | `NOT_STARTED` |
+| 13 | `TASK-P0-SAVE-001` | P0 save/load core for session state persistence | 12 | `SUITE-SAVE-CORE` | `DONE` |
+| 14 | `TASK-P0-PERFORMANCE-001` | P0 performance smoke/soak runner and metrics report | 13 | `SUITE-PERFORMANCE-P0` | `DONE` |
+| 15 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 14 | `SUITE-P0-GATE` | `NEXT` |
 
 任务不得自动跳级。前一任务未达到验收条件时，后一任务最多进行不改变运行时的设计准备。
 
@@ -180,6 +180,11 @@ completed:
       - REQ-P0-SAVE-001
     summary: Added P0 local session save/load core, P0 session save schema record, atomic temp promotion with backup, corrupt active save recovery, runtime session restore, and SUITE-SAVE-CORE coverage.
     completed_at: 2026-07-15
+  - task_id: TASK-P0-PERFORMANCE-001
+    requirement_ids:
+      - REQ-P0-PERFORMANCE-001
+    summary: Added P0 headless performance smoke runner, metrics extraction, startup/session/save/node-count thresholds, performance report, and impacted save/session/bootstrap regressions.
+    completed_at: 2026-07-15
 partial:
   - task_id: TASK-P0-QA-001
     requirement_ids:
@@ -188,12 +193,12 @@ partial:
     partial_at: 2026-07-15
 blocked:
   - task_id: TASK-P0-QA-001
-    reason: P0 Gate cannot pass until SUITE-PERFORMANCE-P0 and Playtest/gate scoring exist and pass.
+    reason: P0 Gate cannot pass until Playtest/gate scoring evidence exists and passes.
     blocked_at: 2026-07-15
 next_tasks:
-  - task_id: TASK-P0-PERFORMANCE-001
+  - task_id: TASK-P0-PLAYTEST-001
     status: NEXT
-    note: Implement minimal P0 performance smoke/soak runner next; do not start automatically until a new task turn.
+    note: Capture P0 Playtest/gate scoring evidence next; do not start automatically until a new task turn.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -238,15 +243,15 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-SAVE-TASK-P0-SAVE-001
-  report_path: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
+  run_id: RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001
+  report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
   suites_requested:
-    - SUITE-SAVE-CORE
-    - session_data_bootstrap_regression
+    - SUITE-PERFORMANCE-P0
+    - save_session_bootstrap_regression
   suites_executed:
+    - SUITE-PERFORMANCE-P0
     - SUITE-SAVE-CORE
     - SUITE-SESSION-P0
-    - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
   passed: 17
   failed: 0
@@ -254,27 +259,24 @@ last_test_results:
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
 last_changed_files:
   - production_registry.json
   - CURRENT.md
-  - data/registry/data_registry.json
-  - data/schemas/p0_session_save.schema.json
-  - core/save/save_manager.gd
-  - gameplay/dungeon/dungeon_runtime.gd
-  - tests/save/test_save_core.gd
-  - tools/run_save_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-SAVE-001/results.json
+  - tests/performance/test_performance_p0.gd
+  - tools/run_performance_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/results.json
+  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Save Core and impacted regressions passed, but P0 Gate remains blocked.
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Performance, Save, Session, and Bootstrap regressions passed, but P0 Gate remains blocked.
 known_issues:
-  - No P0 performance soak or benchmark runner exists yet.
   - No P0 Playtest/gate scoring evidence exists yet.
   - Session is a playable placeholder skeleton only: room clear, Boss defeat, and settlement are test/placeholder-driven; no full reward choice UX is claimed.
 technical_debt:
-  - Save test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
+  - Performance test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
+  - Performance coverage is headless smoke/short-soak only; release-grade profiling remains future work.
   - Save Core is local-only and P0 schema-only; cloud sync, accounts, release migration framework, and save UI remain outside current scope.
   - Final art acceptance remains outside this placeholder session result.
 ```
@@ -284,36 +286,33 @@ technical_debt:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-SAVE-001
+  task_id: TASK-P0-PERFORMANCE-001
   result: DONE
-  summary: P0 Save Core completed. Godot headless Save Core and impacted regressions ran with 17 passes and 0 failures. P0 Gate remains blocked by missing Performance soak and Playtest/gate scoring.
+  summary: P0 Performance smoke completed. Godot headless Performance, Save, Session, and Bootstrap regressions ran with 17 passes and 0 failures. P0 Gate remains blocked by missing Playtest/gate scoring.
   changed_files:
     - production_registry.json
     - CURRENT.md
-    - data/registry/data_registry.json
-    - data/schemas/p0_session_save.schema.json
-    - core/save/save_manager.gd
-    - gameplay/dungeon/dungeon_runtime.gd
-    - tests/save/test_save_core.gd
-    - tools/run_save_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-SAVE-001/results.json
+    - tests/performance/test_performance_p0.gd
+    - tools/run_performance_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/results.json
+    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-SAVE-TASK-P0-SAVE-001
-    report_path: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md
-    suites_requested: [SUITE-SAVE-CORE, session_data_bootstrap_regression]
+    run_id: RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001
+    report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+    metric_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
+    suites_requested: [SUITE-PERFORMANCE-P0, save_session_bootstrap_regression]
     passed: 17
     failed: 0
     blocked: 0
     skipped: 0
     not_run: 0
   blockers:
-    - SUITE-PERFORMANCE-P0 missing soak/performance runner.
     - SUITE-P0-GATE missing Playtest/gate scoring.
-  next_task_id: TASK-P0-PERFORMANCE-001
-  resume_instructions: Start TASK-P0-PERFORMANCE-001 next. Do not mark P0 Gate passed until Performance and Playtest evidence exist and pass.
+  next_task_id: TASK-P0-PLAYTEST-001
+  resume_instructions: Start TASK-P0-PLAYTEST-001 next. Do not mark P0 Gate passed unless Playtest/gate scoring evidence exists and passes.
 ```
 
 ## 9. 新会话恢复协议

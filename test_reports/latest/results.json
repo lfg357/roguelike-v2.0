@@ -1,16 +1,16 @@
 ﻿{
-    "test_run_id":  "RUN-20260715-SAVE-TASK-P0-SAVE-001",
-    "task_id":  "TASK-P0-SAVE-001",
+    "test_run_id":  "RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001",
+    "task_id":  "TASK-P0-PERFORMANCE-001",
     "spec_set_version":  "6.0",
     "data_snapshot":  "data/registry/data_registry.json",
     "suites_requested":  [
-                             "SUITE-SAVE-CORE",
-                             "session_data_bootstrap_regression"
+                             "SUITE-PERFORMANCE-P0",
+                             "save_session_bootstrap_regression"
                          ],
     "suites_executed":  [
+                            "SUITE-PERFORMANCE-P0",
                             "SUITE-SAVE-CORE",
                             "SUITE-SESSION-P0",
-                            "SUITE-DATA-STATIC",
                             "SUITE-P0-BOOTSTRAP"
                         ],
     "tests_total":  17,
@@ -19,9 +19,17 @@
     "blocked":  0,
     "skipped":  0,
     "not_run":  0,
-    "report_path":  "test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md",
+    "report_path":  "test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md",
+    "metric_paths":  [
+                         "test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json"
+                     ],
     "conclusion":  "PASS",
     "passed_ids":  [
+                       "TEST-PERF-STARTUP-001",
+                       "TEST-PERF-SESSION-002",
+                       "TEST-PERF-SAVE-003",
+                       "TEST-PERF-NODECOUNT-004",
+                       "TEST-PERF-METRICS-005",
                        "TEST-SAVE-EMPTY-001",
                        "TEST-SAVE-WRITE-002",
                        "TEST-SAVE-READ-003",
@@ -33,12 +41,7 @@
                        "TEST-SESSION-BOSS-003",
                        "TEST-SESSION-SETTLEMENT-004",
                        "TEST-SESSION-BLOCKERS-005",
-                       "TEST-DATA-SCHEMA-001",
-                       "TEST-DATA-ID-002",
-                       "TEST-DATA-REFERENCES-003",
-                       "TEST-DATA-PHASE-004",
-                       "TEST-DATA-REGISTRY-005",
-                       "TEST-SAVE-BOOTSTRAP-007"
+                       "TEST-PERF-BOOTSTRAP-006"
                    ],
     "failed_ids":  [
 

@@ -560,6 +560,40 @@
       "acceptance": "Local P0 session save/load core, schema record, atomic temp promotion with backup, corrupt active save recovery, runtime session restore, and required regressions pass. Cloud sync, accounts, release migration framework, save UI, performance soak, and Playtest scoring are not claimed.",
       "last_updated": "2026-07-15",
       "notes": "Report: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md. P0 Gate remains incomplete until Performance P0 and Playtest/gate scoring pass."
+    },
+    {
+      "requirement_id": "REQ-P0-PERFORMANCE-001",
+      "task_id": "TASK-P0-PERFORMANCE-001",
+      "phase": "P0",
+      "system": "performance",
+      "title": "P0 performance smoke and metrics runner",
+      "design_section": "main_spec:23.5; testing:10,17",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [
+        "res://tests/performance/test_performance_p0.gd",
+        "res://tools/run_performance_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn"
+      ],
+      "test_ids": [
+        "TEST-PERF-STARTUP-001",
+        "TEST-PERF-SESSION-002",
+        "TEST-PERF-SAVE-003",
+        "TEST-PERF-NODECOUNT-004",
+        "TEST-PERF-METRICS-005",
+        "TEST-PERF-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-SAVE-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "P0 headless performance smoke runner captures startup, session path, frame wait, node count, and save/load metrics; required save/session/bootstrap regressions pass. This is not a release-grade profiler pass and does not claim Playtest gate scoring.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md. Metrics: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json. P0 Gate remains incomplete until Playtest/gate scoring passes."
     }
   ]
 }

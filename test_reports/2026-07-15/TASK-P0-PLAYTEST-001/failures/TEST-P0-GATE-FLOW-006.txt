@@ -1,0 +1,1 @@
+﻿PRODUCT_DEFECT: F5 enters the START placeholder directly. Required main menu -> preparation room -> start-game flow is absent.

@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: P0_COMBAT_PRESENTATION_READY_PLAYTEST_BLOCKED
+project_state: P0_PLAYTEST_FAILED_PLAYABLE_SHELL_REWORK_REQUIRED
 current_phase: P0
-current_subphase: P0_PLAYTEST_NEXT
-phase_gate: P0_GATE_BLOCKED
-current_task_id: TASK-P0-PLAYTEST-001
+current_subphase: P0_PLAYABLE_SHELL_REWORK_NEXT
+phase_gate: P0_GATE_FAILED
+current_task_id: TASK-P0-PLAYABLE-SHELL-002
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: true
@@ -60,38 +60,53 @@ save_compatibility_required: true
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-PLAYTEST-001
-objective: Capture P0 playtest/gate scoring evidence and final P0 gate audit after performance smoke passes.
+task_id: TASK-P0-PLAYABLE-SHELL-002
+objective: Add the required main-menu and preparation-room entry flow, then rebuild the P0 runtime HUD and screen composition into a coherent playtest-quality shell using the strongest v1.0/v1.1 patterns without copying their monolithic architecture.
 requirement_ids:
   - REQ-P0-GATE-001
+  - REQ-P0-PLAYABLE-UX-001
+  - REQ-P0-COMBAT-PRESENTATION-001
 allowed_scope:
-  - p0_playtest_evidence
-  - gate_scoring_report
-  - final_p0_gate_audit
+  - content_bootstrap_entry_flow
+  - main_menu_and_preparation_room
+  - presentation_ui_theme_and_components
+  - p0_runtime_hud_and_screen_composition
+  - dungeon_and_combat_presentation_layout
   - impacted_regression_tests
   - update_production_registry
   - update_current
 forbidden_scope:
   - gameplay_balance_changes
   - save_schema_changes
-  - full_release_optimization
   - new_gameplay_systems
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
   - mark_unrun_tests_as_passed
 required_outputs:
-  - P0 Playtest/gate scoring report
-  - SUITE-P0-GATE report
+  - Clickable main menu with start-game entry
+  - Minimal preparation room with Yan Wugui selection and departure action
+  - Readable HP, currency, weapon, room objective, map, controls, and combat feedback HUD
+  - Stable 1280x720 composition with no large accidental empty bands or overlaps
+  - Playable-shell regression report
   - registry/current consistency update
 required_test_suites:
-  - SUITE-P0-GATE
+  - SUITE-PLAYABLE-SHELL-P0
+  - impacted_p0_regressions
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_PLAYTEST_001_CONTRACT
+  - TEST-SHELL-MENU-001
+  - TEST-SHELL-PREPARATION-002
+  - TEST-SHELL-HUD-003
+  - TEST-SHELL-LAYOUT-004
+  - TEST-SHELL-SESSION-005
+  - TEST-SHELL-BOOTSTRAP-006
 acceptance:
-  - Must not mark P0 Gate passed unless automated suites and Playtest/gate scoring evidence pass.
-  - Must actually run SUITE-P0-GATE and impacted regressions.
-  - Must save test evidence and clearly distinguish PASS, FAIL, BLOCKED, SKIPPED, and NOT_RUN.
-rollback: Revert TASK-P0-PERFORMANCE-001 commit to return to P0_SAVE_READY_PERFORMANCE_BLOCKED handoff.
+  - F5 opens a usable title screen instead of entering a placeholder room directly.
+  - Start game leads through a minimal preparation state into the existing P0 session.
+  - Runtime HUD exposes player HP, currency, weapon, room objective, map, and controls without overlaps at 1280x720.
+  - Combat remains mechanically unchanged while the presentation is visually coherent enough for a new observed Playtest.
+  - Old-project patterns may be adapted, but no monolithic Main.gd or unregistered final asset may be copied.
+  - Required tests must actually run and save evidence.
+rollback: Revert TASK-P0-PLAYABLE-SHELL-002 changes to return to the recorded failed Playtest candidate; preserve the TASK-P0-PLAYTEST-001 failure report.
 ```
 
 ## 4. 从零开发任务队列
@@ -112,9 +127,11 @@ rollback: Revert TASK-P0-PERFORMANCE-001 commit to return to P0_SAVE_READY_PERFO
 | 12 | `TASK-P0-SESSION-001` | P0 playable session skeleton from dungeon navigation to Boss settlement | QA blockers | `SUITE-SESSION-P0` | `DONE` |
 | 13 | `TASK-P0-SAVE-001` | P0 save/load core for session state persistence | 12 | `SUITE-SAVE-CORE` | `DONE` |
 | 14 | `TASK-P0-PERFORMANCE-001` | P0 performance smoke/soak runner and metrics report | 13 | `SUITE-PERFORMANCE-P0` | `DONE` |
-| 15 | `TASK-P0-PLAYABLE-UX-001` | P0 human-verifiable playable UX pass before formal Playtest | 14 | `SUITE-PLAYABLE-UX-P0` | `DONE` |
-| 16 | `TASK-P0-COMBAT-PRESENTATION-001` | P0 combat screen presentation pass based on v1.0/v1.1 reference strengths | 15 | `SUITE-COMBAT-PRESENTATION-P0` | `DONE` |
-| 17 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 16 | `SUITE-P0-GATE` | `NEXT` |
+| 15 | `TASK-P0-PLAYABLE-UX-001` | P0 human-verifiable playable UX pass before formal Playtest | 14 | `SUITE-PLAYABLE-UX-P0` | `REWORK_REQUIRED` |
+| 16 | `TASK-P0-COMBAT-PRESENTATION-001` | P0 combat screen presentation pass based on v1.0/v1.1 reference strengths | 15 | `SUITE-COMBAT-PRESENTATION-P0` | `REWORK_REQUIRED` |
+| 17 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 16 | `SUITE-P0-GATE` | `FAILED` |
+| 18 | `TASK-P0-PLAYABLE-SHELL-002` | Main menu, preparation flow, HUD and runtime composition remediation | 17 | `SUITE-PLAYABLE-SHELL-P0` | `NEXT` |
+| 19 | `TASK-P0-PLAYTEST-002` | Repeat observed Playtest and P0 gate scoring after shell remediation | 18 | `SUITE-P0-GATE` | `NOT_STARTED` |
 
 任务不得自动跳级。前一任务未达到验收条件时，后一任务最多进行不改变运行时的设计准备。
 
@@ -187,30 +204,38 @@ completed:
       - REQ-P0-PERFORMANCE-001
     summary: Added P0 headless performance smoke runner, metrics extraction, startup/session/save/node-count thresholds, performance report, and impacted save/session/bootstrap regressions.
     completed_at: 2026-07-15
+partial:
   - task_id: TASK-P0-PLAYABLE-UX-001
     requirement_ids:
       - REQ-P0-PLAYABLE-UX-001
-    summary: Added minimum human-verifiable P0 HUD, attack/confirm feedback, room state, exit guidance, combat log, Boss settlement readability, and playable UX regression coverage.
-    completed_at: 2026-07-15
+    summary: Automated UX assertions passed, but TASK-P0-PLAYTEST-001 observed that the first screen lacks the required main-menu/preparation flow and a usable player HUD. LOCKED status withdrawn; rework required.
+    partial_at: 2026-07-15
   - task_id: TASK-P0-COMBAT-PRESENTATION-001
     requirement_ids:
       - REQ-P0-COMBAT-PRESENTATION-001
-    summary: Referenced roguelike-v1.0/v1.1 combat presentation patterns and added centered arena composition, compact map/HUD layout, enemy HP bars, slash arcs, hit impact rings, floating damage text, and death tint without copying final assets; corrected the combat room world-position regression that pushed the arena to the lower-right of the camera view.
-    completed_at: 2026-07-15
-partial:
+    summary: Structural layout and feedback assertions passed, but TASK-P0-PLAYTEST-001 observed that the overall combat screen remains visibly placeholder and is not playtest quality. LOCKED status withdrawn; rework required.
+    partial_at: 2026-07-15
+  - task_id: TASK-P0-PLAYTEST-001
+    requirement_ids:
+      - REQ-P0-GATE-001
+    summary: First observed project-owner session and Godot runtime comparison completed. Automated regressions passed, but entry flow, HUD, and combat presentation failed; formal 3-5 player scoring was not run.
+    partial_at: 2026-07-15
   - task_id: TASK-P0-QA-001
     requirement_ids:
       - REQ-P0-GATE-001
     summary: P0 QA runner executed available regressions and report/registry checks; manual Godot runtime and VisualPreview screenshots captured.
     partial_at: 2026-07-15
 blocked:
+  - task_id: TASK-P0-PLAYTEST-001
+    reason: P0 Gate failed because the candidate opens directly into a START placeholder, lacks the required main-menu/preparation flow and usable player HUD, and is not yet presentation-ready for formal questionnaire scoring.
+    blocked_at: 2026-07-15
   - task_id: TASK-P0-QA-001
-    reason: P0 Gate cannot pass until Playtest/gate scoring evidence exists and passes.
+    reason: P0 Gate failed the observed Playtest because the candidate lacks the required entry flow, usable HUD composition, and playtest-quality combat presentation.
     blocked_at: 2026-07-15
 next_tasks:
-  - task_id: TASK-P0-PLAYTEST-001
+  - task_id: TASK-P0-PLAYABLE-SHELL-002
     status: NEXT
-    note: Capture P0 Playtest/gate scoring evidence next; do not start automatically until a new task turn.
+    note: Rebuild the P0 playable shell using modular main-menu, preparation-flow, HUD, map/objective and combat-composition components; repeat Playtest only after this task passes.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -255,43 +280,53 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-COMBAT-PRESENTATION-TASK-P0-COMBAT-PRESENTATION-001
-  report_path: test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md
+  run_id: RUN-20260715-PLAYTEST-TASK-P0-PLAYTEST-001
+  report_path: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
   suites_requested:
-    - SUITE-COMBAT-PRESENTATION-P0
-    - playable_ux_session_save_performance_bootstrap_regression
+    - SUITE-P0-GATE
+    - impacted_p0_regressions
   suites_executed:
-    - SUITE-COMBAT-PRESENTATION-P0
-    - SUITE-PLAYABLE-UX-P0
+    - SUITE-VISUAL-P0
+    - SUITE-BUILD-ECONOMY-P0
+    - SUITE-BOSS-P0
+    - SUITE-DUNGEON-SEED
+    - SUITE-ENEMY-ROOM
+    - SUITE-COMBAT-CORE
+    - SUITE-DATA-STATIC
     - SUITE-SESSION-P0
     - SUITE-SAVE-CORE
     - SUITE-PERFORMANCE-P0
+    - SUITE-COMBAT-PRESENTATION-P0
+    - SUITE-PLAYABLE-UX-P0
     - SUITE-P0-BOOTSTRAP
-  passed: 29
-  failed: 0
+    - manual_runtime_comparison
+    - observed_playtest
+  passed: 71
+  failed: 4
   blocked: 0
   skipped: 0
-  not_run: 0
-  conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md
+  not_run: 1
+  conclusion: FAIL
+last_test_report_path: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
 last_changed_files:
   - production_registry.json
   - CURRENT.md
-  - gameplay/dungeon/dungeon_runtime.gd
-  - gameplay/rooms/combat_room_controller.gd
-  - gameplay/enemies/base_enemy.gd
-  - tests/integration/test_combat_presentation_p0.gd
-  - tools/run_combat_presentation_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/results.json
+  - tools/run_p0_gate_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/results.json
+  - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/screenshots/user_playtest_ui_gap.png
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Combat Presentation, Playable UX, Session, Save, Performance, and Bootstrap regressions passed, but P0 Gate remains blocked until formal Playtest/gate scoring.
+last_known_good_build: NOT_EXPORTED; Godot 4.7 automated P0 regressions pass, but the observed candidate is rejected for missing entry flow, unusable HUD composition, and placeholder combat presentation.
 known_issues:
-  - No P0 Playtest/gate scoring evidence exists yet.
-  - Runtime now has code-native placeholder combat presentation, but no full reward choice UX, balance approval, final art, or formal Playtest pass is claimed.
+  - F5 enters the START placeholder directly; main menu and preparation room are absent.
+  - Player HP, currency, weapon, objective, map and controls are not presented as a coherent usable HUD.
+  - Combat remains code-native placeholder presentation and is not ready for formal 3-5 player scoring.
+  - Formal P0 questionnaire scoring is NOT_RUN until TASK-P0-PLAYABLE-SHELL-002 passes.
 technical_debt:
-  - Combat presentation is code-native placeholder rendering inspired by v1.0/v1.1 patterns; later art/UI tasks should replace it with approved assets and final composition.
+  - Existing UX and presentation tests are structural and did not protect first-screen usability or overall composition; TASK-P0-PLAYABLE-SHELL-002 must add flow and layout regressions.
+  - v1.0/v1.1 provide useful title-screen, ink-theme, HUD, map and objective-panel patterns, but their monolithic Main.gd architecture must not be copied.
+  - Combat presentation remains code-native placeholder rendering; no final art/UI asset is claimed.
   - Performance test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
   - Performance coverage is headless smoke/short-soak only; release-grade profiling remains future work.
   - Save Core is local-only and P0 schema-only; cloud sync, accounts, release migration framework, and save UI remain outside current scope.
@@ -303,34 +338,33 @@ technical_debt:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-COMBAT-PRESENTATION-001
-  result: DONE
-  summary: P0 Combat Presentation pass completed and lower-right combat room offset regression corrected. Godot headless Combat Presentation, Playable UX, Session, Save, Performance, and Bootstrap regressions ran with 29 passes and 0 failures. P0 Gate remains blocked by missing formal Playtest/gate scoring.
+  task_id: TASK-P0-PLAYTEST-001
+  result: FAIL
+  summary: First observed P0 Playtest and Godot runtime comparison rejected the candidate. 71 automated checks passed, but the gate recorded 4 failures for missing main-menu/preparation flow, unusable HUD composition, placeholder combat presentation, and the overall SUITE-P0-GATE result; formal questionnaire scoring remains NOT_RUN.
   changed_files:
     - production_registry.json
     - CURRENT.md
-    - gameplay/dungeon/dungeon_runtime.gd
-    - gameplay/rooms/combat_room_controller.gd
-    - gameplay/enemies/base_enemy.gd
-    - tests/integration/test_combat_presentation_p0.gd
-    - tools/run_combat_presentation_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/results.json
+    - tools/run_p0_gate_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/results.json
+    - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/screenshots/user_playtest_ui_gap.png
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-COMBAT-PRESENTATION-TASK-P0-COMBAT-PRESENTATION-001
-    report_path: test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md
-    suites_requested: [SUITE-COMBAT-PRESENTATION-P0, playable_ux_session_save_performance_bootstrap_regression]
-    passed: 29
-    failed: 0
+    run_id: RUN-20260715-PLAYTEST-TASK-P0-PLAYTEST-001
+    report_path: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
+    suites_requested: [SUITE-P0-GATE, impacted_p0_regressions]
+    passed: 71
+    failed: 4
     blocked: 0
     skipped: 0
-    not_run: 0
+    not_run: 1
   blockers:
-    - SUITE-P0-GATE still missing formal Playtest/gate scoring.
-  next_task_id: TASK-P0-PLAYTEST-001
-  resume_instructions: Start TASK-P0-PLAYTEST-001 next using the improved combat presentation. Do not mark P0 Gate passed unless Playtest/gate scoring evidence exists and passes.
+    - Missing main menu and preparation-room entry flow.
+    - Missing coherent player HUD and playtest-quality combat composition.
+    - Formal 3-5 player scoring cannot begin until the failed shell is remediated.
+  next_task_id: TASK-P0-PLAYABLE-SHELL-002
+  resume_instructions: Start TASK-P0-PLAYABLE-SHELL-002 next. Adapt the useful v1.0/v1.1 title-screen, ink-theme, HUD, map and objective-panel patterns into modular v2.0 presentation components; do not copy the old monolithic Main.gd or claim final art.
 ```
 
 ## 9. 新会话恢复协议

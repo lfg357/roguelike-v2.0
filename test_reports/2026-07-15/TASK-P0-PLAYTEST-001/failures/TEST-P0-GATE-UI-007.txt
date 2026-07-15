@@ -1,0 +1,1 @@
+﻿PRODUCT_DEFECT: Runtime lacks a usable player HP/currency/weapon HUD and leaves large unstructured grey/black regions in the 1280x720 composition.

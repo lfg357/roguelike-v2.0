@@ -1,0 +1,1 @@
+﻿P0 Gate failed. Automated regressions pass, but observed entry-flow, UI, and combat-presentation product defects block formal scoring.

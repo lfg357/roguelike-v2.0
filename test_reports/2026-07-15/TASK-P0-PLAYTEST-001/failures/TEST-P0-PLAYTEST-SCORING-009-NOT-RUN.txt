@@ -1,0 +1,1 @@
+﻿Formal 3-5 player questionnaire scoring was not run because the candidate failed entry-flow and UI preconditions during the first observed session.

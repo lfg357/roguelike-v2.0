@@ -440,11 +440,11 @@
     },
     {
       "requirement_id": "REQ-P0-GATE-001",
-      "task_id": "TASK-P0-QA-001",
+      "task_id": "TASK-P0-PLAYTEST-001",
       "phase": "P0",
       "system": "qa",
-      "title": "P0 gate QA audit and visual runtime inspection",
-      "design_section": "main_spec:3.2,22.4,23.3,23.5,32.3,F.1.12; testing:5,11,14",
+      "title": "P0 gate audit and observed playtest",
+      "design_section": "main_spec:20.1,22.4,23.6,F.1.1,F.1.12; testing:9.2,11,14",
       "data_ids": [],
       "prompt_ids": [],
       "asset_ids": [
@@ -465,16 +465,20 @@
         "TEST-P0-GATE-REGISTRY-002",
         "TEST-P0-GATE-RUNTIME-003",
         "TEST-P0-GATE-VISUAL-004",
-        "TEST-P0-GATE-BLOCKERS-005"
+        "TEST-P0-GATE-BLOCKERS-005",
+        "TEST-P0-GATE-FLOW-006",
+        "TEST-P0-GATE-UI-007",
+        "TEST-P0-GATE-COMBAT-008",
+        "TEST-P0-PLAYTEST-SCORING-009"
       ],
       "dependencies": [
-        "TASK-P0-VISUAL-001"
+        "TASK-P0-COMBAT-PRESENTATION-001"
       ],
       "status": "BLOCKED",
       "owner": "codex",
-      "acceptance": "P0 gate is not approved: available regressions and manual visual runtime inspection ran, but session automation, save-core tests, performance soak, and Playtest/gate scoring are missing.",
+      "acceptance": "P0 gate failed: automated regressions pass, but the observed candidate enters a START placeholder directly, lacks the required main-menu/preparation flow and usable player HUD, and does not yet provide playtest-quality combat presentation.",
       "last_updated": "2026-07-15",
-      "notes": "Report: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md. Screenshots: godot_runtime_start.png and godot_visual_preview.png."
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md. User evidence: screenshots/user_playtest_ui_gap.png. Formal 3-5 player questionnaire scoring is NOT_RUN until the playable-shell remediation passes."
     },
     {
       "requirement_id": "REQ-P0-SESSION-001",
@@ -632,11 +636,11 @@
       "dependencies": [
         "TASK-P0-PERFORMANCE-001"
       ],
-      "status": "LOCKED",
+      "status": "BLOCKED",
       "owner": "codex",
       "acceptance": "Runtime exposes readable HUD, attack/confirm controls, enemy clear feedback, exit guidance, Boss settlement feedback, and required UX/session/save/performance/bootstrap regressions pass.",
       "last_updated": "2026-07-15",
-      "notes": "Report: test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md. This corrects the prior implementation drift where the session skeleton was technically navigable but not sufficiently human-verifiable. P0 Gate still requires formal Playtest/gate scoring."
+      "notes": "Automated report: test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md. Human observation in TASK-P0-PLAYTEST-001 invalidated LOCKED status: the first screen lacks the required main-menu/preparation flow and a usable player HUD. Rework required."
     },
     {
       "requirement_id": "REQ-P0-COMBAT-PRESENTATION-001",
@@ -676,11 +680,11 @@
       "dependencies": [
         "TASK-P0-PLAYABLE-UX-001"
       ],
-      "status": "LOCKED",
+      "status": "BLOCKED",
       "owner": "codex",
       "acceptance": "Combat room has a centered ink-style arena, compact map/HUD layout, enemy HP bars, attack slash arcs, impact rings, floating damage text, death tint, and required presentation/UX/session/save/performance/bootstrap regressions pass.",
       "last_updated": "2026-07-15",
-      "notes": "Report: test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md. roguelike-v1.0/v1.1 informed presentation patterns only; no final image assets or sprite sheets were copied. P0 Gate still requires formal Playtest/gate scoring."
+      "notes": "Automated report: test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md. Human observation in TASK-P0-PLAYTEST-001 invalidated LOCKED status: layout assertions passed, but the overall combat screen remains visibly placeholder and is not playtest quality. Rework required; no final image assets are claimed."
     }
   ]
 }

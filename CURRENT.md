@@ -18,9 +18,9 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: P0_PLAYTEST_FAILED_PLAYABLE_SHELL_REWORK_REQUIRED
+project_state: P0_PLAYABLE_SHELL_AUTOMATED_PASS_OWNER_RETEST_REQUIRED
 current_phase: P0
-current_subphase: P0_PLAYABLE_SHELL_REWORK_NEXT
+current_subphase: P0_PLAYABLE_SHELL_OWNER_RETEST
 phase_gate: P0_GATE_FAILED
 current_task_id: TASK-P0-PLAYABLE-SHELL-002
 current_enabled_phase: P0
@@ -130,7 +130,7 @@ rollback: Revert TASK-P0-PLAYABLE-SHELL-002 changes to return to the recorded fa
 | 15 | `TASK-P0-PLAYABLE-UX-001` | P0 human-verifiable playable UX pass before formal Playtest | 14 | `SUITE-PLAYABLE-UX-P0` | `REWORK_REQUIRED` |
 | 16 | `TASK-P0-COMBAT-PRESENTATION-001` | P0 combat screen presentation pass based on v1.0/v1.1 reference strengths | 15 | `SUITE-COMBAT-PRESENTATION-P0` | `REWORK_REQUIRED` |
 | 17 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 16 | `SUITE-P0-GATE` | `FAILED` |
-| 18 | `TASK-P0-PLAYABLE-SHELL-002` | Main menu, preparation flow, HUD and runtime composition remediation | 17 | `SUITE-PLAYABLE-SHELL-P0` | `NEXT` |
+| 18 | `TASK-P0-PLAYABLE-SHELL-002` | Main menu, preparation flow, HUD and runtime composition remediation | 17 | `SUITE-PLAYABLE-SHELL-P0` | `RETEST_REQUIRED` |
 | 19 | `TASK-P0-PLAYTEST-002` | Repeat observed Playtest and P0 gate scoring after shell remediation | 18 | `SUITE-P0-GATE` | `NOT_STARTED` |
 
 任务不得自动跳级。前一任务未达到验收条件时，后一任务最多进行不改变运行时的设计准备。
@@ -205,6 +205,13 @@ completed:
     summary: Added P0 headless performance smoke runner, metrics extraction, startup/session/save/node-count thresholds, performance report, and impacted save/session/bootstrap regressions.
     completed_at: 2026-07-15
 partial:
+  - task_id: TASK-P0-PLAYABLE-SHELL-002
+    requirement_ids:
+      - REQ-P0-GATE-001
+      - REQ-P0-PLAYABLE-UX-001
+      - REQ-P0-COMBAT-PRESENTATION-001
+    summary: Main menu, preparation room, coherent HUD, physical room boundaries, AttackData-driven J/mouse attack, graph-aligned directional doors, and START-room doors are implemented. 48 automated tests pass and START-room visual inspection passed; owner combat-room retest is still required.
+    partial_at: 2026-07-15
   - task_id: TASK-P0-PLAYABLE-UX-001
     requirement_ids:
       - REQ-P0-PLAYABLE-UX-001
@@ -226,6 +233,9 @@ partial:
     summary: P0 QA runner executed available regressions and report/registry checks; manual Godot runtime and VisualPreview screenshots captured.
     partial_at: 2026-07-15
 blocked:
+  - task_id: TASK-P0-PLAYABLE-SHELL-002
+    reason: Automated suites pass, but the project owner must repeat the combat-room interaction check for sustained movement, physical boundaries, J/mouse attacks, door unlock, and matching door transitions before this task can be LOCKED.
+    blocked_at: 2026-07-15
   - task_id: TASK-P0-PLAYTEST-001
     reason: P0 Gate failed because the candidate opens directly into a START placeholder, lacks the required main-menu/preparation flow and usable player HUD, and is not yet presentation-ready for formal questionnaire scoring.
     blocked_at: 2026-07-15
@@ -234,8 +244,8 @@ blocked:
     blocked_at: 2026-07-15
 next_tasks:
   - task_id: TASK-P0-PLAYABLE-SHELL-002
-    status: NEXT
-    note: Rebuild the P0 playable shell using modular main-menu, preparation-flow, HUD, map/objective and combat-composition components; repeat Playtest only after this task passes.
+    status: RETEST_REQUIRED
+    note: Owner should launch F5, enter a combat room through a visible matching door, verify walls, attack with mouse-left/J until clear, then leave through a graph-matching unlocked door. Do not start TASK-P0-PLAYTEST-002 until this passes.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -280,51 +290,67 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-PLAYTEST-TASK-P0-PLAYTEST-001
-  report_path: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
+  run_id: RUN-20260715-PLAYABLE-SHELL-TASK-P0-PLAYABLE-SHELL-002
+  report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
   suites_requested:
-    - SUITE-P0-GATE
-    - impacted_p0_regressions
-  suites_executed:
-    - SUITE-VISUAL-P0
-    - SUITE-BUILD-ECONOMY-P0
-    - SUITE-BOSS-P0
-    - SUITE-DUNGEON-SEED
-    - SUITE-ENEMY-ROOM
+    - SUITE-PLAYABLE-SHELL-P0
     - SUITE-COMBAT-CORE
-    - SUITE-DATA-STATIC
+    - SUITE-ENEMY-ROOM
+    - SUITE-PLAYABLE-UX-P0
+    - SUITE-COMBAT-PRESENTATION-P0
     - SUITE-SESSION-P0
     - SUITE-SAVE-CORE
     - SUITE-PERFORMANCE-P0
-    - SUITE-COMBAT-PRESENTATION-P0
-    - SUITE-PLAYABLE-UX-P0
     - SUITE-P0-BOOTSTRAP
-    - manual_runtime_comparison
-    - observed_playtest
-  passed: 71
-  failed: 4
+  suites_executed:
+    - SUITE-COMBAT-CORE
+    - SUITE-ENEMY-ROOM
+    - SUITE-PLAYABLE-SHELL-P0
+    - SUITE-PLAYABLE-UX-P0
+    - SUITE-COMBAT-PRESENTATION-P0
+    - SUITE-SESSION-P0
+    - SUITE-SAVE-CORE
+    - SUITE-PERFORMANCE-P0
+    - SUITE-P0-BOOTSTRAP
+    - manual_start_room_visual_inspection
+  passed: 48
+  failed: 0
   blocked: 0
   skipped: 0
-  not_run: 1
-  conclusion: FAIL
-last_test_report_path: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
+  not_run: 0
+  conclusion: PASS_AUTOMATED_OWNER_RETEST_REQUIRED
+last_test_report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
 last_changed_files:
+  - content/bootstrap/main.gd
+  - gameplay/dungeon/dungeon_runtime.gd
+  - gameplay/rooms/room_boundary_controller.gd
+  - gameplay/rooms/p0_exploration_room.gd
+  - gameplay/rooms/combat_room_controller.gd
+  - gameplay/rooms/SingleCombatRoom.tscn
+  - presentation/ui/ink_theme.gd
+  - presentation/ui/ink_backdrop.gd
+  - presentation/ui/playable_shell.gd
+  - presentation/ui/runtime_hud.gd
+  - tests/integration/test_playable_shell_p0.gd
+  - tests/integration/test_room_playability_p0.gd
+  - tests/integration/test_playable_ux_p0.gd
+  - tests/integration/test_combat_presentation_p0.gd
+  - tests/integration/test_combat_room.gd
+  - tools/run_playable_shell_tests.ps1
   - production_registry.json
   - CURRENT.md
-  - tools/run_p0_gate_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/results.json
-  - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/screenshots/user_playtest_ui_gap.png
+  - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
+  - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/results.json
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 automated P0 regressions pass, but the observed candidate is rejected for missing entry flow, unusable HUD composition, and placeholder combat presentation.
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless startup and 48 current-task/regression tests pass. START-room shell and graph-aligned doors were visually inspected; combat-room owner retest remains required.
 known_issues:
-  - F5 enters the START placeholder directly; main menu and preparation room are absent.
-  - Player HP, currency, weapon, objective, map and controls are not presented as a coherent usable HUD.
-  - Combat remains code-native placeholder presentation and is not ready for formal 3-5 player scoring.
-  - Formal P0 questionnaire scoring is NOT_RUN until TASK-P0-PLAYABLE-SHELL-002 passes.
+  - TASK-P0-PLAYABLE-SHELL-002 cannot be LOCKED until the owner repeats the combat-room check after the boundary/attack/door fixes.
+  - Formal P0 questionnaire scoring remains NOT_RUN until TASK-P0-PLAYABLE-SHELL-002 owner retest passes.
+  - Combat and room visuals remain code-native P0 placeholders; no final art acceptance is claimed.
 technical_debt:
-  - Existing UX and presentation tests are structural and did not protect first-screen usability or overall composition; TASK-P0-PLAYABLE-SHELL-002 must add flow and layout regressions.
+  - Earlier room/session tests used direct clear and navigation helpers, which masked broken physical input; TEST-SHELL-BOUNDARY/ATTACK/DOOR-MAP/START-DOORS now cover the playable path.
+  - Godot can emit SCRIPT ERROR while a SceneTree test still exits 0; the current task runner now rejects logs containing engine errors.
   - v1.0/v1.1 provide useful title-screen, ink-theme, HUD, map and objective-panel patterns, but their monolithic Main.gd architecture must not be copied.
   - Combat presentation remains code-native placeholder rendering; no final art/UI asset is claimed.
   - Performance test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
@@ -338,33 +364,46 @@ technical_debt:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-PLAYTEST-001
-  result: FAIL
-  summary: First observed P0 Playtest and Godot runtime comparison rejected the candidate. 71 automated checks passed, but the gate recorded 4 failures for missing main-menu/preparation flow, unusable HUD composition, placeholder combat presentation, and the overall SUITE-P0-GATE result; formal questionnaire scoring remains NOT_RUN.
+  task_id: TASK-P0-PLAYABLE-SHELL-002
+  result: PARTIAL_OWNER_RETEST_REQUIRED
+  summary: Playable shell and the four owner-reported room interaction defects were remediated. Physical player/enemy walls, AttackData-timed J/mouse attacks, graph-aligned four-direction doors, START-room player/doors, and engine-error-aware tests are implemented. All 48 automated checks pass; START room visual inspection passed, while combat-room owner retest is still required.
   changed_files:
+    - content/bootstrap/main.gd
+    - gameplay/dungeon/dungeon_runtime.gd
+    - gameplay/rooms/room_boundary_controller.gd
+    - gameplay/rooms/p0_exploration_room.gd
+    - gameplay/rooms/combat_room_controller.gd
+    - gameplay/rooms/SingleCombatRoom.tscn
+    - presentation/ui/ink_theme.gd
+    - presentation/ui/ink_backdrop.gd
+    - presentation/ui/playable_shell.gd
+    - presentation/ui/runtime_hud.gd
+    - tests/integration/test_playable_shell_p0.gd
+    - tests/integration/test_room_playability_p0.gd
+    - tests/integration/test_playable_ux_p0.gd
+    - tests/integration/test_combat_presentation_p0.gd
+    - tests/integration/test_combat_room.gd
+    - tools/run_playable_shell_tests.ps1
     - production_registry.json
     - CURRENT.md
-    - tools/run_p0_gate_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/results.json
-    - test_reports/2026-07-15/TASK-P0-PLAYTEST-001/screenshots/user_playtest_ui_gap.png
+    - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
+    - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/results.json
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-PLAYTEST-TASK-P0-PLAYTEST-001
-    report_path: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/test_report.md
-    suites_requested: [SUITE-P0-GATE, impacted_p0_regressions]
-    passed: 71
-    failed: 4
+    run_id: RUN-20260715-PLAYABLE-SHELL-TASK-P0-PLAYABLE-SHELL-002
+    report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
+    suites_requested: [SUITE-PLAYABLE-SHELL-P0, SUITE-COMBAT-CORE, SUITE-ENEMY-ROOM, SUITE-PLAYABLE-UX-P0, SUITE-COMBAT-PRESENTATION-P0, SUITE-SESSION-P0, SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, SUITE-P0-BOOTSTRAP]
+    passed: 48
+    failed: 0
     blocked: 0
     skipped: 0
-    not_run: 1
+    not_run: 0
   blockers:
-    - Missing main menu and preparation-room entry flow.
-    - Missing coherent player HUD and playtest-quality combat composition.
-    - Formal 3-5 player scoring cannot begin until the failed shell is remediated.
+    - Owner combat-room retest must verify sustained movement, collision, J/mouse attacks, door unlock, and graph-matching room transition.
+    - Formal 3-5 player scoring remains deferred until this owner retest passes.
   next_task_id: TASK-P0-PLAYABLE-SHELL-002
-  resume_instructions: Start TASK-P0-PLAYABLE-SHELL-002 next. Adapt the useful v1.0/v1.1 title-screen, ink-theme, HUD, map and objective-panel patterns into modular v2.0 presentation components; do not copy the old monolithic Main.gd or claim final art.
+  resume_instructions: Continue only the owner retest for TASK-P0-PLAYABLE-SHELL-002. F5, start a run, enter through a visible START door, confirm room walls, attack with mouse-left/J until enemies die and doors unlock, then leave through a door matching the map. Do not start TASK-P0-PLAYTEST-002 yet.
 ```
 
 ## 9. 新会话恢复协议

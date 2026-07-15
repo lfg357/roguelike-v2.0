@@ -44,8 +44,11 @@ func _check_room_scene_flow() -> void:
 		failures.append("TEST-ROOM-SCENE-002 failed: PlayerSpawn missing.")
 	if room.get_node_or_null("SpawnRoot/EnemySpawns/EnemySpawn1") == null:
 		failures.append("TEST-ROOM-SCENE-002 failed: EnemySpawn1 missing.")
-	if room.get_node_or_null("Doors/ExitDoor") == null:
+	if room.get_node_or_null("RoomBoundary/ExitDoor") == null:
 		failures.append("TEST-ROOM-SCENE-002 failed: ExitDoor missing.")
+	if room.get_node_or_null("RoomBoundary/WallTop") == null or room.get_node_or_null("RoomBoundary/WallLeft") == null:
+		failures.append("TEST-ROOM-SCENE-002 failed: physical arena walls missing.")
+	room.configure_exits([Vector2i.RIGHT])
 	room.enter_room()
 	await process_frame
 	if not room.is_locked():
@@ -59,7 +62,7 @@ func _check_room_scene_flow() -> void:
 		failures.append("TEST-ROOM-COMBAT-SMOKE-005 failed: expected to clear three enemies.")
 	if not room.is_cleared():
 		failures.append("TEST-ROOM-SPAWN-CLEAR-004 failed: room did not clear after enemies died.")
-	if bool(room.get_node("Doors/ExitDoor").get_meta("locked")):
+	if bool(room.get_node("RoomBoundary/ExitDoor").get_meta("locked")):
 		failures.append("TEST-ROOM-LOCK-003 failed: exit door did not unlock after clear.")
 	room.queue_free()
 

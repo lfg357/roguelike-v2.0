@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://single_combat_room_p0"]
+[gd_scene load_steps=3 format=3 uid="uid://single_combat_room_p0"]
 
 [ext_resource type="Script" path="res://gameplay/rooms/combat_room_controller.gd" id="1_room"]
+[ext_resource type="Script" path="res://gameplay/rooms/room_boundary_controller.gd" id="2_boundary"]
 
 [node name="SingleCombatRoom" type="Node2D"]
 script = ExtResource("1_room")
@@ -8,6 +9,9 @@ script = ExtResource("1_room")
 [node name="Bounds" type="Polygon2D" parent="."]
 color = Color(0.12, 0.13, 0.12, 1)
 polygon = PackedVector2Array(-360, -220, 360, -220, 360, 220, -360, 220)
+
+[node name="RoomBoundary" type="Node2D" parent="."]
+script = ExtResource("2_boundary")
 
 [node name="SpawnRoot" type="Node2D" parent="."]
 
@@ -24,12 +28,3 @@ position = Vector2(140, 0)
 
 [node name="EnemySpawn3" type="Marker2D" parent="SpawnRoot/EnemySpawns"]
 position = Vector2(80, 70)
-
-[node name="Doors" type="Node2D" parent="."]
-
-[node name="ExitDoor" type="Node2D" parent="Doors"]
-position = Vector2(360, 0)
-
-[node name="ExitDoorMarker" type="Polygon2D" parent="Doors/ExitDoor"]
-color = Color(0.72, 0.68, 0.48, 1)
-polygon = PackedVector2Array(-12, -44, 12, -44, 12, 44, -12, 44)

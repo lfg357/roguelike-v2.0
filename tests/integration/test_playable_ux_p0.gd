@@ -35,7 +35,7 @@ func _check_playable_ux() -> void:
 	var initial_status: Dictionary = runtime.get_playable_status()
 	if not str(initial_status.get("controls", "")).contains("J"):
 		failures.append("TEST-UX-HUD-001 failed: attack/confirm control hint missing.")
-	if not str(initial_status.get("exit_hint", "")).contains("Open exits"):
+	if not str(initial_status.get("exit_hint", "")).contains("可用出口"):
 		failures.append("TEST-UX-ROOM-GUIDE-004 failed: START exit hint missing.")
 
 	var combat_path := _find_path_to_type(runtime.layout, runtime.layout["start_id"], ["MONSTER", "ELITE"])
@@ -45,9 +45,9 @@ func _check_playable_ux() -> void:
 		return
 	await _walk_path(runtime, combat_path)
 	var combat_status: Dictionary = runtime.get_playable_status()
-	if not str(combat_status.get("room_state", "")).contains("Enemies alive"):
+	if not str(combat_status.get("room_state", "")).contains("敌人"):
 		failures.append("TEST-UX-ENEMY-FEEDBACK-003 failed: enemy count feedback missing.")
-	if not str(combat_status.get("exit_hint", "")).contains("Exit locked"):
+	if not str(combat_status.get("exit_hint", "")).contains("封锁"):
 		failures.append("TEST-UX-ROOM-GUIDE-004 failed: locked exit hint missing before combat clear.")
 
 	runtime.confirm_current_room()
@@ -55,9 +55,9 @@ func _check_playable_ux() -> void:
 	var cleared_status: Dictionary = runtime.get_playable_status()
 	if not str(cleared_status.get("combat_log", "")).contains("Attack confirmed"):
 		failures.append("TEST-UX-ATTACK-002 failed: attack confirmation log missing.")
-	if not str(cleared_status.get("room_state", "")).contains("Door: open"):
+	if not str(cleared_status.get("room_state", "")).contains("已开启"):
 		failures.append("TEST-UX-ENEMY-FEEDBACK-003 failed: door-open feedback missing after enemy clear.")
-	if not str(cleared_status.get("exit_hint", "")).contains("Open exits"):
+	if not str(cleared_status.get("exit_hint", "")).contains("可用出口"):
 		failures.append("TEST-UX-ROOM-GUIDE-004 failed: exit hint missing after clear.")
 
 	var boss_path := _find_path(runtime.layout, runtime.current_node_id, runtime.layout["boss_id"])
@@ -70,16 +70,16 @@ func _check_playable_ux() -> void:
 		failures.append("TEST-UX-BOSS-SETTLEMENT-005 failed: path did not end at Boss.")
 	else:
 		var boss_status: Dictionary = runtime.get_playable_status()
-		if not str(boss_status.get("objective", "")).contains("Tutorial Boss"):
+		if not str(boss_status.get("objective", "")).contains("金甲将军"):
 			failures.append("TEST-UX-BOSS-SETTLEMENT-005 failed: boss objective text missing.")
 		runtime.confirm_current_room()
 		await process_frame
 		var settlement_status: Dictionary = runtime.get_playable_status()
-		if not str(settlement_status.get("objective", "")).contains("Stage Clear"):
+		if not str(settlement_status.get("objective", "")).contains("本层已破"):
 			failures.append("TEST-UX-BOSS-SETTLEMENT-005 failed: settlement objective missing.")
-		if not str(settlement_status.get("room_state", "")).contains("Stone +80"):
+		if not str(settlement_status.get("room_state", "")).contains("灵石 +80"):
 			failures.append("TEST-UX-BOSS-SETTLEMENT-005 failed: settlement reward feedback missing.")
-		if not str(settlement_status.get("exit_hint", "")).contains("Playtest scoring"):
+		if not str(settlement_status.get("exit_hint", "")).contains("Playtest"):
 			failures.append("TEST-UX-PLAYTEST-BLOCKER-006 failed: P0 Gate blocker text missing.")
 
 	instance.queue_free()

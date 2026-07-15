@@ -1,0 +1,8 @@
+﻿Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+PERF_METRICS_JSON {"avg_process_frame_ms":6.78246666666667,"p95_process_frame_ms":6.908,"peak_node_count":167,"save_load_iterations":30,"save_load_loop_ms":206.234,"session_path_ms":170.155,"startup_ms":143.996}
+TEST-PERF-STARTUP-001 PASS
+TEST-PERF-SESSION-002 PASS
+TEST-PERF-SAVE-003 PASS
+TEST-PERF-NODECOUNT-004 PASS
+TEST-PERF-METRICS-005 PASS

@@ -2,6 +2,7 @@ extends Node2D
 class_name CombatRoomController
 
 signal room_cleared
+signal player_attack_resolved(combo_index: int, hit_count: int, enemies_remaining: int)
 
 const DataRegistryScript := preload("res://core/registry/data_registry.gd")
 const PlayerScene := preload("res://gameplay/characters/YanWuguiPlayer.tscn")
@@ -22,10 +23,11 @@ var slash_effects: Array[Dictionary] = []
 var impact_effects: Array[Dictionary] = []
 var floating_texts: Array[Dictionary] = []
 var room_message := "Defeat all enemies"
+var pending_attack: Dictionary = {}
 
 @onready var player_spawn: Marker2D = $SpawnRoot/PlayerSpawn
 @onready var enemy_spawn_root: Node2D = $SpawnRoot/EnemySpawns
-@onready var door_exit: Node2D = $Doors/ExitDoor
+@onready var boundary: Node2D = $RoomBoundary
 
 
 func _ready() -> void:
@@ -52,6 +54,22 @@ func enter_room() -> void:
 	_update_clear_state()
 	room_message = "Enemies closing in"
 	queue_redraw()
+
+
+func configure_exits(directions: Array) -> void:
+	boundary.configure_exits(directions)
+
+
+func is_player_at_exit(direction: Vector2i) -> bool:
+	return boundary.is_body_at_exit(player, direction)
+
+
+func get_door_snapshot() -> Dictionary:
+	return boundary.get_door_snapshot()
+
+
+func get_room_player() -> Node:
+	return player
 
 
 func is_locked() -> bool:
@@ -95,6 +113,29 @@ func clear_alive_enemies_with_player_attack(combo_index: int = 3) -> int:
 	return hit_count
 
 
+func perform_player_attack() -> int:
+	if player == null:
+		return 0
+	if not pending_attack.is_empty() and not bool(pending_attack.get("resolved", false)):
+		return 0
+	var combo_index := _next_combo_index()
+	if not player.start_attack_by_combo(combo_index):
+		return 0
+	var attack: Dictionary = player.attacks_by_combo.get(combo_index, {})
+	if attack.is_empty():
+		return 0
+	pending_attack = {
+		"combo_index": combo_index,
+		"attack": attack,
+		"elapsed": 0.0,
+		"resolved": false,
+	}
+	_spawn_slash_feedback(combo_index, [])
+	room_message = "Sword strike %d" % combo_index
+	queue_redraw()
+	return 1
+
+
 func get_presentation_snapshot() -> Dictionary:
 	return {
 		"state": state,
@@ -107,6 +148,7 @@ func get_presentation_snapshot() -> Dictionary:
 
 
 func _process(delta: float) -> void:
+	_tick_pending_attack(delta)
 	_tick_effects(slash_effects, delta)
 	_tick_effects(impact_effects, delta)
 	_tick_effects(floating_texts, delta)
@@ -125,7 +167,7 @@ func _draw() -> void:
 
 func _lock_doors() -> void:
 	state = STATE_LOCKED
-	door_exit.set_meta("locked", true)
+	boundary.set_doors_locked(true)
 	queue_redraw()
 
 
@@ -133,7 +175,7 @@ func _open_doors() -> void:
 	if state == STATE_CLEARED:
 		return
 	state = STATE_CLEARED
-	door_exit.set_meta("locked", false)
+	boundary.set_doors_locked(false)
 	room_cleared.emit()
 	queue_redraw()
 
@@ -178,9 +220,6 @@ func _draw_arena() -> void:
 	for index in range(1, 4):
 		var y := arena.position.y + index * arena.size.y / 4.0
 		draw_line(Vector2(arena.position.x + 28, y), Vector2(arena.end.x - 28, y), Color(0.91, 0.87, 0.79, 0.035), 1.0)
-	var door_color := Color(0.82, 0.68, 0.36, 0.86) if state == STATE_CLEARED else Color(0.48, 0.38, 0.22, 0.58)
-	draw_rect(Rect2(Vector2(368, -54), Vector2(18, 108)), door_color, true)
-	draw_rect(Rect2(Vector2(366, -56), Vector2(22, 112)), Color(0.91, 0.87, 0.79, 0.25), false, 2.0)
 
 
 func _draw_enemy_health_bars() -> void:
@@ -268,6 +307,66 @@ func _spawn_impact_feedback(pos: Vector2, damage_total: float) -> void:
 		"ttl": 0.78,
 		"duration": 0.78,
 	})
+
+
+func _next_combo_index() -> int:
+	match str(player.get_state()):
+		"attack1":
+			return 2
+		"attack2":
+			return 3
+	return 1
+
+
+func _tick_pending_attack(delta: float) -> void:
+	if pending_attack.is_empty():
+		return
+	pending_attack["elapsed"] = float(pending_attack.get("elapsed", 0.0)) + delta
+	var attack: Dictionary = pending_attack.get("attack", {})
+	if not bool(pending_attack.get("resolved", false)) and float(pending_attack["elapsed"]) >= float(attack.get("active_start", 0.0)) and player.is_attack_hitbox_active():
+		pending_attack["resolved"] = true
+		_resolve_pending_attack()
+	if float(pending_attack.get("elapsed", 0.0)) >= float(attack.get("recovery_end", 0.0)):
+		pending_attack.clear()
+
+
+func _resolve_pending_attack() -> void:
+	var attack: Dictionary = pending_attack.get("attack", {})
+	var combo_index := int(pending_attack.get("combo_index", 1))
+	var registry: RefCounted = DataRegistryScript.new()
+	registry.load_from_path()
+	var calculator: RefCounted = DamageCalculatorScript.new()
+	var attacker: Dictionary = registry.get_record("char_yan_wugui")
+	var hit_targets: Array[Node] = []
+	for enemy in get_alive_enemies():
+		if not _is_enemy_inside_attack(enemy, attack):
+			continue
+		if not player.try_register_hit(str(enemy.get_instance_id())):
+			continue
+		var result: Dictionary = calculator.calculate_direct_damage(attacker, attack, enemy.enemy_data)
+		enemy.apply_damage_result(result)
+		hit_targets.append(enemy)
+		_spawn_impact_feedback(to_local(enemy.global_position), float(result.get("final_damage", 0.0)))
+	_update_clear_state()
+	var remaining := get_alive_enemies().size()
+	room_message = "Room clear - exits open" if state == STATE_CLEARED else "Sword strike %d - %d enemies remain" % [combo_index, remaining]
+	player_attack_resolved.emit(combo_index, hit_targets.size(), remaining)
+	queue_redraw()
+
+
+func _is_enemy_inside_attack(enemy: Node2D, attack: Dictionary) -> bool:
+	var facing: Vector2 = player.get_facing_vector().normalized()
+	if facing.is_zero_approx():
+		facing = Vector2.RIGHT
+	var perpendicular := facing.orthogonal()
+	var relative: Vector2 = enemy.global_position - player.global_position
+	var size: Array = attack.get("hitbox_size", [0.0, 0.0])
+	var offset: Array = attack.get("hitbox_offset", [0.0, 0.0])
+	var center_forward := float(offset[0])
+	var center_side := float(offset[1])
+	var forward_distance: float = relative.dot(facing)
+	var side_distance: float = relative.dot(perpendicular)
+	return absf(forward_distance - center_forward) <= float(size[0]) * 0.5 + 18.0 and absf(side_distance - center_side) <= float(size[1]) * 0.5 + 18.0
 
 
 func _tick_effects(effects: Array[Dictionary], delta: float) -> void:

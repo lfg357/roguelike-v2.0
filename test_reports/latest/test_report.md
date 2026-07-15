@@ -1,80 +1,56 @@
-﻿# P0 Playtest and Gate Report
+﻿# P0 Playable Shell Test Report
 
-test_run_id: RUN-20260715-PLAYTEST-TASK-P0-PLAYTEST-001
-task_id: TASK-P0-PLAYTEST-001
-conclusion: FAIL
+test_run_id: RUN-20260715-PLAYABLE-SHELL-TASK-P0-PLAYABLE-SHELL-002
+task_id: TASK-P0-PLAYABLE-SHELL-002
+conclusion: PASS
 
-## Requested
+## Requested And Executed
 
-- SUITE-P0-GATE
-- impacted_p0_regressions
-
-## Executed
-
-- report_package_audit
-- registry_json_audit
-- SUITE-VISUAL-P0
-- SUITE-BUILD-ECONOMY-P0
-- SUITE-BOSS-P0
-- SUITE-DUNGEON-SEED
-- SUITE-ENEMY-ROOM
-- SUITE-ENEMY-COMPONENT-P0
-- SUITE-ENEMY-AI-P0
+- SUITE-PLAYABLE-SHELL-P0
 - SUITE-COMBAT-CORE
-- SUITE-DATA-STATIC
+- SUITE-ENEMY-ROOM
+- SUITE-PLAYABLE-UX-P0
+- SUITE-COMBAT-PRESENTATION-P0
 - SUITE-SESSION-P0
 - SUITE-SAVE-CORE
 - SUITE-PERFORMANCE-P0
-- SUITE-PLAYABLE-UX-P0
-- SUITE-COMBAT-PRESENTATION-P0
 - SUITE-P0-BOOTSTRAP
-- manual_runtime_comparison
-- observed_playtest
+
 
 ## Passed
 
-- TEST-P0-GATE-REPORTS-001
-- TEST-P0-GATE-REGISTRY-002
-- TEST-VISUAL-PROFILE-001
-- TEST-VISUAL-PREVIEW-002
-- TEST-VISUAL-VFXMANAGER-003
-- TEST-VISUAL-PLACEHOLDER-004
-- TEST-VISUAL-BOOTSTRAP-005
-- TEST-BUILD-WEAPON-001
-- TEST-BUILD-RELIC-002
-- TEST-BUILD-PATTERN-003
-- TEST-ECONOMY-SIM-004
-- TEST-BUILD-LOOP-005
-- TEST-BOSS-DATA-001
-- TEST-BOSS-SCENE-002
-- TEST-BOSS-PHASE-003
-- TEST-BOSS-DEFEAT-SETTLEMENT-004
-- TEST-BOSS-RUNTIME-ENTRY-005
-- TEST-DUNGEON-DATA-001
-- TEST-DUNGEON-CONNECTIVITY-002
-- TEST-DUNGEON-DETERMINISM-003
-- TEST-DUNGEON-RNG-ISOLATION-004
-- TEST-DUNGEON-RUNTIME-ENTRY-005
+- TEST-SHELL-MENU-001
+- TEST-SHELL-PREPARATION-002
+- TEST-SHELL-HUD-003
+- TEST-SHELL-LAYOUT-004
+- TEST-SHELL-SESSION-005
+- TEST-SHELL-BOOTSTRAP-006
+- TEST-SHELL-BOUNDARY-007
+- TEST-SHELL-ATTACK-008
+- TEST-SHELL-DOOR-MAP-009
+- TEST-SHELL-START-DOORS-010
+- TEST-COMBAT-ATTACKDATA-001
+- TEST-COMBAT-HITBOX-002
+- TEST-COMBAT-HURT-DODGE-004
+- TEST-COMBAT-FEEDBACK-005
+- TEST-COMBAT-DAMAGE-003
 - TEST-ROOM-DATA-001
 - TEST-ROOM-SCENE-002
 - TEST-ROOM-LOCK-003
 - TEST-ROOM-SPAWN-CLEAR-004
 - TEST-ROOM-COMBAT-SMOKE-005
-- TEST-ENEMY-DATA-001
-- TEST-ENEMY-COMPONENT-002
-- TEST-ENEMY-HURT-DEATH-004
-- TEST-ENEMY-DROP-005
-- TEST-ENEMY-AI-003
-- TEST-COMBAT-ATTACKDATA-001
-- TEST-COMBAT-HITBOX-002
-- TEST-COMBAT-FEEDBACK-005
-- TEST-COMBAT-DAMAGE-003
-- TEST-COMBAT-HURT-DODGE-004
-- TEST-DATA-SCHEMA-001
-- TEST-DATA-ID-002
-- TEST-DATA-REFERENCES-003
-- TEST-DATA-PHASE-004
-- TEST-DATA-REGISTRY-005
+- TEST-UX-HUD-001
+- TEST-UX-ATTACK-002
+- TEST-UX-ENEMY-FEEDBACK-003
+- TEST-UX-ROOM-GUIDE-004
+- TEST-UX-BOSS-SETTLEMENT-005
+- TEST-UX-PLAYTEST-BLOCKER-006
+- TEST-PRESENTATION-ARENA-001
+- TEST-PRESENTATION-SLASH-002
+- TEST-PRESENTATION-IMPACT-003
+- TEST-PRESENTATION-ENEMY-HP-004
+- TEST-PRESENTATION-LAYOUT-005
+- TEST-PRESENTATION-BLOCKER-006
 - TEST-SESSION-NAV-001
 - TEST-SESSION-ROOM-002
 - TEST-SESSION-BOSS-003
@@ -91,60 +67,28 @@ conclusion: FAIL
 - TEST-PERF-SAVE-003
 - TEST-PERF-NODECOUNT-004
 - TEST-PERF-METRICS-005
-- TEST-UX-HUD-001
-- TEST-UX-ATTACK-002
-- TEST-UX-ENEMY-FEEDBACK-003
-- TEST-UX-ROOM-GUIDE-004
-- TEST-UX-BOSS-SETTLEMENT-005
-- TEST-UX-PLAYTEST-BLOCKER-006
-- TEST-PRESENTATION-ARENA-001
-- TEST-PRESENTATION-SLASH-002
-- TEST-PRESENTATION-IMPACT-003
-- TEST-PRESENTATION-ENEMY-HP-004
-- TEST-PRESENTATION-LAYOUT-005
-- TEST-PRESENTATION-BLOCKER-006
-- TEST-P0-GATE-RUNTIME-003
 
 
 ## Failed
 
-- TEST-P0-GATE-FLOW-006 - PRODUCT_DEFECT: F5 enters the START placeholder directly. Required main menu -> preparation room -> start-game flow is absent.
-- TEST-P0-GATE-UI-007 - PRODUCT_DEFECT: Runtime lacks a usable player HP/currency/weapon HUD and leaves large unstructured grey/black regions in the 1280x720 composition.
-- TEST-P0-GATE-COMBAT-008 - PRODUCT_DEFECT: Combat remains code-native placeholder presentation and does not yet provide a coherent playtest-quality combat screen.
-- SUITE-P0-GATE - P0 Gate failed. Automated regressions pass, but observed entry-flow, UI, and combat-presentation product defects block formal scoring.
 
 
 ## Blocked
 
 
 
-## Skipped
+## Visual Evidence
 
+- Automated layout checks cover the 1280x720 menu, preparation room, HUD regions, arena, and compact map.
+- Owner playtest defects are covered by physical wall collision, real J-input damage, graph-door direction matching, and START-room door tests.
+- Manual Windows/Godot inspection confirmed the START room contains the player and exactly the left/right/down doors represented by the current seeded map, without layout offset.
+- Combat-room manual retest remains `OWNER_RETEST_REQUIRED`; desktop automation cannot hold movement keys long enough to traverse the room.
 
+## Remaining Risks
 
-## Not Run
+- All visuals remain code-native P0 placeholders; no formal art asset is claimed.
+- P0 Gate remains blocked until TASK-P0-PLAYTEST-002 performs the observed session and formal gate scoring.
 
-- TEST-P0-PLAYTEST-SCORING-009 - Formal 3-5 player questionnaire scoring was not run because the candidate failed entry-flow and UI preconditions during the first observed session.
+## Post-Handoff Validation
 
-
-## Manual Visual Inspection
-
-- Godot 4.7 runtime reproduced the current first screen: it enters START ROOM PLACEHOLDER directly with no main menu or preparation room.
-- roguelike-v1.1 reference runtime was inspected read-only. Its useful patterns are a click-to-enter title screen, a compact left player HUD, a framed central arena, a right map/objective panel, and a consistent ink/gold UI theme.
-- The reference architecture is not copied: its monolithic Main.gd conflicts with the current modular dependency rules.
-- User evidence: test_reports/2026-07-15/TASK-P0-PLAYTEST-001/screenshots/user_playtest_ui_gap.png (SHA256 EF37680B1D68F7AB9226EE6802C0EB5A9A2EB72D28875ACF7D9AE5920EBA6D8E).
-
-## Playtest Observation
-
-- Participant count: 1 observed project-owner session; formal 3-5 player round not started.
-- Outcome: aborted before questionnaire scoring because the candidate lacks the required entry flow and readable gameplay shell.
-- TEST-P0-GATE-FLOW-006: FAIL.
-- TEST-P0-GATE-UI-007: FAIL.
-- TEST-P0-GATE-COMBAT-008: FAIL.
-- TEST-P0-PLAYTEST-SCORING-009: NOT_RUN.
-
-## Risks
-
-- Existing automated assertions are too structural and produced false confidence about human usability.
-- A dedicated remediation task must add the main menu/preparation flow and rebuild the runtime HUD/composition before formal Playtest resumes.
-- No final art asset is claimed by this gate report.
+- After `production_registry.json` and `CURRENT.md` were updated, `res://tests/smoke_test.gd` was run again with Godot 4.7: `TEST-BOOT-MAIN-002 PASS`, `TEST-BOOT-EXIT-003 PASS`.

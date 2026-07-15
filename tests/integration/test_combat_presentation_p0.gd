@@ -27,7 +27,7 @@ func _check_combat_presentation() -> void:
 	var hud := runtime.get_node_or_null("PlayableHUD")
 	if hud == null or hud.get_node_or_null("SidePanel") == null:
 		failures.append("TEST-PRESENTATION-LAYOUT-005 failed: side HUD panel missing.")
-	if runtime.get_node_or_null("DungeonMap/MapBacking") == null:
+	if runtime.get_node_or_null("PlayableHUD/DungeonMap/MapBacking") == null:
 		failures.append("TEST-PRESENTATION-LAYOUT-005 failed: compact map backing missing.")
 
 	var combat_path := _find_path_to_type(runtime.layout, runtime.layout["start_id"], ["MONSTER", "ELITE"])
@@ -63,7 +63,7 @@ func _check_combat_presentation() -> void:
 		failures.append("TEST-PRESENTATION-BLOCKER-006 failed: clear-state presentation message missing.")
 
 	var playable_status: Dictionary = runtime.get_playable_status()
-	if not str(playable_status.get("exit_hint", "")).contains("Open exits"):
+	if not str(playable_status.get("exit_hint", "")).contains("可用出口"):
 		failures.append("TEST-PRESENTATION-BLOCKER-006 failed: exit hint did not update after combat clear.")
 
 	instance.queue_free()

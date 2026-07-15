@@ -685,6 +685,65 @@
       "acceptance": "Combat room has a centered ink-style arena, compact map/HUD layout, enemy HP bars, attack slash arcs, impact rings, floating damage text, death tint, and required presentation/UX/session/save/performance/bootstrap regressions pass.",
       "last_updated": "2026-07-15",
       "notes": "Automated report: test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md. Human observation in TASK-P0-PLAYTEST-001 invalidated LOCKED status: layout assertions passed, but the overall combat screen remains visibly placeholder and is not playtest quality. Rework required; no final image assets are claimed."
+    },
+    {
+      "requirement_id": "REQ-P0-PLAYABLE-SHELL-002",
+      "task_id": "TASK-P0-PLAYABLE-SHELL-002",
+      "phase": "P0",
+      "system": "playable_shell",
+      "title": "P0 playable shell and room interaction remediation",
+      "design_section": "main_spec:20.1,20.2,20.3,23.6,E.1,F.1.1,F.1.12; testing:5,9.2",
+      "data_ids": [
+        "char_yan_wugui",
+        "atk_yan_combo_1",
+        "atk_yan_combo_2",
+        "atk_yan_combo_3",
+        "room_p0_single_combat_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_p0_title_backdrop",
+        "placeholder_p0_ui_kit",
+        "placeholder_p0_preparation_panel",
+        "placeholder_room_bounds",
+        "placeholder_yan_wugui_body",
+        "placeholder_enemy_body"
+      ],
+      "code_modules": [
+        "res://content/bootstrap/main.gd",
+        "res://presentation/ui/playable_shell.gd",
+        "res://presentation/ui/runtime_hud.gd",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://gameplay/rooms/room_boundary_controller.gd",
+        "res://gameplay/rooms/p0_exploration_room.gd",
+        "res://gameplay/rooms/combat_room_controller.gd",
+        "res://tests/integration/test_room_playability_p0.gd",
+        "res://tools/run_playable_shell_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://gameplay/rooms/SingleCombatRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-SHELL-MENU-001",
+        "TEST-SHELL-PREPARATION-002",
+        "TEST-SHELL-HUD-003",
+        "TEST-SHELL-LAYOUT-004",
+        "TEST-SHELL-SESSION-005",
+        "TEST-SHELL-BOOTSTRAP-006",
+        "TEST-SHELL-BOUNDARY-007",
+        "TEST-SHELL-ATTACK-008",
+        "TEST-SHELL-DOOR-MAP-009",
+        "TEST-SHELL-START-DOORS-010"
+      ],
+      "dependencies": [
+        "TASK-P0-PLAYTEST-001"
+      ],
+      "status": "BLOCKED",
+      "owner": "codex",
+      "acceptance": "Main menu, preparation room, coherent HUD, physical room boundaries, real player attack input, graph-aligned doors, and START-room doors pass required automated regressions and owner visual retest.",
+      "last_updated": "2026-07-15",
+      "notes": "48 automated tests pass in test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md. START-room player and graph-aligned doors were visually inspected. Owner combat-room retest is still required before LOCKED; all visuals remain P0 placeholders."
     }
   ]
 }

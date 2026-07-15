@@ -1,0 +1,186 @@
+﻿{
+    "test_run_id":  "RUN-20260715-PLAYABLE-SHELL-TASK-P0-PLAYABLE-SHELL-002",
+    "task_id":  "TASK-P0-PLAYABLE-SHELL-002",
+    "spec_set_version":  "6.0",
+    "suites_requested":  [
+                             "SUITE-PLAYABLE-SHELL-P0",
+                             "SUITE-COMBAT-CORE",
+                             "SUITE-ENEMY-ROOM",
+                             "SUITE-PLAYABLE-UX-P0",
+                             "SUITE-COMBAT-PRESENTATION-P0",
+                             "SUITE-SESSION-P0",
+                             "SUITE-SAVE-CORE",
+                             "SUITE-PERFORMANCE-P0",
+                             "SUITE-P0-BOOTSTRAP"
+                         ],
+    "suites_executed":  [
+                            "SUITE-PLAYABLE-SHELL-P0",
+                            "SUITE-PLAYABLE-SHELL-P0",
+                            "SUITE-COMBAT-CORE",
+                            "SUITE-COMBAT-CORE",
+                            "SUITE-COMBAT-CORE",
+                            "SUITE-ENEMY-ROOM",
+                            "SUITE-PLAYABLE-UX-P0",
+                            "SUITE-COMBAT-PRESENTATION-P0",
+                            "SUITE-SESSION-P0",
+                            "SUITE-SAVE-CORE",
+                            "SUITE-PERFORMANCE-P0",
+                            "SUITE-P0-BOOTSTRAP"
+                        ],
+    "tests_total":  48,
+    "passed":  48,
+    "failed":  0,
+    "blocked":  0,
+    "skipped":  0,
+    "not_run":  0,
+    "report_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md",
+    "conclusion":  "PASS",
+    "executions":  [
+                       {
+                           "suite":  "SUITE-PLAYABLE-SHELL-P0",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/integration/test_playable_shell_p0.gd",
+                           "exit_code":  0,
+                           "duration_ms":  366,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/playable_shell_p0.log"
+                       },
+                       {
+                           "suite":  "SUITE-PLAYABLE-SHELL-P0",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/integration/test_room_playability_p0.gd",
+                           "exit_code":  0,
+                           "duration_ms":  7310,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/room_playability_p0.log"
+                       },
+                       {
+                           "suite":  "SUITE-COMBAT-CORE",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/component/test_combat_controller.gd",
+                           "exit_code":  0,
+                           "duration_ms":  172,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/combat_controller.log"
+                       },
+                       {
+                           "suite":  "SUITE-COMBAT-CORE",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/unit/combat/test_attack_data.gd",
+                           "exit_code":  0,
+                           "duration_ms":  167,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/attack_data.log"
+                       },
+                       {
+                           "suite":  "SUITE-COMBAT-CORE",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/unit/combat/test_damage_calculator.gd",
+                           "exit_code":  0,
+                           "duration_ms":  166,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/damage_calculator.log"
+                       },
+                       {
+                           "suite":  "SUITE-ENEMY-ROOM",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/integration/test_combat_room.gd",
+                           "exit_code":  0,
+                           "duration_ms":  260,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/combat_room.log"
+                       },
+                       {
+                           "suite":  "SUITE-PLAYABLE-UX-P0",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/integration/test_playable_ux_p0.gd",
+                           "exit_code":  0,
+                           "duration_ms":  565,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/playable_ux_p0.log"
+                       },
+                       {
+                           "suite":  "SUITE-COMBAT-PRESENTATION-P0",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/integration/test_combat_presentation_p0.gd",
+                           "exit_code":  0,
+                           "duration_ms":  356,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/combat_presentation_p0.log"
+                       },
+                       {
+                           "suite":  "SUITE-SESSION-P0",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/integration/test_session_p0.gd",
+                           "exit_code":  0,
+                           "duration_ms":  549,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/session_p0.log"
+                       },
+                       {
+                           "suite":  "SUITE-SAVE-CORE",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/save/test_save_core.gd",
+                           "exit_code":  0,
+                           "duration_ms":  549,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/save_core.log"
+                       },
+                       {
+                           "suite":  "SUITE-PERFORMANCE-P0",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/performance/test_performance_p0.gd",
+                           "exit_code":  0,
+                           "duration_ms":  1153,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/performance_p0.log"
+                       },
+                       {
+                           "suite":  "SUITE-P0-BOOTSTRAP",
+                           "command":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/smoke_test.gd",
+                           "exit_code":  0,
+                           "duration_ms":  384,
+                           "log_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/bootstrap.log"
+                       }
+                   ],
+    "passed_ids":  [
+                       "TEST-SHELL-MENU-001",
+                       "TEST-SHELL-PREPARATION-002",
+                       "TEST-SHELL-HUD-003",
+                       "TEST-SHELL-LAYOUT-004",
+                       "TEST-SHELL-SESSION-005",
+                       "TEST-SHELL-BOOTSTRAP-006",
+                       "TEST-SHELL-BOUNDARY-007",
+                       "TEST-SHELL-ATTACK-008",
+                       "TEST-SHELL-DOOR-MAP-009",
+                       "TEST-SHELL-START-DOORS-010",
+                       "TEST-COMBAT-ATTACKDATA-001",
+                       "TEST-COMBAT-HITBOX-002",
+                       "TEST-COMBAT-HURT-DODGE-004",
+                       "TEST-COMBAT-FEEDBACK-005",
+                       "TEST-COMBAT-DAMAGE-003",
+                       "TEST-ROOM-DATA-001",
+                       "TEST-ROOM-SCENE-002",
+                       "TEST-ROOM-LOCK-003",
+                       "TEST-ROOM-SPAWN-CLEAR-004",
+                       "TEST-ROOM-COMBAT-SMOKE-005",
+                       "TEST-UX-HUD-001",
+                       "TEST-UX-ATTACK-002",
+                       "TEST-UX-ENEMY-FEEDBACK-003",
+                       "TEST-UX-ROOM-GUIDE-004",
+                       "TEST-UX-BOSS-SETTLEMENT-005",
+                       "TEST-UX-PLAYTEST-BLOCKER-006",
+                       "TEST-PRESENTATION-ARENA-001",
+                       "TEST-PRESENTATION-SLASH-002",
+                       "TEST-PRESENTATION-IMPACT-003",
+                       "TEST-PRESENTATION-ENEMY-HP-004",
+                       "TEST-PRESENTATION-LAYOUT-005",
+                       "TEST-PRESENTATION-BLOCKER-006",
+                       "TEST-SESSION-NAV-001",
+                       "TEST-SESSION-ROOM-002",
+                       "TEST-SESSION-BOSS-003",
+                       "TEST-SESSION-SETTLEMENT-004",
+                       "TEST-SESSION-BLOCKERS-005",
+                       "TEST-SAVE-EMPTY-001",
+                       "TEST-SAVE-WRITE-002",
+                       "TEST-SAVE-READ-003",
+                       "TEST-SAVE-ATOMIC-004",
+                       "TEST-SAVE-CORRUPT-005",
+                       "TEST-SAVE-SESSION-006",
+                       "TEST-PERF-STARTUP-001",
+                       "TEST-PERF-SESSION-002",
+                       "TEST-PERF-SAVE-003",
+                       "TEST-PERF-NODECOUNT-004",
+                       "TEST-PERF-METRICS-005"
+                   ],
+    "failed_ids":  [
+
+                   ],
+    "blocked_ids":  [
+
+                    ],
+    "skipped_ids":  [
+
+                    ],
+    "not_run_ids":  [
+
+                    ]
+}

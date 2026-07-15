@@ -27,6 +27,10 @@ func is_player_at_exit(direction: Vector2i) -> bool:
 	return boundary != null and boundary.is_body_at_exit(player, direction)
 
 
+func get_player_exit_direction() -> Vector2i:
+	return boundary.get_body_exit_direction(player) if boundary != null else Vector2i.ZERO
+
+
 func get_door_snapshot() -> Dictionary:
 	return boundary.get_door_snapshot() if boundary != null else {}
 
@@ -93,7 +97,7 @@ func _build_room() -> void:
 
 	var prompt := Label.new()
 	prompt.name = "RoomPrompt"
-	prompt.text = "走近金色门扉，按对应方向键前往相邻房间"
+	prompt.text = "走近金色门扉，按 E 前往相邻房间"
 	prompt.position = Vector2(-245, 160)
 	prompt.size = Vector2(490, 28)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

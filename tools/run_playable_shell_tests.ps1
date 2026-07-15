@@ -64,7 +64,8 @@ function Invoke-GodotTest([string]$suite, [string]$script, [string]$logName, [st
 }
 
 Invoke-GodotTest "SUITE-PLAYABLE-SHELL-P0" "res://tests/integration/test_playable_shell_p0.gd" "playable_shell_p0.log" @("TEST-SHELL-MENU-001", "TEST-SHELL-PREPARATION-002", "TEST-SHELL-HUD-003", "TEST-SHELL-LAYOUT-004", "TEST-SHELL-SESSION-005", "TEST-SHELL-BOOTSTRAP-006")
-Invoke-GodotTest "SUITE-PLAYABLE-SHELL-P0" "res://tests/integration/test_room_playability_p0.gd" "room_playability_p0.log" @("TEST-SHELL-BOUNDARY-007", "TEST-SHELL-ATTACK-008", "TEST-SHELL-DOOR-MAP-009", "TEST-SHELL-START-DOORS-010")
+Invoke-GodotTest "SUITE-PLAYABLE-SHELL-P0" "res://tests/integration/test_room_playability_p0.gd" "room_playability_p0.log" @("TEST-SHELL-BOUNDARY-007", "TEST-SHELL-ATTACK-008", "TEST-SHELL-DOOR-MAP-009", "TEST-SHELL-START-DOORS-010", "TEST-SHELL-CARDINAL-GRAPH-011", "TEST-SHELL-INTERACT-012", "TEST-SHELL-ATTACK-VFX-013", "TEST-SHELL-DODGE-014", "TEST-SHELL-CLEARED-REVISIT-015", "TEST-SHELL-DEATH-CLEANUP-016")
+Invoke-GodotTest "SUITE-DUNGEON-SEED" "res://tests/integration/test_dungeon_seed.gd" "dungeon_seed.log" @("TEST-DUNGEON-DATA-001", "TEST-DUNGEON-CONNECTIVITY-002", "TEST-DUNGEON-DETERMINISM-003", "TEST-DUNGEON-RNG-ISOLATION-004", "TEST-DUNGEON-RUNTIME-ENTRY-005")
 Invoke-GodotTest "SUITE-COMBAT-CORE" "res://tests/component/test_combat_controller.gd" "combat_controller.log" @("TEST-COMBAT-ATTACKDATA-001", "TEST-COMBAT-HITBOX-002", "TEST-COMBAT-HURT-DODGE-004")
 Invoke-GodotTest "SUITE-COMBAT-CORE" "res://tests/unit/combat/test_attack_data.gd" "attack_data.log" @("TEST-COMBAT-ATTACKDATA-001", "TEST-COMBAT-HITBOX-002", "TEST-COMBAT-FEEDBACK-005")
 Invoke-GodotTest "SUITE-COMBAT-CORE" "res://tests/unit/combat/test_damage_calculator.gd" "damage_calculator.log" @("TEST-COMBAT-DAMAGE-003", "TEST-COMBAT-FEEDBACK-005")
@@ -77,7 +78,7 @@ Invoke-GodotTest "SUITE-PERFORMANCE-P0" "res://tests/performance/test_performanc
 Invoke-GodotTest "SUITE-P0-BOOTSTRAP" "res://tests/smoke_test.gd" "bootstrap.log" @("TEST-SHELL-BOOTSTRAP-006")
 
 $Conclusion = if ($Failed.Count -eq 0 -and $Blocked.Count -eq 0) { "PASS" } elseif ($Failed.Count -gt 0) { "FAIL" } else { "BLOCKED" }
-$SuiteNames = @("SUITE-PLAYABLE-SHELL-P0", "SUITE-COMBAT-CORE", "SUITE-ENEMY-ROOM", "SUITE-PLAYABLE-UX-P0", "SUITE-COMBAT-PRESENTATION-P0", "SUITE-SESSION-P0", "SUITE-SAVE-CORE", "SUITE-PERFORMANCE-P0", "SUITE-P0-BOOTSTRAP")
+$SuiteNames = @("SUITE-PLAYABLE-SHELL-P0", "SUITE-COMBAT-CORE", "SUITE-ENEMY-ROOM", "SUITE-DUNGEON-SEED", "SUITE-PLAYABLE-UX-P0", "SUITE-COMBAT-PRESENTATION-P0", "SUITE-SESSION-P0", "SUITE-SAVE-CORE", "SUITE-PERFORMANCE-P0", "SUITE-P0-BOOTSTRAP")
 $ExecutedSuites = @()
 $ExecutionRecords = @()
 foreach ($execution in $Executions) {
@@ -134,7 +135,7 @@ $($Blocked | ForEach-Object { "- $_" } | Out-String)
 ## Visual Evidence
 
 - Automated layout checks cover the 1280x720 menu, preparation room, HUD regions, arena, and compact map.
-- Owner playtest defects are covered by physical wall collision, real J-input damage, graph-door direction matching, and START-room door tests.
+- Owner playtest defects are covered by cardinal graph edges, E-only door interaction, visible attack telegraphs, physical dodge, death cleanup, and cleared-room revisit tests.
 - Human visual inspection is recorded separately after the automated run; it cannot be declared PASS by this script.
 
 ## Remaining Risks

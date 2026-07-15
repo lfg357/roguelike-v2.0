@@ -47,12 +47,16 @@ func load_room_data(id: String) -> bool:
 	return true
 
 
-func enter_room() -> void:
+func enter_room(already_cleared: bool = false) -> void:
 	_lock_doors()
 	_spawn_player_if_needed()
-	_spawn_enemies()
-	_update_clear_state()
-	room_message = "Enemies closing in"
+	if already_cleared:
+		_open_doors()
+		room_message = "Room already cleared - press E at a door"
+	else:
+		_spawn_enemies()
+		_update_clear_state()
+		room_message = "Enemies closing in"
 	queue_redraw()
 
 
@@ -62,6 +66,10 @@ func configure_exits(directions: Array) -> void:
 
 func is_player_at_exit(direction: Vector2i) -> bool:
 	return boundary.is_body_at_exit(player, direction)
+
+
+func get_player_exit_direction() -> Vector2i:
+	return boundary.get_body_exit_direction(player)
 
 
 func get_door_snapshot() -> Dictionary:
@@ -137,12 +145,18 @@ func perform_player_attack() -> int:
 
 
 func get_presentation_snapshot() -> Dictionary:
+	var enemy_telegraphs := 0
+	for enemy in get_alive_enemies():
+		if enemy.get_ai_state() in ["windup", "attack"]:
+			enemy_telegraphs += 1
 	return {
 		"state": state,
 		"alive_enemies": get_alive_enemies().size(),
 		"slash_effects": slash_effects.size(),
 		"impact_effects": impact_effects.size(),
 		"floating_texts": floating_texts.size(),
+		"attack_range_visible": not pending_attack.is_empty(),
+		"enemy_telegraphs": enemy_telegraphs,
 		"message": room_message,
 	}
 
@@ -152,13 +166,15 @@ func _process(delta: float) -> void:
 	_tick_effects(slash_effects, delta)
 	_tick_effects(impact_effects, delta)
 	_tick_effects(floating_texts, delta)
-	if not slash_effects.is_empty() or not impact_effects.is_empty() or not floating_texts.is_empty():
+	if state == STATE_LOCKED or not slash_effects.is_empty() or not impact_effects.is_empty() or not floating_texts.is_empty():
 		queue_redraw()
 
 
 func _draw() -> void:
 	_draw_arena()
 	_draw_enemy_health_bars()
+	_draw_enemy_attack_telegraphs()
+	_draw_player_attack_range()
 	_draw_slash_effects()
 	_draw_impact_effects()
 	_draw_floating_texts()
@@ -232,9 +248,58 @@ func _draw_enemy_health_bars() -> void:
 		var pct := hp / max_hp
 		var bar_pos := enemy_pos + Vector2(-28, -42)
 		_draw_bar(bar_pos, Vector2(56, 5), pct, Color(0.76, 0.30, 0.25, 0.95))
-		if enemy.is_dead():
-			draw_circle(enemy_pos + Vector2(0, 2), 24.0, Color(0.02, 0.02, 0.02, 0.24))
-			draw_line(enemy_pos + Vector2(-18, -18), enemy_pos + Vector2(18, 18), Color(0.76, 0.30, 0.25, 0.55), 2.0)
+
+
+func _draw_enemy_attack_telegraphs() -> void:
+	for enemy in get_alive_enemies():
+		var ai_state := str(enemy.get_ai_state())
+		if ai_state not in ["windup", "attack"]:
+			continue
+		var enemy_pos := to_local(enemy.global_position)
+		var direction: Vector2 = enemy.ai_controller.facing_vector.normalized()
+		var attack_range := float(enemy.enemy_data.get("attack_range", 0.0))
+		var windup := maxf(float(enemy.enemy_data.get("attack_windup", 0.01)), 0.01)
+		var progress := clampf(float(enemy.ai_controller.elapsed) / windup, 0.0, 1.0)
+		var color := Color(0.90, 0.25, 0.18, 0.16 + progress * 0.34)
+		if str(enemy.enemy_data.get("ai_type", "")) == "ranged":
+			draw_line(enemy_pos, enemy_pos + direction * attack_range, color, 12.0)
+			draw_circle(enemy_pos + direction * attack_range, 14.0 + 5.0 * progress, color)
+		else:
+			draw_arc(enemy_pos, attack_range, direction.angle() - 0.72, direction.angle() + 0.72, 20, color, 10.0)
+			draw_line(enemy_pos, enemy_pos + direction * attack_range, Color(0.96, 0.76, 0.38, 0.45 + progress * 0.35), 3.0)
+
+
+func _draw_player_attack_range() -> void:
+	if pending_attack.is_empty() or player == null:
+		return
+	var attack: Dictionary = pending_attack.get("attack", {})
+	var elapsed := float(pending_attack.get("elapsed", 0.0))
+	var active_start := float(attack.get("active_start", 0.0))
+	var active_end := float(attack.get("active_end", active_start))
+	var recovery_end := maxf(float(attack.get("recovery_end", active_end)), 0.001)
+	var color := Color(0.86, 0.68, 0.28, 0.24)
+	if elapsed >= active_start and elapsed <= active_end:
+		color = Color(0.98, 0.88, 0.52, 0.52)
+	elif elapsed > active_end:
+		color.a = 0.18 * (1.0 - clampf((elapsed - active_end) / maxf(recovery_end - active_end, 0.001), 0.0, 1.0))
+	var facing: Vector2 = player.get_facing_vector().normalized()
+	if facing.is_zero_approx():
+		facing = Vector2.RIGHT
+	var side := facing.orthogonal()
+	var size_data: Array = attack.get("hitbox_size", [0.0, 0.0])
+	var offset_data: Array = attack.get("hitbox_offset", [0.0, 0.0])
+	var half_forward := float(size_data[0]) * 0.5
+	var half_side := float(size_data[1]) * 0.5
+	var center := to_local(player.global_position) + facing * float(offset_data[0]) + side * float(offset_data[1])
+	var corners := PackedVector2Array([
+		center - facing * half_forward - side * half_side,
+		center + facing * half_forward - side * half_side,
+		center + facing * half_forward + side * half_side,
+		center - facing * half_forward + side * half_side,
+	])
+	draw_colored_polygon(corners, color)
+	for index in corners.size():
+		draw_line(corners[index], corners[(index + 1) % corners.size()], Color(color.r, color.g, color.b, minf(color.a + 0.35, 0.9)), 2.0)
 
 
 func _draw_slash_effects() -> void:

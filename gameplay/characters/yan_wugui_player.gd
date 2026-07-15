@@ -17,6 +17,10 @@ var character_stats: Dictionary = {}
 var attacks_by_combo: Dictionary = {}
 var invulnerable_time_remaining := 0.0
 var dodge_cooldown_remaining := 0.0
+var dodge_time_remaining := 0.0
+var dodge_distance_remaining := 0.0
+var dodge_direction := Vector2.RIGHT
+var dodge_visual_time_remaining := 0.0
 
 @onready var body_renderer: Node2D = $BodyRenderer
 @onready var hitbox_root: Node2D = $HitboxRoot
@@ -31,6 +35,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tick_combat(delta)
+	if state_machine.current_state == PlayerState.DODGE:
+		_advance_dodge(delta)
+		move_and_slide()
+		return
 	apply_movement_input(_read_input_vector())
 	move_and_slide()
 
@@ -81,9 +89,20 @@ func start_dodge() -> bool:
 	if not state_machine.transition_to(PlayerState.DODGE):
 		return false
 	combat_controller.cancel_attack()
-	invulnerable_time_remaining = float(character_stats.get("dodge_iframe", 0.0))
+	var input_direction := _read_input_vector()
+	if input_direction.is_zero_approx():
+		input_direction = last_input_vector
+	if input_direction.is_zero_approx():
+		input_direction = get_facing_vector()
+	dodge_direction = input_direction.normalized()
+	movement.facing_vector = dodge_direction
+	dodge_time_remaining = maxf(float(character_stats.get("dodge_iframe", 0.0)), 0.01)
+	dodge_distance_remaining = float(character_stats.get("dodge_distance", 0.0))
+	dodge_visual_time_remaining = dodge_time_remaining
+	invulnerable_time_remaining = dodge_time_remaining
 	dodge_cooldown_remaining = float(character_stats.get("dodge_cooldown", 0.0))
 	_update_hitbox_enabled()
+	queue_redraw()
 	return true
 
 
@@ -133,12 +152,38 @@ func _tick_combat(delta: float) -> void:
 		invulnerable_time_remaining = maxf(invulnerable_time_remaining - delta, 0.0)
 	if dodge_cooldown_remaining > 0.0:
 		dodge_cooldown_remaining = maxf(dodge_cooldown_remaining - delta, 0.0)
+	if dodge_visual_time_remaining > 0.0:
+		dodge_visual_time_remaining = maxf(dodge_visual_time_remaining - delta, 0.0)
+		queue_redraw()
 	combat_controller.advance(delta)
 	if not combat_controller.is_attacking() and state_machine.current_state.begins_with("attack"):
 		state_machine.transition_to(PlayerState.IDLE)
-	if state_machine.current_state == PlayerState.DODGE and invulnerable_time_remaining <= 0.0:
-		state_machine.transition_to(PlayerState.IDLE)
 	_update_hitbox_enabled()
+
+
+func _advance_dodge(delta: float) -> void:
+	if dodge_time_remaining <= 0.0 or dodge_distance_remaining <= 0.0:
+		velocity = Vector2.ZERO
+		state_machine.transition_to(PlayerState.IDLE)
+		return
+	var step_time := minf(delta, dodge_time_remaining)
+	var dodge_speed := dodge_distance_remaining / maxf(dodge_time_remaining, 0.001)
+	velocity = dodge_direction * dodge_speed
+	dodge_time_remaining = maxf(dodge_time_remaining - step_time, 0.0)
+	dodge_distance_remaining = maxf(dodge_distance_remaining - dodge_speed * step_time, 0.0)
+	if dodge_time_remaining <= 0.0 or dodge_distance_remaining <= 0.0:
+		state_machine.transition_to(PlayerState.IDLE)
+
+
+func _draw() -> void:
+	if dodge_visual_time_remaining <= 0.0:
+		return
+	var duration := maxf(float(character_stats.get("dodge_iframe", 0.5)), 0.01)
+	var alpha := clampf(dodge_visual_time_remaining / duration, 0.0, 1.0)
+	for index in range(1, 4):
+		var offset := -dodge_direction * float(index) * 24.0
+		draw_circle(offset, 13.0 - index * 1.5, Color(0.30, 0.72, 0.68, alpha * (0.28 - index * 0.05)))
+		draw_line(offset - dodge_direction.orthogonal() * 11.0, offset + dodge_direction.orthogonal() * 11.0, Color(0.88, 0.78, 0.48, alpha * 0.30), 2.0)
 
 
 func _apply_hitbox_from_attack(attack: Dictionary) -> void:

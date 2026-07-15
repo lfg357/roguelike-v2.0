@@ -23,11 +23,17 @@ func generate(seed: String) -> Dictionary:
 
 	_add_node(nodes, edges, current_pos, START_TYPE)
 	for row in range(1, HEIGHT):
+		var vertical_pos := Vector2i(current_pos.x, row)
+		_add_node(nodes, edges, vertical_pos, MONSTER_TYPE)
+		_connect(edges, _node_id(current_pos), _node_id(vertical_pos))
+		current_pos = vertical_pos
+
 		var next_x := clampi(current_pos.x + _next_step(), 0, WIDTH - 1)
-		var next_pos := Vector2i(next_x, row)
-		_add_node(nodes, edges, next_pos, MONSTER_TYPE)
-		_connect(edges, _node_id(current_pos), _node_id(next_pos))
-		current_pos = next_pos
+		if next_x != current_pos.x:
+			var horizontal_pos := Vector2i(next_x, row)
+			_add_node(nodes, edges, horizontal_pos, MONSTER_TYPE)
+			_connect(edges, _node_id(current_pos), _node_id(horizontal_pos))
+			current_pos = horizontal_pos
 
 	var boss_id := _node_id(current_pos)
 	nodes[boss_id]["type"] = BOSS_TYPE

@@ -13,8 +13,10 @@ var current_hp := 0.0
 var drop_claimed := false
 var last_attack_ready := false
 var hit_flash_time := 0.0
+var death_cleanup_remaining := -1.0
 
 @onready var body_renderer: Node2D = $BodyRenderer
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
@@ -29,6 +31,7 @@ func _physics_process(delta: float) -> void:
 		_refresh_placeholder_damage_tint()
 	if ai_controller.state == "dead":
 		velocity = Vector2.ZERO
+		_tick_death_cleanup(delta)
 		return
 	var target := _get_target_position()
 	var ai_result: Dictionary = ai_controller.update(global_position, target, enemy_data, delta)
@@ -59,6 +62,9 @@ func apply_damage(amount: float) -> bool:
 	if current_hp <= 0.0:
 		ai_controller.kill()
 		velocity = Vector2.ZERO
+		last_attack_ready = false
+		death_cleanup_remaining = 0.48
+		collision_shape.set_deferred("disabled", true)
 		_refresh_placeholder_damage_tint()
 	else:
 		_refresh_placeholder_damage_tint()
@@ -112,3 +118,14 @@ func _refresh_placeholder_damage_tint() -> void:
 	else:
 		body_renderer.modulate = Color.WHITE
 		body_renderer.rotation = 0.0
+
+
+func _tick_death_cleanup(delta: float) -> void:
+	if death_cleanup_remaining < 0.0:
+		return
+	death_cleanup_remaining = maxf(death_cleanup_remaining - delta, 0.0)
+	var alpha := clampf(death_cleanup_remaining / 0.48, 0.0, 1.0)
+	body_renderer.modulate.a = alpha * 0.5
+	body_renderer.scale = Vector2.ONE * lerpf(0.72, 1.0, alpha)
+	if death_cleanup_remaining <= 0.0:
+		queue_free()

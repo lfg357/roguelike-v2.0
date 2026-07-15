@@ -46,6 +46,13 @@ func is_body_at_exit(body: Node2D, direction: Vector2i) -> bool:
 	return false
 
 
+func get_body_exit_direction(body: Node2D) -> Vector2i:
+	for direction in available_directions:
+		if is_body_at_exit(body, direction):
+			return direction
+	return Vector2i.ZERO
+
+
 func contains_body(body: Node2D, radius: float = 18.0) -> bool:
 	if body == null:
 		return false
@@ -55,13 +62,21 @@ func contains_body(body: Node2D, radius: float = 18.0) -> bool:
 
 func get_door_snapshot() -> Dictionary:
 	var positions := {}
+	var interaction_hints := {}
 	for direction in available_directions:
 		var node: Node2D = door_nodes.get(direction)
-		positions[_direction_name(direction)] = node.position if node != null else Vector2.ZERO
+		var key := _direction_name(direction)
+		positions[key] = node.position if node != null else Vector2.ZERO
+		var hint: Label = null
+		if node != null:
+			hint = node.get_node_or_null("InteractionHint") as Label
+		interaction_hints[key] = hint != null and hint.visible
 	return {
 		"directions": available_directions.duplicate(),
 		"positions": positions,
 		"locked": doors_locked,
+		"interaction_key": "E",
+		"interaction_hints": interaction_hints,
 	}
 
 
@@ -103,6 +118,19 @@ func _add_door(direction: Vector2i, door_name: String, door_position: Vector2, h
 	else:
 		marker.polygon = PackedVector2Array([Vector2(-11, -58), Vector2(11, -58), Vector2(11, 58), Vector2(-11, 58)])
 	door.add_child(marker)
+	var hint := Label.new()
+	hint.name = "InteractionHint"
+	hint.text = "E"
+	hint.position = Vector2(-14, -15)
+	hint.size = Vector2(28, 30)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 16)
+	hint.add_theme_color_override("font_color", Color(0.98, 0.90, 0.62, 1.0))
+	hint.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.92))
+	hint.add_theme_constant_override("shadow_offset_x", 2)
+	hint.add_theme_constant_override("shadow_offset_y", 2)
+	door.add_child(hint)
 	door_nodes[direction] = door
 	add_child(door)
 
@@ -117,6 +145,9 @@ func _refresh_doors() -> void:
 		var marker := door.get_node_or_null("Marker") as Polygon2D
 		if marker != null:
 			marker.color = Color(0.82, 0.68, 0.36, 0.92) if not doors_locked else Color(0.43, 0.30, 0.16, 0.92)
+		var hint := door.get_node_or_null("InteractionHint") as Label
+		if hint != null:
+			hint.visible = is_available and not doors_locked
 
 
 func _direction_name(direction: Vector2i) -> String:

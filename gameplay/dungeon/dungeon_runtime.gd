@@ -49,17 +49,6 @@ func refresh_presentation() -> void:
 
 func _physics_process(delta: float) -> void:
 	exit_transition_cooldown = maxf(exit_transition_cooldown - delta, 0.0)
-	if exit_transition_cooldown > 0.0 or active_room == null:
-		return
-	var direction_actions := {
-		"move_left": Vector2i.LEFT,
-		"move_right": Vector2i.RIGHT,
-		"move_up": Vector2i.UP,
-		"move_down": Vector2i.DOWN,
-	}
-	for action in direction_actions:
-		if Input.is_action_pressed(action) and try_move_through_door(direction_actions[action]):
-			return
 
 
 func start_run(seed: String) -> void:
@@ -224,7 +213,7 @@ func _input(event: InputEvent) -> void:
 			_handle_player_attack()
 		KEY_K, KEY_SPACE:
 			_handle_player_dodge()
-		KEY_E, KEY_ENTER:
+		KEY_E:
 			_handle_interaction()
 
 
@@ -261,7 +250,7 @@ func _refresh_room() -> void:
 		active_room.position = ROOM_WORLD_POSITION
 		active_room.configure_exits(get_exit_directions())
 		active_room.player_attack_resolved.connect(_on_player_attack_resolved)
-		active_room.enter_room()
+		active_room.enter_room(cleared_node_ids.has(current_node_id))
 	elif node["type"] == "BOSS":
 		active_room = BossRoomScene.instantiate()
 		room_layer.add_child(active_room)
@@ -329,6 +318,23 @@ func try_move_through_door(direction: Vector2i) -> bool:
 	return true
 
 
+func interact_at_door() -> bool:
+	if exit_transition_cooldown > 0.0 or active_room == null:
+		return false
+	if not can_leave_current_room():
+		_push_combat_log("门扉封锁：先完成当前房间。")
+		refresh_presentation()
+		return false
+	if not active_room.has_method("get_player_exit_direction"):
+		return false
+	var direction: Vector2i = active_room.get_player_exit_direction()
+	if direction == Vector2i.ZERO:
+		_push_combat_log("靠近金色门扉后按 E 交互。")
+		refresh_presentation()
+		return false
+	return try_move_through_door(direction)
+
+
 func _handle_player_attack() -> void:
 	var node_type := str(get_current_node().get("type", ""))
 	if node_type in ["MONSTER", "ELITE"] and active_room != null and active_room.has_method("perform_player_attack"):
@@ -346,10 +352,7 @@ func _handle_player_dodge() -> void:
 
 
 func _handle_interaction() -> void:
-	var node_type := str(get_current_node().get("type", ""))
-	if node_type not in ["MONSTER", "ELITE", "BOSS"]:
-		_push_combat_log("已查看当前房间。走近门扉并按对应方向键继续。")
-		refresh_presentation()
+	interact_at_door()
 
 
 func _on_player_attack_resolved(combo_index: int, hit_count: int, enemies_remaining: int) -> void:

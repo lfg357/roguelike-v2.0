@@ -50,6 +50,9 @@ func _check_connectivity() -> void:
 		if not generator.is_start_to_boss_connected(layout):
 			failures.append("TEST-DUNGEON-CONNECTIVITY-002 failed: disconnected seed %d." % index)
 			return
+		if not _has_only_cardinal_edges(layout):
+			failures.append("TEST-DUNGEON-CONNECTIVITY-002 failed: seed %d contains an edge without a matching cardinal door." % index)
+			return
 		if layout["nodes"].size() < 15 or layout["nodes"].size() > 20:
 			failures.append("TEST-DUNGEON-CONNECTIVITY-002 failed: room count out of range.")
 			return
@@ -57,6 +60,17 @@ func _check_connectivity() -> void:
 		if boss["type"] != "BOSS" or boss["y"] != 5:
 			failures.append("TEST-DUNGEON-CONNECTIVITY-002 failed: boss is not on final row.")
 			return
+
+
+func _has_only_cardinal_edges(layout: Dictionary) -> bool:
+	for node_id in layout["nodes"]:
+		var node: Dictionary = layout["nodes"][node_id]
+		for target_id in layout["edges"].get(node_id, []):
+			var target: Dictionary = layout["nodes"][target_id]
+			var distance := absi(int(node["x"]) - int(target["x"])) + absi(int(node["y"]) - int(target["y"]))
+			if distance != 1:
+				return false
+	return true
 
 
 func _check_determinism() -> void:

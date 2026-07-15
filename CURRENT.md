@@ -18,9 +18,9 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: P0_PLAYABLE_SHELL_AUTOMATED_PASS_OWNER_RETEST_REQUIRED
+project_state: P0_PLAYABLE_SHELL_REMEDIATION_IMPLEMENTED_TEST_BLOCKED
 current_phase: P0
-current_subphase: P0_PLAYABLE_SHELL_OWNER_RETEST
+current_subphase: P0_PLAYABLE_SHELL_VERIFICATION_BLOCKED
 phase_gate: P0_GATE_FAILED
 current_task_id: TASK-P0-PLAYABLE-SHELL-002
 current_enabled_phase: P0
@@ -130,7 +130,7 @@ rollback: Revert TASK-P0-PLAYABLE-SHELL-002 changes to return to the recorded fa
 | 15 | `TASK-P0-PLAYABLE-UX-001` | P0 human-verifiable playable UX pass before formal Playtest | 14 | `SUITE-PLAYABLE-UX-P0` | `REWORK_REQUIRED` |
 | 16 | `TASK-P0-COMBAT-PRESENTATION-001` | P0 combat screen presentation pass based on v1.0/v1.1 reference strengths | 15 | `SUITE-COMBAT-PRESENTATION-P0` | `REWORK_REQUIRED` |
 | 17 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 16 | `SUITE-P0-GATE` | `FAILED` |
-| 18 | `TASK-P0-PLAYABLE-SHELL-002` | Main menu, preparation flow, HUD and runtime composition remediation | 17 | `SUITE-PLAYABLE-SHELL-P0` | `RETEST_REQUIRED` |
+| 18 | `TASK-P0-PLAYABLE-SHELL-002` | Main menu, preparation flow, HUD and runtime composition remediation | 17 | `SUITE-PLAYABLE-SHELL-P0` | `VERIFICATION_BLOCKED` |
 | 19 | `TASK-P0-PLAYTEST-002` | Repeat observed Playtest and P0 gate scoring after shell remediation | 18 | `SUITE-P0-GATE` | `NOT_STARTED` |
 
 任务不得自动跳级。前一任务未达到验收条件时，后一任务最多进行不改变运行时的设计准备。
@@ -210,7 +210,7 @@ partial:
       - REQ-P0-GATE-001
       - REQ-P0-PLAYABLE-UX-001
       - REQ-P0-COMBAT-PRESENTATION-001
-    summary: Main menu, preparation room, coherent HUD, physical room boundaries, AttackData-driven J/mouse attack, graph-aligned directional doors, and START-room doors are implemented. 48 automated tests pass and START-room visual inspection passed; owner combat-room retest is still required.
+    summary: Owner-reported graph, interaction, attack readability, dodge, corpse collision, and cleared-room revisit defects are remediated. Godot 4.7 loads the final scripts, but the final required automated rerun is blocked by the current Codex execution approval usage limit; no post-patch PASS is claimed.
     partial_at: 2026-07-15
   - task_id: TASK-P0-PLAYABLE-UX-001
     requirement_ids:
@@ -234,7 +234,7 @@ partial:
     partial_at: 2026-07-15
 blocked:
   - task_id: TASK-P0-PLAYABLE-SHELL-002
-    reason: Automated suites pass, but the project owner must repeat the combat-room interaction check for sustained movement, physical boundaries, J/mouse attacks, door unlock, and matching door transitions before this task can be LOCKED.
+    reason: Final scripts load in Godot 4.7, but the required post-patch suite rerun was blocked before execution by the current Codex approval usage limit. Automated verification and owner retest are both still required before LOCKED.
     blocked_at: 2026-07-15
   - task_id: TASK-P0-PLAYTEST-001
     reason: P0 Gate failed because the candidate opens directly into a START placeholder, lacks the required main-menu/preparation flow and usable player HUD, and is not yet presentation-ready for formal questionnaire scoring.
@@ -244,8 +244,8 @@ blocked:
     blocked_at: 2026-07-15
 next_tasks:
   - task_id: TASK-P0-PLAYABLE-SHELL-002
-    status: RETEST_REQUIRED
-    note: Owner should launch F5, enter a combat room through a visible matching door, verify walls, attack with mouse-left/J until clear, then leave through a graph-matching unlocked door. Do not start TASK-P0-PLAYTEST-002 until this passes.
+    status: VERIFICATION_BLOCKED
+    note: Rerun tools/run_playable_shell_tests.ps1 when execution permission is available, then owner should verify cardinal map doors, E-only transitions, attack telegraphs, Space/K dodge, corpse removal, and no enemy respawn on cleared-room revisit. Do not start TASK-P0-PLAYTEST-002 until these pass.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -290,12 +290,13 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-PLAYABLE-SHELL-TASK-P0-PLAYABLE-SHELL-002
+  run_id: RUN-20260715-PLAYABLE-SHELL-REMEDIATION-002
   report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
   suites_requested:
     - SUITE-PLAYABLE-SHELL-P0
     - SUITE-COMBAT-CORE
     - SUITE-ENEMY-ROOM
+    - SUITE-DUNGEON-SEED
     - SUITE-PLAYABLE-UX-P0
     - SUITE-COMBAT-PRESENTATION-P0
     - SUITE-SESSION-P0
@@ -303,24 +304,18 @@ last_test_results:
     - SUITE-PERFORMANCE-P0
     - SUITE-P0-BOOTSTRAP
   suites_executed:
-    - SUITE-COMBAT-CORE
-    - SUITE-ENEMY-ROOM
     - SUITE-PLAYABLE-SHELL-P0
-    - SUITE-PLAYABLE-UX-P0
-    - SUITE-COMBAT-PRESENTATION-P0
-    - SUITE-SESSION-P0
-    - SUITE-SAVE-CORE
-    - SUITE-PERFORMANCE-P0
-    - SUITE-P0-BOOTSTRAP
-    - manual_start_room_visual_inspection
-  passed: 48
+  passed: 0
   failed: 0
-  blocked: 0
+  blocked: 1
   skipped: 0
-  not_run: 0
-  conclusion: PASS_AUTOMATED_OWNER_RETEST_REQUIRED
+  not_run: 59
+  conclusion: BLOCKED_PERMISSION_USAGE_LIMIT
 last_test_report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
 last_changed_files:
+  - gameplay/characters/yan_wugui_player.gd
+  - gameplay/enemies/base_enemy.gd
+  - gameplay/dungeon/dungeon_generator.gd
   - content/bootstrap/main.gd
   - gameplay/dungeon/dungeon_runtime.gd
   - gameplay/rooms/room_boundary_controller.gd
@@ -333,6 +328,7 @@ last_changed_files:
   - presentation/ui/runtime_hud.gd
   - tests/integration/test_playable_shell_p0.gd
   - tests/integration/test_room_playability_p0.gd
+  - tests/integration/test_dungeon_seed.gd
   - tests/integration/test_playable_ux_p0.gd
   - tests/integration/test_combat_presentation_p0.gd
   - tests/integration/test_combat_room.gd
@@ -341,11 +337,14 @@ last_changed_files:
   - CURRENT.md
   - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
   - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/results.json
+  - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/godot_startup_retest.log
+  - test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/logs/room_playability_p0_retest_attempt.log
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless startup and 48 current-task/regression tests pass. START-room shell and graph-aligned doors were visually inspected; combat-room owner retest remains required.
+last_known_good_build: b32eab3945a1c290f47309607571d59bf9e84389; final remediation scripts load in Godot 4.7, but no post-patch full-suite PASS exists.
 known_issues:
-  - TASK-P0-PLAYABLE-SHELL-002 cannot be LOCKED until the owner repeats the combat-room check after the boundary/attack/door fixes.
+  - TASK-P0-PLAYABLE-SHELL-002 cannot be LOCKED until the final automated suite rerun and owner retest pass.
+  - Codex execution approval usage limit blocked the final Godot test rerun; this is a tooling blocker, not a recorded engine failure.
   - Formal P0 questionnaire scoring remains NOT_RUN until TASK-P0-PLAYABLE-SHELL-002 owner retest passes.
   - Combat and room visuals remain code-native P0 placeholders; no final art acceptance is claimed.
 technical_debt:
@@ -365,9 +364,12 @@ technical_debt:
 handoff:
   timestamp: 2026-07-15
   task_id: TASK-P0-PLAYABLE-SHELL-002
-  result: PARTIAL_OWNER_RETEST_REQUIRED
-  summary: Playable shell and the four owner-reported room interaction defects were remediated. Physical player/enemy walls, AttackData-timed J/mouse attacks, graph-aligned four-direction doors, START-room player/doors, and engine-error-aware tests are implemented. All 48 automated checks pass; START room visual inspection passed, while combat-room owner retest is still required.
+  result: PARTIAL_TEST_BLOCKED
+  summary: Cardinal graph edges, E-only door interaction, visible E hints, player attack range/slash placeholders, enemy windup telegraphs, physical data-driven dodge, nonblocking corpse cleanup, and cleared-room persistence are implemented. Godot 4.7 final script loading passes; the required final test rerun is blocked by the current Codex approval usage limit.
   changed_files:
+    - gameplay/characters/yan_wugui_player.gd
+    - gameplay/enemies/base_enemy.gd
+    - gameplay/dungeon/dungeon_generator.gd
     - content/bootstrap/main.gd
     - gameplay/dungeon/dungeon_runtime.gd
     - gameplay/rooms/room_boundary_controller.gd
@@ -380,6 +382,7 @@ handoff:
     - presentation/ui/runtime_hud.gd
     - tests/integration/test_playable_shell_p0.gd
     - tests/integration/test_room_playability_p0.gd
+    - tests/integration/test_dungeon_seed.gd
     - tests/integration/test_playable_ux_p0.gd
     - tests/integration/test_combat_presentation_p0.gd
     - tests/integration/test_combat_room.gd
@@ -391,19 +394,20 @@ handoff:
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-PLAYABLE-SHELL-TASK-P0-PLAYABLE-SHELL-002
+    run_id: RUN-20260715-PLAYABLE-SHELL-REMEDIATION-002
     report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md
-    suites_requested: [SUITE-PLAYABLE-SHELL-P0, SUITE-COMBAT-CORE, SUITE-ENEMY-ROOM, SUITE-PLAYABLE-UX-P0, SUITE-COMBAT-PRESENTATION-P0, SUITE-SESSION-P0, SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, SUITE-P0-BOOTSTRAP]
-    passed: 48
+    suites_requested: [SUITE-PLAYABLE-SHELL-P0, SUITE-COMBAT-CORE, SUITE-ENEMY-ROOM, SUITE-DUNGEON-SEED, SUITE-PLAYABLE-UX-P0, SUITE-COMBAT-PRESENTATION-P0, SUITE-SESSION-P0, SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, SUITE-P0-BOOTSTRAP]
+    passed: 0
     failed: 0
-    blocked: 0
+    blocked: 1
     skipped: 0
-    not_run: 0
+    not_run: 59
   blockers:
-    - Owner combat-room retest must verify sustained movement, collision, J/mouse attacks, door unlock, and graph-matching room transition.
+    - Final automated suite rerun is blocked by the current Codex execution approval usage limit.
+    - Owner retest must verify cardinal doors, E-only transitions, attack telegraphs, physical dodge, corpse removal, and cleared-room revisit persistence.
     - Formal 3-5 player scoring remains deferred until this owner retest passes.
   next_task_id: TASK-P0-PLAYABLE-SHELL-002
-  resume_instructions: Continue only the owner retest for TASK-P0-PLAYABLE-SHELL-002. F5, start a run, enter through a visible START door, confirm room walls, attack with mouse-left/J until enemies die and doors unlock, then leave through a door matching the map. Do not start TASK-P0-PLAYTEST-002 yet.
+  resume_instructions: Continue only TASK-P0-PLAYABLE-SHELL-002 verification. Run tools/run_playable_shell_tests.ps1 when permission is available, then perform the focused owner retest. Do not start TASK-P0-PLAYTEST-002 yet.
 ```
 
 ## 9. 新会话恢复协议

@@ -713,10 +713,14 @@
         "res://content/bootstrap/main.gd",
         "res://presentation/ui/playable_shell.gd",
         "res://presentation/ui/runtime_hud.gd",
+        "res://gameplay/characters/yan_wugui_player.gd",
+        "res://gameplay/enemies/base_enemy.gd",
+        "res://gameplay/dungeon/dungeon_generator.gd",
         "res://gameplay/dungeon/dungeon_runtime.gd",
         "res://gameplay/rooms/room_boundary_controller.gd",
         "res://gameplay/rooms/p0_exploration_room.gd",
         "res://gameplay/rooms/combat_room_controller.gd",
+        "res://tests/integration/test_dungeon_seed.gd",
         "res://tests/integration/test_room_playability_p0.gd",
         "res://tools/run_playable_shell_tests.ps1"
       ],
@@ -734,16 +738,22 @@
         "TEST-SHELL-BOUNDARY-007",
         "TEST-SHELL-ATTACK-008",
         "TEST-SHELL-DOOR-MAP-009",
-        "TEST-SHELL-START-DOORS-010"
+        "TEST-SHELL-START-DOORS-010",
+        "TEST-SHELL-CARDINAL-GRAPH-011",
+        "TEST-SHELL-INTERACT-012",
+        "TEST-SHELL-ATTACK-VFX-013",
+        "TEST-SHELL-DODGE-014",
+        "TEST-SHELL-CLEARED-REVISIT-015",
+        "TEST-SHELL-DEATH-CLEANUP-016"
       ],
       "dependencies": [
         "TASK-P0-PLAYTEST-001"
       ],
       "status": "BLOCKED",
       "owner": "codex",
-      "acceptance": "Main menu, preparation room, coherent HUD, physical room boundaries, real player attack input, graph-aligned doors, and START-room doors pass required automated regressions and owner visual retest.",
+      "acceptance": "Main menu, preparation room, coherent HUD, cardinal graph-aligned doors, E-only door interaction, visible player/enemy attack telegraphs, physical dodge, nonblocking death cleanup, and persistent cleared rooms pass required automated regressions and owner visual retest.",
       "last_updated": "2026-07-15",
-      "notes": "48 automated tests pass in test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md. START-room player and graph-aligned doors were visually inspected. Owner combat-room retest is still required before LOCKED; all visuals remain P0 placeholders."
+      "notes": "Owner retest found diagonal graph links, weak attack readability, blocking corpses, no physical dodge, cleared-room respawn, and non-E door traversal. Remediation is implemented and Godot 4.7 startup parses successfully, but the final required suite rerun is BLOCKED by the current Codex execution approval usage limit. See test_reports/2026-07-15/TASK-P0-PLAYABLE-SHELL-002/test_report.md; no final art is claimed."
     }
   ]
 }

@@ -97,7 +97,7 @@ func refresh() -> void:
 		room_detail_label.text = "当前目标\n查看残碑与前路\n\n出口状态\n可通行"
 		exit_hint_label.text = _exit_hint_text()
 
-	controls_label.text = "WASD / 方向键移动并进入对应门扉    鼠标左键 / J 普攻    Space / K 闪避    E 交互"
+	controls_label.text = "WASD / 方向键移动    鼠标左键 / J 普攻    Space / K 闪避    E 门扉 / 交互"
 	combat_log_label.text = "  ".join(runtime.combat_log_lines)
 	if combat_log_label.text.is_empty():
 		combat_log_label.text = "墨渊无声，前路尚待落笔。"
@@ -196,7 +196,7 @@ func _build_hud() -> void:
 	room_detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	room_detail_label.add_theme_color_override("font_color", InkTheme.PAPER_MUTED)
 	add_child(room_detail_label)
-	var guide := _make_label("GuideLabel", "门扉开启后，走近与图卷方向一致的门，再按对应方向键。", Vector2(1048, 596), Vector2(202, 62), 13)
+	var guide := _make_label("GuideLabel", "门扉开启后，走到金色门扉旁按 E 前往相邻房间。", Vector2(1048, 596), Vector2(202, 62), 13)
 	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	guide.add_theme_color_override("font_color", InkTheme.GOLD)
 	add_child(guide)

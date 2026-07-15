@@ -8,8 +8,9 @@ const CombatRoomScene := preload("res://gameplay/rooms/SingleCombatRoom.tscn")
 const BossRoomScene := preload("res://gameplay/bosses/TutorialBossRoom.tscn")
 const SaveManagerScript := preload("res://core/save/save_manager.gd")
 
-const CELL_SIZE := Vector2(72, 56)
-const MAP_ORIGIN := Vector2(-160, -220)
+const CELL_SIZE := Vector2(36, 30)
+const MAP_ORIGIN := Vector2(42, 392)
+const ROOM_SCREEN_POSITION := Vector2(640, 360)
 
 @export var run_seed := "P0_DUNGEON_SEED_001"
 
@@ -225,6 +226,18 @@ func _build_runtime_nodes() -> void:
 
 
 func _draw_map() -> void:
+	var backing := ColorRect.new()
+	backing.name = "MapBacking"
+	backing.size = Vector2(232, 190)
+	backing.position = MAP_ORIGIN + Vector2(-24, -44)
+	backing.color = Color(0.025, 0.024, 0.021, 0.82)
+	map_layer.add_child(backing)
+	var title := Label.new()
+	title.name = "MapTitle"
+	title.text = "P0 Dungeon"
+	title.position = MAP_ORIGIN + Vector2(-14, -36)
+	title.add_theme_font_size_override("font_size", 14)
+	map_layer.add_child(title)
 	var nodes: Dictionary = layout["nodes"]
 	var ids := nodes.keys()
 	ids.sort()
@@ -232,7 +245,7 @@ func _draw_map() -> void:
 		var node: Dictionary = nodes[id]
 		var tile := ColorRect.new()
 		tile.name = "MapTile_%s" % id
-		tile.size = Vector2(46, 34)
+		tile.size = Vector2(24, 20)
 		tile.position = MAP_ORIGIN + Vector2(node["x"] * CELL_SIZE.x, node["y"] * CELL_SIZE.y)
 		tile.color = _type_color(node["type"])
 		map_layer.add_child(tile)
@@ -240,7 +253,8 @@ func _draw_map() -> void:
 		var label := Label.new()
 		label.name = "MapLabel_%s" % id
 		label.text = node["type"].substr(0, 1)
-		label.position = tile.position + Vector2(15, 6)
+		label.position = tile.position + Vector2(7, 1)
+		label.add_theme_font_size_override("font_size", 12)
 		map_layer.add_child(label)
 
 
@@ -257,17 +271,18 @@ func _refresh_room() -> void:
 	if node["type"] == "MONSTER" or node["type"] == "ELITE":
 		active_room = CombatRoomScene.instantiate()
 		room_layer.add_child(active_room)
-		active_room.position = Vector2(240, 40)
+		active_room.position = ROOM_SCREEN_POSITION
 		active_room.enter_room()
 	elif node["type"] == "BOSS":
 		active_room = BossRoomScene.instantiate()
 		room_layer.add_child(active_room)
-		active_room.position = Vector2(240, 40)
+		active_room.position = ROOM_SCREEN_POSITION
 		if active_room.has_signal("boss_defeated"):
 			active_room.boss_defeated.connect(_on_boss_defeated)
 	else:
 		active_room = _make_placeholder_room(node["type"])
 		room_layer.add_child(active_room)
+		active_room.position = ROOM_SCREEN_POSITION
 	_refresh_playable_hud()
 
 
@@ -357,33 +372,37 @@ func _build_playable_hud() -> void:
 	add_child(hud_layer)
 
 	var top_panel := ColorRect.new()
-	top_panel.name = "TopPanel"
+	top_panel.name = "SidePanel"
 	top_panel.position = Vector2(24, 18)
-	top_panel.size = Vector2(820, 118)
+	top_panel.size = Vector2(238, 276)
 	top_panel.color = Color(0.06, 0.07, 0.07, 0.84)
 	hud_layer.add_child(top_panel)
 
-	objective_label = _make_hud_label("ObjectiveLabel", Vector2(42, 30), Vector2(780, 24), 18)
+	objective_label = _make_hud_label("ObjectiveLabel", Vector2(42, 34), Vector2(200, 52), 17)
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud_layer.add_child(objective_label)
-	controls_label = _make_hud_label("ControlsLabel", Vector2(42, 58), Vector2(780, 22), 15)
+	controls_label = _make_hud_label("ControlsLabel", Vector2(42, 92), Vector2(200, 54), 13)
+	controls_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud_layer.add_child(controls_label)
-	room_state_label = _make_hud_label("RoomStateLabel", Vector2(42, 84), Vector2(780, 22), 15)
+	room_state_label = _make_hud_label("RoomStateLabel", Vector2(42, 156), Vector2(200, 54), 14)
+	room_state_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud_layer.add_child(room_state_label)
-	exit_hint_label = _make_hud_label("ExitHintLabel", Vector2(42, 108), Vector2(780, 22), 14)
+	exit_hint_label = _make_hud_label("ExitHintLabel", Vector2(42, 222), Vector2(200, 48), 13)
+	exit_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud_layer.add_child(exit_hint_label)
 
 	var log_panel := ColorRect.new()
 	log_panel.name = "CombatLogPanel"
-	log_panel.position = Vector2(24, 540)
-	log_panel.size = Vector2(820, 100)
+	log_panel.position = Vector2(278, 624)
+	log_panel.size = Vector2(724, 54)
 	log_panel.color = Color(0.04, 0.05, 0.05, 0.80)
 	hud_layer.add_child(log_panel)
 
-	combat_log_label = _make_hud_label("CombatLogLabel", Vector2(42, 554), Vector2(780, 72), 14)
+	combat_log_label = _make_hud_label("CombatLogLabel", Vector2(296, 638), Vector2(690, 34), 13)
 	combat_log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud_layer.add_child(combat_log_label)
 
-	status_label = _make_hud_label("DebugStatus", Vector2(880, 24), Vector2(360, 24), 13)
+	status_label = _make_hud_label("DebugStatus", Vector2(1018, 638), Vector2(228, 28), 12)
 	hud_layer.add_child(status_label)
 
 

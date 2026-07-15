@@ -12,6 +12,7 @@ var ai_controller: RefCounted = EnemyAIControllerScript.new()
 var current_hp := 0.0
 var drop_claimed := false
 var last_attack_ready := false
+var hit_flash_time := 0.0
 
 @onready var body_renderer: Node2D = $BodyRenderer
 
@@ -23,6 +24,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if hit_flash_time > 0.0:
+		hit_flash_time = maxf(hit_flash_time - delta, 0.0)
+		_refresh_placeholder_damage_tint()
 	if ai_controller.state == "dead":
 		velocity = Vector2.ZERO
 		return
@@ -51,9 +55,13 @@ func apply_damage(amount: float) -> bool:
 	if is_dead():
 		return false
 	current_hp = maxf(current_hp - maxf(amount, 0.0), 0.0)
+	hit_flash_time = 0.16
 	if current_hp <= 0.0:
 		ai_controller.kill()
 		velocity = Vector2.ZERO
+		_refresh_placeholder_damage_tint()
+	else:
+		_refresh_placeholder_damage_tint()
 	return true
 
 
@@ -93,3 +101,14 @@ func _update_placeholder_facing() -> void:
 		body_renderer.scale.x = -1.0
 	elif facing.x > 0.01:
 		body_renderer.scale.x = 1.0
+
+
+func _refresh_placeholder_damage_tint() -> void:
+	if is_dead():
+		body_renderer.modulate = Color(0.42, 0.42, 0.40, 0.50)
+		body_renderer.rotation = 0.18
+	elif hit_flash_time > 0.0:
+		body_renderer.modulate = Color(1.35, 1.05, 0.78, 1.0)
+	else:
+		body_renderer.modulate = Color.WHITE
+		body_renderer.rotation = 0.0

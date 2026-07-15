@@ -1,28 +1,35 @@
 ﻿{
-    "test_run_id":  "RUN-20260715-PLAYABLE-UX-TASK-P0-PLAYABLE-UX-001",
-    "task_id":  "TASK-P0-PLAYABLE-UX-001",
+    "test_run_id":  "RUN-20260715-COMBAT-PRESENTATION-TASK-P0-COMBAT-PRESENTATION-001",
+    "task_id":  "TASK-P0-COMBAT-PRESENTATION-001",
     "spec_set_version":  "6.0",
     "data_snapshot":  "data/registry/data_registry.json",
     "suites_requested":  [
-                             "SUITE-PLAYABLE-UX-P0",
-                             "save_session_performance_bootstrap_regression"
+                             "SUITE-COMBAT-PRESENTATION-P0",
+                             "playable_ux_session_save_performance_bootstrap_regression"
                          ],
     "suites_executed":  [
+                            "SUITE-COMBAT-PRESENTATION-P0",
                             "SUITE-PLAYABLE-UX-P0",
                             "SUITE-SESSION-P0",
                             "SUITE-SAVE-CORE",
                             "SUITE-PERFORMANCE-P0",
                             "SUITE-P0-BOOTSTRAP"
                         ],
-    "tests_total":  23,
-    "passed":  23,
+    "tests_total":  29,
+    "passed":  29,
     "failed":  0,
     "blocked":  0,
     "skipped":  0,
     "not_run":  0,
-    "report_path":  "test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md",
+    "report_path":  "test_reports/2026-07-15/TASK-P0-COMBAT-PRESENTATION-001/test_report.md",
     "conclusion":  "PASS",
     "passed_ids":  [
+                       "TEST-PRESENTATION-ARENA-001",
+                       "TEST-PRESENTATION-SLASH-002",
+                       "TEST-PRESENTATION-IMPACT-003",
+                       "TEST-PRESENTATION-ENEMY-HP-004",
+                       "TEST-PRESENTATION-LAYOUT-005",
+                       "TEST-PRESENTATION-BLOCKER-006",
                        "TEST-UX-HUD-001",
                        "TEST-UX-ATTACK-002",
                        "TEST-UX-ENEMY-FEEDBACK-003",
@@ -45,7 +52,7 @@
                        "TEST-PERF-SAVE-003",
                        "TEST-PERF-NODECOUNT-004",
                        "TEST-PERF-METRICS-005",
-                       "TEST-UX-BOOTSTRAP-007"
+                       "TEST-PRESENTATION-BOOTSTRAP-007"
                    ],
     "failed_ids":  [
 

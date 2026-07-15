@@ -1,6 +1,8 @@
 extends Node2D
 class_name CombatRoomController
 
+signal room_cleared
+
 const DataRegistryScript := preload("res://core/registry/data_registry.gd")
 const PlayerScene := preload("res://gameplay/characters/YanWuguiPlayer.tscn")
 const EnemyScene := preload("res://gameplay/enemies/BaseEnemy.tscn")
@@ -16,6 +18,10 @@ var room_data: Dictionary = {}
 var state := STATE_READY
 var spawned_enemies: Array[Node] = []
 var player: Node = null
+var slash_effects: Array[Dictionary] = []
+var impact_effects: Array[Dictionary] = []
+var floating_texts: Array[Dictionary] = []
+var room_message := "Defeat all enemies"
 
 @onready var player_spawn: Marker2D = $SpawnRoot/PlayerSpawn
 @onready var enemy_spawn_root: Node2D = $SpawnRoot/EnemySpawns
@@ -24,6 +30,7 @@ var player: Node = null
 
 func _ready() -> void:
 	load_room_data(room_id)
+	set_process(true)
 
 
 func load_room_data(id: String) -> bool:
@@ -43,6 +50,8 @@ func enter_room() -> void:
 	_spawn_player_if_needed()
 	_spawn_enemies()
 	_update_clear_state()
+	room_message = "Enemies closing in"
+	queue_redraw()
 
 
 func is_locked() -> bool:
@@ -70,22 +79,63 @@ func clear_alive_enemies_with_player_attack(combo_index: int = 3) -> int:
 	var attacker: Dictionary = registry.get_record("char_yan_wugui")
 	var attack: Dictionary = registry.get_record("atk_yan_combo_%d" % combo_index)
 	var hit_count := 0
-	for enemy in get_alive_enemies():
+	var alive_enemies := get_alive_enemies()
+	_spawn_slash_feedback(combo_index, alive_enemies)
+	for enemy in alive_enemies:
+		var damage_total := 0.0
 		while not enemy.is_dead():
-			enemy.apply_damage_result(calculator.calculate_direct_damage(attacker, attack, enemy.enemy_data))
+			var result: Dictionary = calculator.calculate_direct_damage(attacker, attack, enemy.enemy_data)
+			damage_total += float(result.get("final_damage", 0.0))
+			enemy.apply_damage_result(result)
+		_spawn_impact_feedback(to_local(enemy.global_position), damage_total)
 		hit_count += 1
 	_update_clear_state()
+	room_message = "Room clear - exits open" if state == STATE_CLEARED else "Enemies remaining"
+	queue_redraw()
 	return hit_count
+
+
+func get_presentation_snapshot() -> Dictionary:
+	return {
+		"state": state,
+		"alive_enemies": get_alive_enemies().size(),
+		"slash_effects": slash_effects.size(),
+		"impact_effects": impact_effects.size(),
+		"floating_texts": floating_texts.size(),
+		"message": room_message,
+	}
+
+
+func _process(delta: float) -> void:
+	_tick_effects(slash_effects, delta)
+	_tick_effects(impact_effects, delta)
+	_tick_effects(floating_texts, delta)
+	if not slash_effects.is_empty() or not impact_effects.is_empty() or not floating_texts.is_empty():
+		queue_redraw()
+
+
+func _draw() -> void:
+	_draw_arena()
+	_draw_enemy_health_bars()
+	_draw_slash_effects()
+	_draw_impact_effects()
+	_draw_floating_texts()
+	_draw_room_message()
 
 
 func _lock_doors() -> void:
 	state = STATE_LOCKED
 	door_exit.set_meta("locked", true)
+	queue_redraw()
 
 
 func _open_doors() -> void:
+	if state == STATE_CLEARED:
+		return
 	state = STATE_CLEARED
 	door_exit.set_meta("locked", false)
+	room_cleared.emit()
+	queue_redraw()
 
 
 func _spawn_player_if_needed() -> void:
@@ -114,3 +164,114 @@ func _spawn_enemies() -> void:
 func _update_clear_state() -> void:
 	if get_alive_enemies().is_empty():
 		_open_doors()
+
+
+func _draw_arena() -> void:
+	var arena := Rect2(Vector2(-380, -236), Vector2(760, 472))
+	draw_rect(arena.grow(18), Color(0.025, 0.024, 0.021, 0.92), true)
+	draw_rect(arena, Color(0.075, 0.083, 0.072, 1.0), true)
+	draw_rect(arena, Color(0.82, 0.68, 0.36, 0.28), false, 3.0)
+	draw_line(arena.position + Vector2(0, 22), arena.position + Vector2(arena.size.x, 22), Color(0.82, 0.68, 0.36, 0.12), 2.0)
+	for index in range(1, 6):
+		var x := arena.position.x + index * arena.size.x / 6.0
+		draw_line(Vector2(x, arena.position.y + 44), Vector2(x, arena.end.y - 34), Color(0.91, 0.87, 0.79, 0.035), 1.0)
+	for index in range(1, 4):
+		var y := arena.position.y + index * arena.size.y / 4.0
+		draw_line(Vector2(arena.position.x + 28, y), Vector2(arena.end.x - 28, y), Color(0.91, 0.87, 0.79, 0.035), 1.0)
+	var door_color := Color(0.82, 0.68, 0.36, 0.86) if state == STATE_CLEARED else Color(0.48, 0.38, 0.22, 0.58)
+	draw_rect(Rect2(Vector2(368, -54), Vector2(18, 108)), door_color, true)
+	draw_rect(Rect2(Vector2(366, -56), Vector2(22, 112)), Color(0.91, 0.87, 0.79, 0.25), false, 2.0)
+
+
+func _draw_enemy_health_bars() -> void:
+	for enemy in spawned_enemies:
+		if not is_instance_valid(enemy):
+			continue
+		var enemy_pos := to_local(enemy.global_position)
+		var max_hp := maxf(float(enemy.enemy_data.get("max_hp", 1.0)), 1.0)
+		var hp := maxf(float(enemy.current_hp), 0.0)
+		var pct := hp / max_hp
+		var bar_pos := enemy_pos + Vector2(-28, -42)
+		_draw_bar(bar_pos, Vector2(56, 5), pct, Color(0.76, 0.30, 0.25, 0.95))
+		if enemy.is_dead():
+			draw_circle(enemy_pos + Vector2(0, 2), 24.0, Color(0.02, 0.02, 0.02, 0.24))
+			draw_line(enemy_pos + Vector2(-18, -18), enemy_pos + Vector2(18, 18), Color(0.76, 0.30, 0.25, 0.55), 2.0)
+
+
+func _draw_slash_effects() -> void:
+	for effect in slash_effects:
+		var progress := 1.0 - float(effect["ttl"]) / float(effect["duration"])
+		var alpha := sin(progress * PI)
+		var center: Vector2 = effect["center"]
+		var angle: float = effect["angle"]
+		var radius: float = effect["radius"]
+		draw_arc(center, radius, angle - 0.72, angle + 0.72, 24, Color(0.86, 0.76, 0.48, 0.72 * alpha), 8.0)
+		draw_arc(center, radius * 0.72, angle - 0.62, angle + 0.62, 18, Color(0.93, 0.91, 0.84, 0.38 * alpha), 4.0)
+
+
+func _draw_impact_effects() -> void:
+	for effect in impact_effects:
+		var progress := 1.0 - float(effect["ttl"]) / float(effect["duration"])
+		var alpha := 1.0 - progress
+		var pos: Vector2 = effect["pos"]
+		var radius := lerpf(12.0, 44.0, progress)
+		draw_circle(pos, radius * 0.24, Color(0.96, 0.82, 0.40, 0.30 * alpha))
+		draw_arc(pos, radius, 0.0, TAU, 26, Color(0.95, 0.80, 0.38, 0.72 * alpha), 3.0)
+		for spoke in range(8):
+			var dir := Vector2.RIGHT.rotated(float(spoke) * TAU / 8.0)
+			draw_line(pos + dir * 8.0, pos + dir * radius, Color(0.08, 0.08, 0.07, 0.42 * alpha), 2.0)
+
+
+func _draw_floating_texts() -> void:
+	for text in floating_texts:
+		var progress := 1.0 - float(text["ttl"]) / float(text["duration"])
+		var alpha := 1.0 - progress
+		var pos: Vector2 = text["pos"] + Vector2(0, -26 * progress)
+		draw_string(ThemeDB.fallback_font, pos, str(text["text"]), HORIZONTAL_ALIGNMENT_CENTER, 80, 16, Color(0.95, 0.87, 0.58, alpha))
+
+
+func _draw_room_message() -> void:
+	var panel := Rect2(Vector2(-354, -224), Vector2(252, 34))
+	draw_rect(panel, Color(0.018, 0.018, 0.016, 0.74), true)
+	draw_line(panel.position + Vector2(0, 1), panel.position + Vector2(panel.size.x, 1), Color(0.82, 0.68, 0.36, 0.36), 2.0)
+	draw_string(ThemeDB.fallback_font, panel.position + Vector2(12, 22), room_message, HORIZONTAL_ALIGNMENT_LEFT, 230, 14, Color(0.91, 0.87, 0.79, 0.96))
+
+
+func _draw_bar(pos: Vector2, size: Vector2, pct: float, color: Color) -> void:
+	draw_rect(Rect2(pos, size), Color(0.0, 0.0, 0.0, 0.50), true)
+	draw_rect(Rect2(pos, Vector2(size.x * clampf(pct, 0.0, 1.0), size.y)), color, true)
+	draw_rect(Rect2(pos, size), Color(0.91, 0.87, 0.79, 0.35), false, 1.0)
+
+
+func _spawn_slash_feedback(combo_index: int, alive_enemies: Array[Node]) -> void:
+	var player_pos := to_local(player.global_position)
+	var target_pos := player_pos + Vector2(150, 0)
+	if not alive_enemies.is_empty() and is_instance_valid(alive_enemies[0]):
+		target_pos = to_local(alive_enemies[0].global_position)
+	var direction := (target_pos - player_pos).normalized()
+	if direction == Vector2.ZERO:
+		direction = Vector2.RIGHT
+	slash_effects.append({
+		"center": player_pos + direction * 72.0,
+		"angle": direction.angle(),
+		"radius": 84.0 + combo_index * 10.0,
+		"ttl": 0.28,
+		"duration": 0.28,
+	})
+
+
+func _spawn_impact_feedback(pos: Vector2, damage_total: float) -> void:
+	impact_effects.append({"pos": pos, "ttl": 0.42, "duration": 0.42})
+	floating_texts.append({
+		"pos": pos + Vector2(-38, -36),
+		"text": "-%d" % roundi(damage_total),
+		"ttl": 0.78,
+		"duration": 0.78,
+	})
+
+
+func _tick_effects(effects: Array[Dictionary], delta: float) -> void:
+	for index in range(effects.size() - 1, -1, -1):
+		effects[index]["ttl"] = float(effects[index]["ttl"]) - delta
+		if float(effects[index]["ttl"]) <= 0.0:
+			effects.remove_at(index)

@@ -10,7 +10,7 @@ const SaveManagerScript := preload("res://core/save/save_manager.gd")
 
 const CELL_SIZE := Vector2(36, 30)
 const MAP_ORIGIN := Vector2(42, 392)
-const ROOM_SCREEN_POSITION := Vector2(640, 360)
+const ROOM_WORLD_POSITION := Vector2(120, 20)
 
 @export var run_seed := "P0_DUNGEON_SEED_001"
 
@@ -271,18 +271,18 @@ func _refresh_room() -> void:
 	if node["type"] == "MONSTER" or node["type"] == "ELITE":
 		active_room = CombatRoomScene.instantiate()
 		room_layer.add_child(active_room)
-		active_room.position = ROOM_SCREEN_POSITION
+		active_room.position = ROOM_WORLD_POSITION
 		active_room.enter_room()
 	elif node["type"] == "BOSS":
 		active_room = BossRoomScene.instantiate()
 		room_layer.add_child(active_room)
-		active_room.position = ROOM_SCREEN_POSITION
+		active_room.position = ROOM_WORLD_POSITION
 		if active_room.has_signal("boss_defeated"):
 			active_room.boss_defeated.connect(_on_boss_defeated)
 	else:
 		active_room = _make_placeholder_room(node["type"])
 		room_layer.add_child(active_room)
-		active_room.position = ROOM_SCREEN_POSITION
+		active_room.position = ROOM_WORLD_POSITION
 	_refresh_playable_hud()
 
 

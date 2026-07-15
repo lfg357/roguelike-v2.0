@@ -41,6 +41,8 @@ func _check_combat_presentation() -> void:
 		failures.append("TEST-PRESENTATION-ARENA-001 failed: combat room presentation snapshot missing.")
 		instance.queue_free()
 		return
+	if absf(room.position.x) > 260.0 or absf(room.position.y) > 180.0:
+		failures.append("TEST-PRESENTATION-LAYOUT-005 failed: combat room is offset outside the camera-safe world frame at %s." % room.position)
 	var before: Dictionary = room.get_presentation_snapshot()
 	if int(before.get("alive_enemies", 0)) <= 0:
 		failures.append("TEST-PRESENTATION-ENEMY-HP-004 failed: combat room has no alive enemies before attack.")

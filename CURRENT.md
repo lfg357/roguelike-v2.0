@@ -195,7 +195,7 @@ completed:
   - task_id: TASK-P0-COMBAT-PRESENTATION-001
     requirement_ids:
       - REQ-P0-COMBAT-PRESENTATION-001
-    summary: Referenced roguelike-v1.0/v1.1 combat presentation patterns and added centered arena composition, compact map/HUD layout, enemy HP bars, slash arcs, hit impact rings, floating damage text, and death tint without copying final assets.
+    summary: Referenced roguelike-v1.0/v1.1 combat presentation patterns and added centered arena composition, compact map/HUD layout, enemy HP bars, slash arcs, hit impact rings, floating damage text, and death tint without copying final assets; corrected the combat room world-position regression that pushed the arena to the lower-right of the camera view.
     completed_at: 2026-07-15
 partial:
   - task_id: TASK-P0-QA-001
@@ -305,7 +305,7 @@ handoff:
   timestamp: 2026-07-15
   task_id: TASK-P0-COMBAT-PRESENTATION-001
   result: DONE
-  summary: P0 Combat Presentation pass completed. Godot headless Combat Presentation, Playable UX, Session, Save, Performance, and Bootstrap regressions ran with 29 passes and 0 failures. P0 Gate remains blocked by missing formal Playtest/gate scoring.
+  summary: P0 Combat Presentation pass completed and lower-right combat room offset regression corrected. Godot headless Combat Presentation, Playable UX, Session, Save, Performance, and Bootstrap regressions ran with 29 passes and 0 failures. P0 Gate remains blocked by missing formal Playtest/gate scoring.
   changed_files:
     - production_registry.json
     - CURRENT.md

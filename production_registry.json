@@ -116,23 +116,42 @@
       "phase": "P0",
       "system": "combat",
       "title": "Yan Wugui three-hit attack, hitbox, damage, hurt, dodge, and feedback timeline placeholder",
-      "design_section": "main_spec:TBD; data_spec:TBD",
-      "data_ids": [],
+      "design_section": "main_spec:30.1,30.2,30.3; data_spec:5.1,6,6.2",
+      "data_ids": [
+        "atk_yan_combo_1",
+        "atk_yan_combo_2",
+        "atk_yan_combo_3"
+      ],
       "prompt_ids": [],
-      "asset_ids": [],
-      "code_modules": [],
-      "scene_paths": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/combat/attack_timeline.gd",
+        "res://gameplay/combat/combat_controller.gd",
+        "res://gameplay/combat/damage_calculator.gd",
+        "res://gameplay/characters/player_state.gd",
+        "res://gameplay/characters/yan_wugui_player.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/characters/YanWuguiPlayer.tscn"
+      ],
       "test_ids": [
-        "SUITE-COMBAT-CORE"
+        "TEST-COMBAT-ATTACKDATA-001",
+        "TEST-COMBAT-HITBOX-002",
+        "TEST-COMBAT-DAMAGE-003",
+        "TEST-COMBAT-HURT-DODGE-004",
+        "TEST-COMBAT-FEEDBACK-005"
       ],
       "dependencies": [
         "TASK-P0-PLAYER-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "LOCKED",
       "owner": "codex",
-      "acceptance": "Future task placeholder only.",
+      "acceptance": "Yan Wugui P0 combo AttackData records, combat timeline validation, placeholder hitbox activation, direct damage formula, dodge/hurt iframe skeleton, feedback timing data, and player/bootstrap/data regressions pass.",
       "last_updated": "2026-07-15",
-      "notes": "Do not implement until CURRENT.md makes this the active task."
+      "notes": "P0 combat skeleton only; no enemy integration, final animation, formal VFX/audio assets, input binding, low-FPS/pause/object-pool scenarios, or visual QA claimed. Report: test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md"
     }
   ]
 }

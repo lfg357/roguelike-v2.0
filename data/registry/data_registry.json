@@ -41,7 +41,7 @@
       "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
       "registry_version": "0.1.0",
       "current_enabled_phase": "P0",
-      "record_count": 2,
+      "record_count": 5,
       "content_pool_ids": [],
       "requires_data_ids": []
     },
@@ -95,6 +95,254 @@
       "tenacity": 0.1,
       "element_mastery": 100,
       "requires_data_ids": [],
+      "content_pool_ids": []
+    },
+    {
+      "id": "atk_yan_combo_1",
+      "schema": "AttackData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-COMBAT-YAN-001"
+      ],
+      "design_sections": [
+        "data_spec:6",
+        "data_spec:6.2",
+        "main_spec:30.1"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/combat/attack_timeline.gd",
+        "res://gameplay/combat/combat_controller.gd",
+        "res://gameplay/combat/damage_calculator.gd",
+        "res://gameplay/characters/yan_wugui_player.gd"
+      ],
+      "test_ids": [
+        "TEST-COMBAT-ATTACKDATA-001",
+        "TEST-COMBAT-HITBOX-002",
+        "TEST-COMBAT-DAMAGE-003",
+        "TEST-COMBAT-FEEDBACK-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 Yan Wugui combo attack 1 timing data; placeholder hitbox only, no final animation or VFX asset claimed.",
+      "owner_character_id": "char_yan_wugui",
+      "action_id": "attack1",
+      "input_buffer": 0.18,
+      "combo_index": 1,
+      "combo_window": 2.5,
+      "startup": 0.09,
+      "active_start": 0.09,
+      "active_end": 0.17,
+      "recovery_end": 0.35,
+      "cancel_windows": [
+        {
+          "start": 0.2,
+          "end": 0.3,
+          "actions": [
+            "attack2",
+            "dodge"
+          ]
+        }
+      ],
+      "hitbox_shape": "fan_placeholder",
+      "hitbox_size": [
+        110,
+        70
+      ],
+      "hitbox_offset": [
+        64,
+        0
+      ],
+      "coefficient": 0.9,
+      "flat_damage": 0,
+      "damage_type": "PHYSICAL",
+      "element": "none",
+      "poise_damage": 18,
+      "knockback_force": 70,
+      "hit_mode": "ONCE_PER_TARGET",
+      "max_hits_per_target": 1,
+      "hitstop_ms": 60,
+      "vfx_id": "placeholder_hit_t1",
+      "audio_id": "placeholder_attack_hit",
+      "motion_curve": {
+        "logic_move_distance": 0
+      },
+      "requires_data_ids": [
+        "char_yan_wugui"
+      ],
+      "content_pool_ids": []
+    },
+    {
+      "id": "atk_yan_combo_2",
+      "schema": "AttackData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-COMBAT-YAN-001"
+      ],
+      "design_sections": [
+        "data_spec:6",
+        "data_spec:6.2",
+        "main_spec:30.1"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/combat/attack_timeline.gd",
+        "res://gameplay/combat/combat_controller.gd",
+        "res://gameplay/combat/damage_calculator.gd",
+        "res://gameplay/characters/yan_wugui_player.gd"
+      ],
+      "test_ids": [
+        "TEST-COMBAT-ATTACKDATA-001",
+        "TEST-COMBAT-HITBOX-002",
+        "TEST-COMBAT-DAMAGE-003",
+        "TEST-COMBAT-FEEDBACK-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 Yan Wugui combo attack 2 timing data; placeholder hitbox only, no final animation or VFX asset claimed.",
+      "owner_character_id": "char_yan_wugui",
+      "action_id": "attack2",
+      "input_buffer": 0.18,
+      "combo_index": 2,
+      "combo_window": 2.5,
+      "startup": 0.11,
+      "active_start": 0.11,
+      "active_end": 0.2,
+      "recovery_end": 0.4,
+      "cancel_windows": [
+        {
+          "start": 0.23,
+          "end": 0.34,
+          "actions": [
+            "attack3",
+            "dodge"
+          ]
+        }
+      ],
+      "hitbox_shape": "sweep_placeholder",
+      "hitbox_size": [
+        125,
+        80
+      ],
+      "hitbox_offset": [
+        72,
+        0
+      ],
+      "coefficient": 1.0,
+      "flat_damage": 0,
+      "damage_type": "PHYSICAL",
+      "element": "none",
+      "poise_damage": 22,
+      "knockback_force": 85,
+      "hit_mode": "ONCE_PER_TARGET",
+      "max_hits_per_target": 1,
+      "hitstop_ms": 60,
+      "vfx_id": "placeholder_hit_t1",
+      "audio_id": "placeholder_attack_hit",
+      "motion_curve": {
+        "logic_move_distance": 0
+      },
+      "requires_data_ids": [
+        "char_yan_wugui"
+      ],
+      "content_pool_ids": []
+    },
+    {
+      "id": "atk_yan_combo_3",
+      "schema": "AttackData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-COMBAT-YAN-001"
+      ],
+      "design_sections": [
+        "data_spec:6",
+        "data_spec:6.2",
+        "main_spec:30.1"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/combat/attack_timeline.gd",
+        "res://gameplay/combat/combat_controller.gd",
+        "res://gameplay/combat/damage_calculator.gd",
+        "res://gameplay/characters/yan_wugui_player.gd"
+      ],
+      "test_ids": [
+        "TEST-COMBAT-ATTACKDATA-001",
+        "TEST-COMBAT-HITBOX-002",
+        "TEST-COMBAT-DAMAGE-003",
+        "TEST-COMBAT-FEEDBACK-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 Yan Wugui combo attack 3 timing data; placeholder hitbox only, no final animation or VFX asset claimed.",
+      "owner_character_id": "char_yan_wugui",
+      "action_id": "attack3",
+      "input_buffer": 0.18,
+      "combo_index": 3,
+      "combo_window": 2.5,
+      "startup": 0.16,
+      "active_start": 0.16,
+      "active_end": 0.27,
+      "recovery_end": 0.57,
+      "cancel_windows": [
+        {
+          "start": 0.35,
+          "end": 0.57,
+          "actions": [
+            "dodge"
+          ]
+        }
+      ],
+      "hitbox_shape": "thrust_placeholder",
+      "hitbox_size": [
+        155,
+        70
+      ],
+      "hitbox_offset": [
+        90,
+        0
+      ],
+      "coefficient": 1.45,
+      "flat_damage": 0,
+      "damage_type": "PHYSICAL",
+      "element": "none",
+      "poise_damage": 40,
+      "knockback_force": 150,
+      "hit_mode": "ONCE_PER_TARGET",
+      "max_hits_per_target": 1,
+      "hitstop_ms": 60,
+      "vfx_id": "placeholder_hit_t1",
+      "audio_id": "placeholder_attack_hit",
+      "motion_curve": {
+        "logic_move_distance": 120
+      },
+      "requires_data_ids": [
+        "char_yan_wugui"
+      ],
       "content_pool_ids": []
     }
   ]

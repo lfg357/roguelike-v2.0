@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: PLAYER_READY
+project_state: COMBAT_READY
 current_phase: P0
-current_subphase: P0_COMBAT_READY_TO_START
-phase_gate: PLAYER_COMPONENT_PASSED
-current_task_id: TASK-P0-COMBAT-001
+current_subphase: P0_ENEMY_READY_TO_START
+phase_gate: COMBAT_CORE_PASSED
+current_task_id: TASK-P0-ENEMY-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: false
@@ -60,41 +60,41 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-COMBAT-001
-objective: 实现三段普攻、Hitbox、伤害、受击、闪避和反馈时间轴
+task_id: TASK-P0-ENEMY-001
+objective: 实现第1层基础敌人AI与统一EnemyData
 requirement_ids:
-  - REQ-COMBAT-YAN-001
+  - REQ-ENEMY-P0-001
 allowed_scope:
-  - create_attack_timeline_data
-  - create_hitbox_skeleton
-  - create_damage_pipeline_skeleton
-  - create_hurt_state_integration
-  - create_dodge_skeleton
-  - create_feedback_timeline_skeleton
-  - create_combat_core_tests
-  - run_player_and_bootstrap_regression
+  - create_enemy_data_schema_records
+  - create_base_enemy_scene_skeleton
+  - create_basic_enemy_ai_state_skeleton
+  - integrate_enemy_with_combat_skeleton
+  - create_enemy_component_tests
+  - run_combat_player_bootstrap_regression
   - update_production_registry
   - update_current
 forbidden_scope:
-  - implement_full_combat
+  - implement_full_room_loop
+  - implement_dungeon_generation
+  - implement_boss_or_p1_p2_enemies
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
   - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - combat module paths to be determined by TASK-P0-COMBAT-001 contract
-  - tests for SUITE-COMBAT-CORE
-  - combat test report path to be determined by TASK-P0-COMBAT-001 contract
+  - enemy module paths to be determined by TASK-P0-ENEMY-001 contract
+  - tests for enemy component/AI/combat regression
+  - enemy test report path to be determined by TASK-P0-ENEMY-001 contract
 required_test_suites:
-  - SUITE-COMBAT-CORE
-  - player_and_bootstrap_regression
+  - enemy_component_and_ai
+  - combat_player_bootstrap_regression
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_COMBAT_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_ENEMY_001_CONTRACT
 acceptance:
-  - 下一轮必须先读取战斗相关主设计/数据规格/TESTING章节并声明完整合同
-  - 不得在未声明合同前实现战斗、敌人、迷宫、P1或P2内容
-  - 必须实际运行SUITE-COMBAT-CORE和必要回归测试并保存报告
-rollback: 下一轮任务尚未开始；无需回滚本轮Player成果
+  - 下一轮必须先读取敌人/AI/EnemyData相关主设计、数据规格和TESTING章节并声明完整合同
+  - 不得在未声明合同前实现房间、迷宫、Boss、P1或P2内容
+  - 必须实际运行敌人组件/AI测试和必要战斗、玩家、启动回归并保存报告
+rollback: 下一轮任务尚未开始；无需回滚本轮Combat成果
 ```
 
 ## 4. 从零开发任务队列
@@ -134,10 +134,15 @@ completed:
       - REQ-PLAYER-YAN-001
     summary: 创建燕无归占位角色场景、移动/朝向/状态机骨架，并通过玩家组件、移动和启动回归测试
     completed_at: 2026-07-15
+  - task_id: TASK-P0-COMBAT-001
+    requirement_ids:
+      - REQ-COMBAT-YAN-001
+    summary: 创建燕无归三段普攻AttackData、战斗时间轴、Hitbox骨架、伤害结算骨架、受击/闪避骨架和反馈时间数据，并通过战斗核心、玩家、启动和数据回归测试
+    completed_at: 2026-07-15
 partial: []
 blocked: []
 next_tasks:
-  - task_id: TASK-P0-COMBAT-001
+  - task_id: TASK-P0-ENEMY-001
     status: NEXT
     note: 仅登记下一任务；本轮不得自动执行
 do_not_touch:
@@ -184,37 +189,43 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-PLAYER-TASK-P0-PLAYER-001
-  report_path: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
+  run_id: RUN-20260715-COMBAT-TASK-P0-COMBAT-001
+  report_path: test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md
   suites_requested:
+    - SUITE-COMBAT-CORE
     - SUITE-PLAYER-COMPONENT-P0
     - SUITE-PLAYER-MOVEMENT-P0
     - SUITE-P0-BOOTSTRAP
+    - SUITE-DATA-STATIC
   suites_executed:
+    - SUITE-COMBAT-CORE
     - SUITE-PLAYER-COMPONENT-P0
     - SUITE-PLAYER-MOVEMENT-P0
     - SUITE-P0-BOOTSTRAP
-  passed: 5
+    - SUITE-DATA-STATIC
+  passed: 15
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md
 last_changed_files:
-  - project.godot
   - production_registry.json
   - data/registry/data_registry.json
+  - gameplay/combat/attack_timeline.gd
+  - gameplay/combat/combat_controller.gd
+  - gameplay/combat/damage_calculator.gd
   - gameplay/characters/player_state.gd
-  - gameplay/characters/player_movement.gd
   - gameplay/characters/yan_wugui_player.gd
   - gameplay/characters/YanWuguiPlayer.tscn
-  - tests/component/test_player_component.gd
-  - tests/component/test_player_movement.gd
-  - tools/run_player_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-PLAYER-001/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless player, data static, and bootstrap regression tests passed on 2026-07-15
+  - tests/unit/combat/test_attack_data.gd
+  - tests/unit/combat/test_damage_calculator.gd
+  - tests/component/test_combat_controller.gd
+  - tools/run_combat_core_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-COMBAT-001/results.json
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless combat core, player, data static, and bootstrap regression tests passed on 2026-07-15
 known_issues:
   - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
   - No exported runtime build exists yet.
@@ -223,6 +234,8 @@ known_issues:
 technical_debt:
   - Bootstrap test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
   - Data static test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
+  - Combat test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
+  - Combat skeleton does not yet cover TESTING.md future integration scenarios requiring enemies/rooms/object pools: low FPS, pause/resume, target death, attacker death, and object pool reuse.
 tooling:
   user_skill:
     name: xiantu-task-executor
@@ -242,33 +255,45 @@ tooling:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-PLAYER-001
+  task_id: TASK-P0-COMBAT-001
   result: PASS
-  summary: 燕无归占位角色场景、移动/朝向/状态机骨架已完成，并通过玩家组件、移动和启动回归测试
+  summary: 燕无归P0战斗骨架已完成：三段普攻AttackData、时间轴校验、Hitbox启停、伤害公式、受击/闪避无敌帧和反馈时间数据均通过自动测试
   changed_files:
-    - project.godot
     - production_registry.json
     - data/registry/data_registry.json
+    - gameplay/combat/attack_timeline.gd
+    - gameplay/combat/combat_controller.gd
+    - gameplay/combat/damage_calculator.gd
     - gameplay/characters/player_state.gd
-    - gameplay/characters/player_movement.gd
     - gameplay/characters/yan_wugui_player.gd
     - gameplay/characters/YanWuguiPlayer.tscn
-    - tests/component/test_player_component.gd
-    - tests/component/test_player_movement.gd
-    - tools/run_player_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-PLAYER-001/results.json
+    - tests/unit/combat/test_attack_data.gd
+    - tests/unit/combat/test_damage_calculator.gd
+    - tests/component/test_combat_controller.gd
+    - tools/run_combat_core_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-COMBAT-001/results.json
   tests:
-    run_id: RUN-20260715-PLAYER-TASK-P0-PLAYER-001
-    report_path: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
-    suites_requested: [SUITE-PLAYER-COMPONENT-P0, SUITE-PLAYER-MOVEMENT-P0, SUITE-P0-BOOTSTRAP]
-    suites_executed: [SUITE-PLAYER-COMPONENT-P0, SUITE-PLAYER-MOVEMENT-P0, SUITE-P0-BOOTSTRAP]
+    run_id: RUN-20260715-COMBAT-TASK-P0-COMBAT-001
+    report_path: test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md
+    suites_requested: [SUITE-COMBAT-CORE, SUITE-PLAYER-COMPONENT-P0, SUITE-PLAYER-MOVEMENT-P0, SUITE-P0-BOOTSTRAP, SUITE-DATA-STATIC]
+    suites_executed: [SUITE-COMBAT-CORE, SUITE-PLAYER-COMPONENT-P0, SUITE-PLAYER-MOVEMENT-P0, SUITE-P0-BOOTSTRAP, SUITE-DATA-STATIC]
     passed:
+      - TEST-COMBAT-ATTACKDATA-001
+      - TEST-COMBAT-HITBOX-002
+      - TEST-COMBAT-FEEDBACK-005
+      - TEST-COMBAT-DAMAGE-003
+      - TEST-COMBAT-HURT-DODGE-004
       - TEST-PLAYER-COMPONENT-001
       - TEST-PLAYER-STATE-004
       - TEST-PLAYER-MOVEMENT-002
       - TEST-PLAYER-FACING-003
       - TEST-PLAYER-BOOTSTRAP-005
+      - TEST-DATA-SCHEMA-001
+      - TEST-DATA-ID-002
+      - TEST-DATA-REFERENCES-003
+      - TEST-DATA-PHASE-004
+      - TEST-DATA-REGISTRY-005
     failed: []
     blocked: []
     skipped: []
@@ -277,10 +302,10 @@ handoff:
     - GitHub PR creation unavailable because gh CLI is not installed.
     - GitHub connector did not list lfg357 repositories during audit.
     - User-level Skill validator quick_validate.py is blocked by missing PyYAML; custom helper scripts passed.
-    - Player uses geometric placeholder only; no final art, combat, dodge iframe, or damage behavior is claimed.
+    - Combat is a P0 skeleton with placeholder Hitbox and feedback IDs only; no final combat feel, enemy integration, formal VFX/audio, input mapping, low-FPS/pause/object-pool scenarios, or visual QA is claimed.
   blockers: []
-  next_task_id: TASK-P0-COMBAT-001
-  resume_instructions: 读取AGENTS、CURRENT、主设计战斗/攻击链相关章节、数据规格AttackData/燕无归普攻章节和TESTING中的SUITE-COMBAT-CORE要求后，执行TASK-P0-COMBAT-001；不得自动启用P1/P2
+  next_task_id: TASK-P0-ENEMY-001
+  resume_instructions: 读取AGENTS、CURRENT、主设计敌人/AI相关章节、数据规格EnemyData和TESTING中敌人组件/AI/战斗回归要求后，执行TASK-P0-ENEMY-001；不得自动启用P1/P2或实现房间/迷宫/Boss
 ```
 
 ## 9. 新会话恢复协议

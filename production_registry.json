@@ -236,6 +236,48 @@
       "acceptance": "RoomData, single combat room scene, lock-on-enter, enemy spawning, clear-on-all-dead, exit unlock, and enemy/combat/data/bootstrap regressions pass.",
       "last_updated": "2026-07-15",
       "notes": "P0 single-room skeleton only; no dungeon graph, room transition, reward pickup, Boss, economy loop, or formal art claimed. Report: test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-DUNGEON-P0-001",
+      "task_id": "TASK-P0-DUNGEON-001",
+      "phase": "P0",
+      "system": "dungeon",
+      "title": "Seeded 5x6 dungeon skeleton and runtime entry",
+      "design_section": "main_spec:4.1,4.2,4.3,F.1.5; data_spec:14.2",
+      "data_ids": [
+        "dungeon_p0_floor_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_dungeon_grid",
+        "placeholder_boss_entrance"
+      ],
+      "code_modules": [
+        "res://gameplay/dungeon/dungeon_generator.gd",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://content/bootstrap/main.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://gameplay/rooms/SingleCombatRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-DUNGEON-DATA-001",
+        "TEST-DUNGEON-CONNECTIVITY-002",
+        "TEST-DUNGEON-DETERMINISM-003",
+        "TEST-DUNGEON-RNG-ISOLATION-004",
+        "TEST-DUNGEON-RUNTIME-ENTRY-005",
+        "TEST-DUNGEON-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-ROOM-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "5x6 seeded dungeon skeleton, START to BOSS connectivity, same-seed hash determinism, cosmetic RNG isolation, visible runtime entry, and required regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 dungeon skeleton only; Boss entrance is a placeholder and no Boss battle, rewards, economy, save/session flow, final minimap UI, or formal art is claimed. Report: test_reports/2026-07-15/TASK-P0-DUNGEON-001/test_report.md"
     }
   ]
 }

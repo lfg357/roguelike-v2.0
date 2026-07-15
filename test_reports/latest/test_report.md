@@ -1,11 +1,12 @@
-﻿# Combat Room Test Report
+﻿# Dungeon Seed Test Report
 
-test_run_id: RUN-20260715-ROOM-TASK-P0-ROOM-001
-task_id: TASK-P0-ROOM-001
+test_run_id: RUN-20260715-DUNGEON-TASK-P0-DUNGEON-001
+task_id: TASK-P0-DUNGEON-001
 conclusion: PASS
 
 ## Requested
 
+- SUITE-DUNGEON-SEED
 - SUITE-ENEMY-ROOM
 - SUITE-ENEMY-COMPONENT-P0
 - SUITE-ENEMY-AI-P0
@@ -15,6 +16,7 @@ conclusion: PASS
 
 ## Executed
 
+- SUITE-DUNGEON-SEED
 - SUITE-ENEMY-ROOM
 - SUITE-ENEMY-COMPONENT-P0
 - SUITE-ENEMY-AI-P0
@@ -24,6 +26,11 @@ conclusion: PASS
 
 ## Passed
 
+- TEST-DUNGEON-DATA-001
+- TEST-DUNGEON-CONNECTIVITY-002
+- TEST-DUNGEON-DETERMINISM-003
+- TEST-DUNGEON-RNG-ISOLATION-004
+- TEST-DUNGEON-RUNTIME-ENTRY-005
 - TEST-ROOM-DATA-001
 - TEST-ROOM-SCENE-002
 - TEST-ROOM-LOCK-003
@@ -44,7 +51,7 @@ conclusion: PASS
 - TEST-DATA-REFERENCES-003
 - TEST-DATA-PHASE-004
 - TEST-DATA-REGISTRY-005
-- TEST-ROOM-BOOTSTRAP-006
+- TEST-DUNGEON-BOOTSTRAP-006
 
 
 ## Failed
@@ -65,16 +72,17 @@ conclusion: PASS
 
 ## Logs
 
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_room.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\enemy_component_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\enemy_ai_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_attack_data_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_damage_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\combat_controller_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\data_static_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-ROOM-001\logs\bootstrap_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\dungeon_seed.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_room_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\enemy_component_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\enemy_ai_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_attack_data_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_damage_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_controller_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\data_static_regression.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\bootstrap_regression.log
 
 ## Risks
 
-- Room implementation is a single P0 combat-room skeleton only; no dungeon graph, room transition, reward pickup, Boss, economy loop, or formal art is claimed.
-- Combat smoke clears enemies through direct test calls, not player input binding; interactive input remains for a later task.
+- Dungeon is a P0 skeleton: deterministic graph, visible debug map, room transition API, and Boss entrance placeholder only.
+- Boss battle, rewards, economy, save/session, formal minimap UI, and final art are not claimed.

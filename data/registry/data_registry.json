@@ -41,7 +41,7 @@
       "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
       "registry_version": "0.1.0",
       "current_enabled_phase": "P0",
-      "record_count": 9,
+      "record_count": 10,
       "content_pool_ids": [],
       "requires_data_ids": []
     },
@@ -615,6 +615,76 @@
         "enemy_blade_spirit",
         "enemy_bronze_guard",
         "enemy_dart_thrower"
+      ],
+      "content_pool_ids": []
+    },
+    {
+      "id": "dungeon_p0_floor_001",
+      "schema": "DungeonData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-DUNGEON-P0-001"
+      ],
+      "design_sections": [
+        "main_spec:4.1",
+        "main_spec:4.2",
+        "main_spec:4.3",
+        "main_spec:F.1.5",
+        "data_spec:14.2"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_dungeon_grid",
+        "placeholder_boss_entrance"
+      ],
+      "code_modules": [
+        "res://gameplay/dungeon/dungeon_generator.gd",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://content/bootstrap/main.gd"
+      ],
+      "test_ids": [
+        "TEST-DUNGEON-DATA-001",
+        "TEST-DUNGEON-CONNECTIVITY-002",
+        "TEST-DUNGEON-DETERMINISM-003",
+        "TEST-DUNGEON-RNG-ISOLATION-004",
+        "TEST-DUNGEON-RUNTIME-ENTRY-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 deterministic dungeon skeleton only; Boss entrance is a placeholder and no Boss battle, rewards, economy, save flow, final map UI, or formal art is claimed.",
+      "width": 5,
+      "height": 6,
+      "target_room_count": 16,
+      "room_count_min": 15,
+      "room_count_max": 20,
+      "start_node_type": "START",
+      "boss_node_type": "BOSS",
+      "boss_row": 5,
+      "room_type_pool": [
+        "START",
+        "MONSTER",
+        "ELITE",
+        "SHOP",
+        "BOSS"
+      ],
+      "monster_room_data_id": "room_p0_single_combat_001",
+      "generation_seed": "P0_DUNGEON_SEED_001",
+      "layout_seed": "P0_DUNGEON_LAYOUT_STREAM",
+      "reward_seed": "P0_DUNGEON_REWARD_STREAM_RESERVED",
+      "random_streams": [
+        "layout_rng",
+        "combat_rng",
+        "reward_rng",
+        "event_rng",
+        "cosmetic_rng"
+      ],
+      "requires_data_ids": [
+        "room_p0_single_combat_001"
       ],
       "content_pool_ids": []
     }

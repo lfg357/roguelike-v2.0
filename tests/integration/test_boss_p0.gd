@@ -83,9 +83,12 @@ func _check_runtime_entry() -> void:
 		if path.is_empty():
 			failures.append("TEST-BOSS-RUNTIME-ENTRY-005 failed: no path to Boss node.")
 		for index in range(1, path.size()):
+			runtime.confirm_current_room()
+			await process_frame
 			if not runtime.move_to_node(path[index]):
 				failures.append("TEST-BOSS-RUNTIME-ENTRY-005 failed: could not move to %s." % path[index])
 				break
+			await process_frame
 		if runtime.active_room == null or runtime.active_room.name != "TutorialBossRoom":
 			failures.append("TEST-BOSS-RUNTIME-ENTRY-005 failed: Boss node did not instantiate TutorialBossRoom.")
 	instance.queue_free()

@@ -475,6 +475,51 @@
       "acceptance": "P0 gate is not approved: available regressions and manual visual runtime inspection ran, but session automation, save-core tests, performance soak, and Playtest/gate scoring are missing.",
       "last_updated": "2026-07-15",
       "notes": "Report: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md. Screenshots: godot_runtime_start.png and godot_visual_preview.png."
+    },
+    {
+      "requirement_id": "REQ-P0-SESSION-001",
+      "task_id": "TASK-P0-SESSION-001",
+      "phase": "P0",
+      "system": "session",
+      "title": "P0 playable session skeleton",
+      "design_section": "main_spec:3.2,4.1,20.1,20.8,21.1,F.1.12; testing:5,9.2",
+      "data_ids": [
+        "dungeon_p0_floor_001",
+        "boss_jinjia_general_p0",
+        "economy_p0_floor_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_dungeon_grid",
+        "placeholder_boss_body",
+        "placeholder_stage_clear_panel"
+      ],
+      "code_modules": [
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://tests/integration/test_session_p0.gd",
+        "res://tests/integration/test_boss_p0.gd",
+        "res://tools/run_session_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://gameplay/rooms/SingleCombatRoom.tscn",
+        "res://gameplay/bosses/TutorialBossRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-SESSION-NAV-001",
+        "TEST-SESSION-ROOM-002",
+        "TEST-SESSION-BOSS-003",
+        "TEST-SESSION-SETTLEMENT-004",
+        "TEST-SESSION-BLOCKERS-005"
+      ],
+      "dependencies": [
+        "TASK-P0-QA-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Keyboard navigation, room clear gating, Boss entry, settlement payload, and required regressions pass for a P0 playable skeleton. Save, performance soak, Playtest scoring, final art, and full reward choice UX are not claimed.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md. P0 Gate remains incomplete until Save Core, Performance P0, and Playtest/gate scoring pass."
     }
   ]
 }

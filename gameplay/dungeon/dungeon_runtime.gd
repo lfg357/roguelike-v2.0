@@ -1,6 +1,8 @@
 extends Node2D
 class_name DungeonRuntime
 
+signal session_settled(settlement: Dictionary)
+
 const DungeonGeneratorScript := preload("res://gameplay/dungeon/dungeon_generator.gd")
 const CombatRoomScene := preload("res://gameplay/rooms/SingleCombatRoom.tscn")
 const BossRoomScene := preload("res://gameplay/bosses/TutorialBossRoom.tscn")
@@ -14,6 +16,10 @@ var generator: RefCounted
 var layout: Dictionary = {}
 var current_node_id := ""
 var active_room: Node = null
+var visited_node_ids: Array[String] = []
+var cleared_node_ids: Array[String] = []
+var settlement_payload: Dictionary = {}
+var session_state := "exploring"
 var map_layer: Node2D
 var room_layer: Node2D
 var status_label: Label
@@ -28,6 +34,10 @@ func start_run(seed: String) -> void:
 	run_seed = seed
 	layout = generator.generate(seed)
 	current_node_id = layout["start_id"]
+	visited_node_ids = [current_node_id]
+	cleared_node_ids.clear()
+	settlement_payload.clear()
+	session_state = "exploring"
 	_build_runtime_nodes()
 	_refresh_room()
 
@@ -35,9 +45,63 @@ func start_run(seed: String) -> void:
 func move_to_node(node_id: String) -> bool:
 	if not get_available_exits().has(node_id):
 		return false
+	if not can_leave_current_room():
+		return false
 	current_node_id = node_id
+	if not visited_node_ids.has(current_node_id):
+		visited_node_ids.append(current_node_id)
 	_refresh_room()
 	return true
+
+
+func move_in_direction(direction: Vector2i) -> bool:
+	if direction == Vector2i.ZERO:
+		return false
+	var current := get_current_node()
+	if current.is_empty():
+		return false
+	var target_x := int(current["x"]) + direction.x
+	var target_y := int(current["y"]) + direction.y
+	for node_id in get_available_exits():
+		var node: Dictionary = layout["nodes"].get(node_id, {})
+		if int(node.get("x", -99)) == target_x and int(node.get("y", -99)) == target_y:
+			return move_to_node(node_id)
+	return false
+
+
+func confirm_current_room() -> bool:
+	var node := get_current_node()
+	if node.is_empty():
+		return false
+	match str(node.get("type", "")):
+		"MONSTER", "ELITE":
+			if active_room != null and active_room.has_method("clear_alive_enemies_with_player_attack"):
+				active_room.clear_alive_enemies_with_player_attack(3)
+				_mark_current_node_cleared()
+				_refresh_status_label()
+				return true
+		"BOSS":
+			if active_room != null and active_room.has_method("force_defeat_for_test"):
+				active_room.force_defeat_for_test()
+				return session_state == "settlement"
+		_:
+			_mark_current_node_cleared()
+			_refresh_status_label()
+			return true
+	return false
+
+
+func can_leave_current_room() -> bool:
+	var node := get_current_node()
+	if node.is_empty():
+		return false
+	match str(node.get("type", "")):
+		"MONSTER", "ELITE":
+			return active_room != null and active_room.has_method("is_cleared") and active_room.is_cleared()
+		"BOSS":
+			return session_state == "settlement"
+		_:
+			return true
 
 
 func get_available_exits() -> Array:
@@ -46,6 +110,34 @@ func get_available_exits() -> Array:
 
 func get_current_node() -> Dictionary:
 	return layout.get("nodes", {}).get(current_node_id, {})
+
+
+func get_session_summary() -> Dictionary:
+	return {
+		"seed": run_seed,
+		"state": session_state,
+		"current_node_id": current_node_id,
+		"current_type": get_current_node().get("type", ""),
+		"visited_count": visited_node_ids.size(),
+		"cleared_count": cleared_node_ids.size(),
+		"settlement": settlement_payload,
+	}
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.keycode:
+		KEY_LEFT, KEY_A:
+			move_in_direction(Vector2i.LEFT)
+		KEY_RIGHT, KEY_D:
+			move_in_direction(Vector2i.RIGHT)
+		KEY_UP, KEY_W:
+			move_in_direction(Vector2i.UP)
+		KEY_DOWN, KEY_S:
+			move_in_direction(Vector2i.DOWN)
+		KEY_ENTER, KEY_SPACE:
+			confirm_current_room()
 
 
 func _build_runtime_nodes() -> void:
@@ -103,7 +195,8 @@ func _refresh_room() -> void:
 	var node := get_current_node()
 	if node.is_empty():
 		return
-	status_label.text = "Seed %s | %s | exits: %d" % [layout["seed"], node["type"], get_available_exits().size()]
+	_refresh_map_highlight()
+	_refresh_status_label()
 
 	if node["type"] == "MONSTER" or node["type"] == "ELITE":
 		active_room = CombatRoomScene.instantiate()
@@ -114,9 +207,47 @@ func _refresh_room() -> void:
 		active_room = BossRoomScene.instantiate()
 		room_layer.add_child(active_room)
 		active_room.position = Vector2(240, 40)
+		if active_room.has_signal("boss_defeated"):
+			active_room.boss_defeated.connect(_on_boss_defeated)
 	else:
 		active_room = _make_placeholder_room(node["type"])
 		room_layer.add_child(active_room)
+
+
+func _refresh_status_label() -> void:
+	var node := get_current_node()
+	status_label.text = "Seed %s | %s | exits: %d | state: %s\nArrows/WASD move after clear, Enter/Space clears placeholder room" % [
+		layout["seed"],
+		node.get("type", ""),
+		get_available_exits().size(),
+		session_state,
+	]
+
+
+func _refresh_map_highlight() -> void:
+	for child in map_layer.get_children():
+		if child is ColorRect:
+			child.scale = Vector2.ONE
+			child.modulate = Color.WHITE
+			if child.name == "MapTile_%s" % current_node_id:
+				child.scale = Vector2(1.12, 1.12)
+			elif cleared_node_ids.has(String(child.name).replace("MapTile_", "")):
+				child.modulate = Color(1.0, 1.0, 1.0, 0.72)
+
+
+func _mark_current_node_cleared() -> void:
+	if not cleared_node_ids.has(current_node_id):
+		cleared_node_ids.append(current_node_id)
+
+
+func _on_boss_defeated(settlement: Dictionary) -> void:
+	if session_state == "settlement":
+		return
+	_mark_current_node_cleared()
+	settlement_payload = settlement
+	session_state = "settlement"
+	_refresh_status_label()
+	session_settled.emit(settlement_payload)
 
 
 func _make_placeholder_room(node_type: String) -> Node2D:

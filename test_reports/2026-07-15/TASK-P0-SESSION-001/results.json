@@ -1,0 +1,91 @@
+﻿{
+    "test_run_id":  "RUN-20260715-SESSION-TASK-P0-SESSION-001",
+    "task_id":  "TASK-P0-SESSION-001",
+    "spec_set_version":  "6.0",
+    "data_snapshot":  "data/registry/data_registry.json",
+    "suites_requested":  [
+                             "SUITE-SESSION-P0",
+                             "visual_build_boss_dungeon_room_enemy_combat_data_bootstrap_regression"
+                         ],
+    "suites_executed":  [
+                            "SUITE-SESSION-P0",
+                            "SUITE-VISUAL-P0",
+                            "SUITE-BUILD-ECONOMY-P0",
+                            "SUITE-BOSS-P0",
+                            "SUITE-DUNGEON-SEED",
+                            "SUITE-ENEMY-ROOM",
+                            "SUITE-ENEMY-COMPONENT-P0",
+                            "SUITE-ENEMY-AI-P0",
+                            "SUITE-COMBAT-CORE",
+                            "SUITE-DATA-STATIC",
+                            "SUITE-P0-BOOTSTRAP"
+                        ],
+    "tests_total":  46,
+    "passed":  46,
+    "failed":  0,
+    "blocked":  0,
+    "skipped":  0,
+    "not_run":  0,
+    "report_path":  "test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md",
+    "conclusion":  "PASS",
+    "passed_ids":  [
+                       "TEST-SESSION-NAV-001",
+                       "TEST-SESSION-ROOM-002",
+                       "TEST-SESSION-BOSS-003",
+                       "TEST-SESSION-SETTLEMENT-004",
+                       "TEST-SESSION-BLOCKERS-005",
+                       "TEST-VISUAL-PROFILE-001",
+                       "TEST-VISUAL-PREVIEW-002",
+                       "TEST-VISUAL-VFXMANAGER-003",
+                       "TEST-VISUAL-PLACEHOLDER-004",
+                       "TEST-VISUAL-BOOTSTRAP-005",
+                       "TEST-BUILD-WEAPON-001",
+                       "TEST-BUILD-RELIC-002",
+                       "TEST-BUILD-PATTERN-003",
+                       "TEST-ECONOMY-SIM-004",
+                       "TEST-BUILD-LOOP-005",
+                       "TEST-BOSS-DATA-001",
+                       "TEST-BOSS-SCENE-002",
+                       "TEST-BOSS-PHASE-003",
+                       "TEST-BOSS-DEFEAT-SETTLEMENT-004",
+                       "TEST-BOSS-RUNTIME-ENTRY-005",
+                       "TEST-DUNGEON-DATA-001",
+                       "TEST-DUNGEON-CONNECTIVITY-002",
+                       "TEST-DUNGEON-DETERMINISM-003",
+                       "TEST-DUNGEON-RNG-ISOLATION-004",
+                       "TEST-DUNGEON-RUNTIME-ENTRY-005",
+                       "TEST-ROOM-DATA-001",
+                       "TEST-ROOM-SCENE-002",
+                       "TEST-ROOM-LOCK-003",
+                       "TEST-ROOM-SPAWN-CLEAR-004",
+                       "TEST-ROOM-COMBAT-SMOKE-005",
+                       "TEST-ENEMY-DATA-001",
+                       "TEST-ENEMY-COMPONENT-002",
+                       "TEST-ENEMY-HURT-DEATH-004",
+                       "TEST-ENEMY-DROP-005",
+                       "TEST-ENEMY-AI-003",
+                       "TEST-COMBAT-ATTACKDATA-001",
+                       "TEST-COMBAT-HITBOX-002",
+                       "TEST-COMBAT-FEEDBACK-005",
+                       "TEST-COMBAT-DAMAGE-003",
+                       "TEST-COMBAT-HURT-DODGE-004",
+                       "TEST-DATA-SCHEMA-001",
+                       "TEST-DATA-ID-002",
+                       "TEST-DATA-REFERENCES-003",
+                       "TEST-DATA-PHASE-004",
+                       "TEST-DATA-REGISTRY-005",
+                       "TEST-SESSION-BOOTSTRAP-006"
+                   ],
+    "failed_ids":  [
+
+                   ],
+    "blocked_ids":  [
+
+                    ],
+    "skipped_ids":  [
+
+                    ],
+    "not_run_ids":  [
+
+                    ]
+}

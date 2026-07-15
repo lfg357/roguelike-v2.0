@@ -18,14 +18,14 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: P0_GATE_BLOCKED
+project_state: P0_SESSION_READY_SAVE_BLOCKED
 current_phase: P0
-current_subphase: P0_QA_BLOCKED
+current_subphase: P0_SAVE_CORE_NEXT
 phase_gate: P0_GATE_BLOCKED
-current_task_id: TASK-P0-QA-001
+current_task_id: TASK-P0-SAVE-001
 current_enabled_phase: P0
 future_content_enabled: false
-runtime_build_exists: false
+runtime_build_exists: true
 project_godot_exists: true
 production_registry_exists: true
 save_compatibility_required: false
@@ -60,36 +60,38 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-QA-001
-objective: Complete P0 gate QA after all P0 implementation tasks have passed their required automated suites.
+task_id: TASK-P0-SAVE-001
+objective: Implement the minimal P0 save/load core required after the playable session skeleton.
 requirement_ids:
-  - REQ-P0-GATE-001
+  - REQ-P0-SAVE-001
 allowed_scope:
-  - run_p0_gate_tests
-  - verify_p0_task_reports
-  - verify_registry_and_current_consistency
-  - record_playtest_blockers_or_results
+  - save_data_schema
+  - save_write_read_core
+  - session_summary_persistence
+  - save_core_tests
   - update_production_registry
   - update_current
 forbidden_scope:
-  - implement_new_gameplay_systems
+  - cloud_save_or_accounts
+  - migration_framework_beyond_p0_schema
+  - performance_soak
+  - playtest_gate_scoring
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
-  - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - P0 gate QA report
-  - registry/current consistency result
-  - explicit playable verification status
+  - save/load core implementation
+  - SUITE-SAVE-CORE report
+  - registry/current consistency update
 required_test_suites:
-  - SUITE-P0-GATE
+  - SUITE-SAVE-CORE
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_QA_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_SAVE_001_CONTRACT
 acceptance:
-  - Must read TESTING.md P0 gate requirements before writing.
-  - Must not expand beyond QA/gate verification without a new task.
-  - Must save actual test evidence and clearly distinguish PASS, FAIL, BLOCKED, SKIPPED, and NOT_RUN.
-rollback: Next task has not started; revert TASK-P0-VISUAL-001 commit to return to BUILD_READY.
+  - Must not mark P0 Gate passed.
+  - Must actually run SUITE-SAVE-CORE and impacted regressions.
+  - Must save test evidence and clearly distinguish PASS, FAIL, BLOCKED, SKIPPED, and NOT_RUN.
+rollback: Revert TASK-P0-SESSION-001 commit to return to P0_GATE_BLOCKED QA handoff.
 ```
 
 ## 4. 从零开发任务队列
@@ -107,6 +109,10 @@ rollback: Next task has not started; revert TASK-P0-VISUAL-001 commit to return 
 | 9 | `TASK-P0-BUILD-001` | 实现5把武器、14遗物、10格局和基础经济闭环 | 2–8 | `SUITE-BUILD-ECONOMY-P0` | `NOT_STARTED` |
 | 10 | `TASK-P0-VISUAL-001` | 建立Profile、Preview、VFXManager并接入通过验收的P0视觉资产 | 3–9 | `SUITE-VISUAL-P0` | `NOT_STARTED` |
 | 11 | `TASK-P0-QA-001` | 完成功能、回归、数据、性能和P0 Playtest闸口 | 1–10 | `SUITE-P0-GATE` | `NOT_STARTED` |
+| 12 | `TASK-P0-SESSION-001` | P0 playable session skeleton from dungeon navigation to Boss settlement | QA blockers | `SUITE-SESSION-P0` | `DONE` |
+| 13 | `TASK-P0-SAVE-001` | P0 save/load core for session state persistence | 12 | `SUITE-SAVE-CORE` | `NEXT` |
+| 14 | `TASK-P0-PERFORMANCE-001` | P0 performance smoke/soak runner and metrics report | 13 | `SUITE-PERFORMANCE-P0` | `NOT_STARTED` |
+| 15 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 14 | `SUITE-P0-GATE` | `NOT_STARTED` |
 
 任务不得自动跳级。前一任务未达到验收条件时，后一任务最多进行不改变运行时的设计准备。
 
@@ -164,6 +170,11 @@ completed:
       - REQ-VISUAL-P0-001
     summary: Created P0 placeholder visual profiles, VisualPreview scene, VFXProfile, VFXManager, registry links, and SUITE-VISUAL-P0 automated coverage; no final art or generated art asset is claimed.
     completed_at: 2026-07-15
+  - task_id: TASK-P0-SESSION-001
+    requirement_ids:
+      - REQ-P0-SESSION-001
+    summary: Added P0 playable session skeleton: keyboard dungeon navigation, room clear gating, Boss entry, settlement payload, Session test runner, and impacted regression coverage.
+    completed_at: 2026-07-15
 partial:
   - task_id: TASK-P0-QA-001
     requirement_ids:
@@ -172,12 +183,12 @@ partial:
     partial_at: 2026-07-15
 blocked:
   - task_id: TASK-P0-QA-001
-    reason: P0 Gate cannot pass until SUITE-SESSION-P0, SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, and Playtest/gate scoring exist and pass.
+    reason: P0 Gate cannot pass until SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, and Playtest/gate scoring exist and pass.
     blocked_at: 2026-07-15
 next_tasks:
-  - task_id: TASK-P0-QA-001
+  - task_id: TASK-P0-SAVE-001
     status: NEXT
-    note: Registered only; do not execute automatically in the visual task handoff.
+    note: Implement minimal save/load core next; do not start automatically until a new task turn.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -222,16 +233,13 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-QA-TASK-P0-QA-001
-  report_path: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
+  run_id: RUN-20260715-SESSION-TASK-P0-SESSION-001
+  report_path: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
   suites_requested:
     - SUITE-SESSION-P0
-    - SUITE-SAVE-CORE
-    - SUITE-PERFORMANCE-P0
-    - SUITE-P0-GATE
+    - visual_build_boss_dungeon_room_enemy_combat_data_bootstrap_regression
   suites_executed:
-    - report_package_audit
-    - registry_json_audit
+    - SUITE-SESSION-P0
     - SUITE-VISUAL-P0
     - SUITE-BUILD-ECONOMY-P0
     - SUITE-BOSS-P0
@@ -242,34 +250,33 @@ last_test_results:
     - SUITE-COMBAT-CORE
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
-    - manual_godot_runtime_visual_inspection
-  passed: 44
+  passed: 46
   failed: 0
-  blocked: 5
+  blocked: 0
   skipped: 0
   not_run: 0
-  conclusion: BLOCKED
-last_test_report_path: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
+  conclusion: PASS
+last_test_report_path: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
 last_changed_files:
   - production_registry.json
   - CURRENT.md
-  - tools/run_p0_gate_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-QA-001/results.json
-  - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_runtime_start.png
-  - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_visual_preview.png
+  - gameplay/dungeon/dungeon_runtime.gd
+  - tests/integration/test_session_p0.gd
+  - tests/integration/test_boss_p0.gd
+  - tools/run_session_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-SESSION-001/results.json
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; available Godot 4.7 headless regressions passed, but P0 Gate remains blocked.
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Session and impacted regressions passed, but P0 Gate remains blocked.
 known_issues:
-  - No full Session automation exists for start -> room -> dungeon -> Boss -> settlement.
   - No save system implementation or SUITE-SAVE-CORE exists yet.
   - No P0 performance soak or benchmark runner exists yet.
   - No P0 Playtest/gate scoring evidence exists yet.
-  - Runtime visual inspection confirms non-blank main runtime and VisualPreview, but DungeonRuntime has no mouse/keyboard navigation handler, so this is not full playable Session verification.
+  - Session is a playable placeholder skeleton only: room clear, Boss defeat, and settlement are test/placeholder-driven; no full reward choice UX is claimed.
 technical_debt:
-  - P0 Gate runner uses fixed run id for this task; future test tooling should add timestamp granularity.
-  - QA report currently records placeholder visuals only; final art acceptance remains outside this blocked P0 gate result.
+  - Session test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
+  - Final art acceptance remains outside this placeholder session result.
 ```
 
 ## 8. Handoff
@@ -277,36 +284,35 @@ technical_debt:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-QA-001
-  result: BLOCKED
-  summary: P0 Gate QA started. Available automated regressions and report/registry audits ran with 44 passes and 0 failures; Godot runtime and VisualPreview were opened via computer control and screenshots saved. P0 Gate is blocked by missing Session automation, Save Core, Performance soak, and Playtest/gate scoring.
+  task_id: TASK-P0-SESSION-001
+  result: DONE
+  summary: P0 playable session skeleton completed. Godot headless Session and impacted regressions ran with 46 passes and 0 failures. P0 Gate remains blocked by missing Save Core, Performance soak, and Playtest/gate scoring.
   changed_files:
     - production_registry.json
     - CURRENT.md
-    - tools/run_p0_gate_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-QA-001/results.json
-    - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_runtime_start.png
-    - test_reports/2026-07-15/TASK-P0-QA-001/screenshots/godot_visual_preview.png
+    - gameplay/dungeon/dungeon_runtime.gd
+    - tests/integration/test_session_p0.gd
+    - tests/integration/test_boss_p0.gd
+    - tools/run_session_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-SESSION-001/results.json
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-QA-TASK-P0-QA-001
-    report_path: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md
-    suites_requested: [SUITE-SESSION-P0, SUITE-SAVE-CORE, SUITE-PERFORMANCE-P0, SUITE-P0-GATE]
-    passed: 44
+    run_id: RUN-20260715-SESSION-TASK-P0-SESSION-001
+    report_path: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md
+    suites_requested: [SUITE-SESSION-P0, visual_build_boss_dungeon_room_enemy_combat_data_bootstrap_regression]
+    passed: 46
     failed: 0
-    blocked: 5
+    blocked: 0
     skipped: 0
     not_run: 0
   blockers:
-    - SUITE-SESSION-P0 missing full-session automation.
     - SUITE-SAVE-CORE missing save implementation and tests.
     - SUITE-PERFORMANCE-P0 missing soak/performance runner.
     - SUITE-P0-GATE missing Playtest/gate scoring.
-    - Full playable Session verification is not possible because runtime navigation/input flow is not implemented.
-  next_task_id: TASK-P0-QA-001
-  resume_instructions: Continue TASK-P0-QA-001 only within QA/gate scope. Do not mark P0 Gate passed until Session, Save, Performance, and Playtest evidence exist and pass.
+  next_task_id: TASK-P0-SAVE-001
+  resume_instructions: Start TASK-P0-SAVE-001 next. Do not mark P0 Gate passed until Save Core, Performance, and Playtest evidence exist and pass.
 ```
 
 ## 9. 新会话恢复协议

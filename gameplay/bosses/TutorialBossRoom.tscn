@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3 uid="uid://tutorial_boss_room_placeholder"]
+
+[ext_resource type="Script" path="res://gameplay/bosses/tutorial_boss_controller.gd" id="1_boss"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_boss"]
+radius = 34.0
+
+[node name="TutorialBossRoom" type="Node2D"]
+script = ExtResource("1_boss")
+
+[node name="Arena" type="ColorRect" parent="."]
+offset_left = -220.0
+offset_top = -150.0
+offset_right = 220.0
+offset_bottom = 150.0
+color = Color(0.13, 0.11, 0.1, 1)
+
+[node name="BossBody" type="CharacterBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossBody"]
+shape = SubResource("CircleShape2D_boss")
+
+[node name="BodyRenderer" type="Node2D" parent="."]
+
+[node name="Shadow" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.02, 0.02, 0.02, 0.38)
+polygon = PackedVector2Array(-45, 20, -26, 34, 26, 34, 45, 20, 26, 10, -26, 10)
+
+[node name="Body" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.78, 0.68, 0.36, 1)
+polygon = PackedVector2Array(0, -70, 42, -26, 34, 34, 0, 58, -34, 34, -42, -26)
+
+[node name="WarningArc" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.9, 0.18, 0.08, 0.48)
+polygon = PackedVector2Array(0, -18, 112, -70, 142, 0, 112, 70, 0, 18)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="PhaseLabel" type="Label" parent="UILayer"]
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 520.0
+offset_bottom = 88.0
+text = "Jinjia General"
+
+[node name="SettlementPanel" type="Panel" parent="UILayer"]
+visible = false
+offset_left = 430.0
+offset_top = 190.0
+offset_right = 850.0
+offset_bottom = 420.0
+
+[node name="SettlementLabel" type="Label" parent="UILayer/SettlementPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 392.0
+offset_bottom = 190.0
+text = "P0 FLOOR CLEAR"

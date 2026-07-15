@@ -18,17 +18,17 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: BOOTSTRAPPED
+project_state: P0_PERFORMANCE_READY_PLAYTEST_BLOCKED
 current_phase: P0
-current_subphase: P0_DATA_READY_TO_START
-phase_gate: BOOTSTRAP_PASSED
-current_task_id: TASK-P0-DATA-001
+current_subphase: P0_PLAYTEST_NEXT
+phase_gate: P0_GATE_BLOCKED
+current_task_id: TASK-P0-PLAYTEST-001
 current_enabled_phase: P0
 future_content_enabled: false
-runtime_build_exists: false
+runtime_build_exists: true
 project_godot_exists: true
 production_registry_exists: true
-save_compatibility_required: false
+save_compatibility_required: true
 ```
 
 ## 1. 启动读取顺序
@@ -60,57 +60,38 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-BOOTSTRAP-001
-objective: 从空目录建立可启动、可测试、可继续扩展的Godot 4.7工程骨架
+task_id: TASK-P0-PLAYTEST-001
+objective: Capture P0 playtest/gate scoring evidence and final P0 gate audit after performance smoke passes.
 requirement_ids:
-  - REQ-FOUNDATION-PROJECT-001
+  - REQ-P0-GATE-001
 allowed_scope:
-  - create_project_godot
-  - create_directory_structure
-  - create_boot_scene
-  - create_minimal_main_scene
-  - create_core_registry_skeleton
-  - create_production_registry
-  - create_test_scaffold
-  - create_test_report_directory
+  - p0_playtest_evidence
+  - gate_scoring_report
+  - final_p0_gate_audit
+  - impacted_regression_tests
+  - update_production_registry
   - update_current
 forbidden_scope:
-  - implement_full_combat
+  - gameplay_balance_changes
+  - save_schema_changes
+  - full_release_optimization
+  - new_gameplay_systems
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
-  - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - project.godot
-  - res://core/boot/
-  - res://core/registry/
-  - res://data/schemas/
-  - res://gameplay/
-  - res://presentation/
-  - res://content/
-  - res://tools/
-  - res://tests/
-  - production_registry.json
-  - tests/smoke/test_project_boot.gd
-  - test_reports/latest/
+  - P0 Playtest/gate scoring report
+  - SUITE-P0-GATE report
+  - registry/current consistency update
 required_test_suites:
-  - SUITE-DOC-CONSISTENCY
-  - SUITE-P0-BOOTSTRAP
+  - SUITE-P0-GATE
 required_test_ids:
-  - TEST-BOOT-PROJECT-001
-  - TEST-BOOT-MAIN-002
-  - TEST-BOOT-EXIT-003
-  - TEST-BOOT-REGISTRY-004
-  - TEST-BOOT-PATHS-005
+  - TO_BE_DECLARED_BY_TASK_P0_PLAYTEST_001_CONTRACT
 acceptance:
-  - Godot项目可无错误打开
-  - 最小主场景可启动和退出
-  - 目录与依赖方向符合主设计§0.7
-  - production_registry包含本任务和后续P0任务占位记录
-  - `SUITE-DOC-CONSISTENCY`与`SUITE-P0-BOOTSTRAP`被实际执行并生成报告
-  - 冒烟测试只是Bootstrap套件的一部分，不代替目录、Registry和文档一致性检查
-  - CURRENT.md更新为工程实际状态，并记录`last_test_results.report_path`
-rollback: 删除本任务新增的工程文件即可恢复空目录；六份活动Markdown不得删除
+  - Must not mark P0 Gate passed unless automated suites and Playtest/gate scoring evidence pass.
+  - Must actually run SUITE-P0-GATE and impacted regressions.
+  - Must save test evidence and clearly distinguish PASS, FAIL, BLOCKED, SKIPPED, and NOT_RUN.
+rollback: Revert TASK-P0-PERFORMANCE-001 commit to return to P0_SAVE_READY_PERFORMANCE_BLOCKED handoff.
 ```
 
 ## 4. 从零开发任务队列
@@ -128,6 +109,10 @@ rollback: 删除本任务新增的工程文件即可恢复空目录；六份活�
 | 9 | `TASK-P0-BUILD-001` | 实现5把武器、14遗物、10格局和基础经济闭环 | 2–8 | `SUITE-BUILD-ECONOMY-P0` | `NOT_STARTED` |
 | 10 | `TASK-P0-VISUAL-001` | 建立Profile、Preview、VFXManager并接入通过验收的P0视觉资产 | 3–9 | `SUITE-VISUAL-P0` | `NOT_STARTED` |
 | 11 | `TASK-P0-QA-001` | 完成功能、回归、数据、性能和P0 Playtest闸口 | 1–10 | `SUITE-P0-GATE` | `NOT_STARTED` |
+| 12 | `TASK-P0-SESSION-001` | P0 playable session skeleton from dungeon navigation to Boss settlement | QA blockers | `SUITE-SESSION-P0` | `DONE` |
+| 13 | `TASK-P0-SAVE-001` | P0 save/load core for session state persistence | 12 | `SUITE-SAVE-CORE` | `DONE` |
+| 14 | `TASK-P0-PERFORMANCE-001` | P0 performance smoke/soak runner and metrics report | 13 | `SUITE-PERFORMANCE-P0` | `DONE` |
+| 15 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 14 | `SUITE-P0-GATE` | `NEXT` |
 
 任务不得自动跳级。前一任务未达到验收条件时，后一任务最多进行不改变运行时的设计准备。
 
@@ -140,12 +125,80 @@ completed:
       - REQ-FOUNDATION-PROJECT-001
     summary: 创建Godot 4.7工程骨架、启动场景、核心注册表骨架、生产注册表、测试骨架和Bootstrap测试报告
     completed_at: 2026-07-15
-partial: []
-blocked: []
-next_tasks:
   - task_id: TASK-P0-DATA-001
+    requirement_ids:
+      - REQ-DATA-REGISTRY-001
+    summary: 创建通用数据Schema、P0数据Registry清单、DataRegistry加载/校验器和SUITE-DATA-STATIC测试报告
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-PLAYER-001
+    requirement_ids:
+      - REQ-PLAYER-YAN-001
+    summary: 创建燕无归占位角色场景、移动/朝向/状态机骨架，并通过玩家组件、移动和启动回归测试
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-COMBAT-001
+    requirement_ids:
+      - REQ-COMBAT-YAN-001
+    summary: 创建燕无归三段普攻AttackData、战斗时间轴、Hitbox骨架、伤害结算骨架、受击/闪避骨架和反馈时间数据，并通过战斗核心、玩家、启动和数据回归测试
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-ENEMY-001
+    requirement_ids:
+      - REQ-ENEMY-P0-001
+    summary: 创建第1层三个普通敌人EnemyData、BaseEnemy场景、chase/shielder/ranged AI状态骨架、受击/死亡/掉落保护，并通过敌人组件、AI、战斗、数据和启动回归测试
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-ROOM-001
+    requirement_ids:
+      - REQ-ROOM-P0-001
+    summary: 创建P0单战斗房RoomData、SingleCombatRoom场景、锁门/刷怪/清房/开门状态和最小玩家清怪烟测，并通过房间、敌人、战斗、数据和启动回归测试
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-DUNGEON-001
+    requirement_ids:
+      - REQ-DUNGEON-P0-001
+    summary: 创建P0 5x6确定性迷宫生成器、DungeonData、可见运行时入口、START/BOSS占位、房间切换API和Seed连通/哈希/随机流隔离测试
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-BOSS-001
+    requirement_ids:
+      - REQ-BOSS-P0-001
+    summary: 创建P0教学Boss金甲将军数据、占位Boss场景、阶段状态、击败后层通关结算面板和Boss房运行时接入，并通过Boss、迷宫、房间、敌人、战斗、数据和启动回归测试
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-BUILD-001
+    requirement_ids:
+      - REQ-BUILD-P0-001
+    summary: 创建P0白板武器、燕无归5把正式武器、14件遗物、10条格局、基础灵石经济配置和Build经济评估器，并通过Build经济、Boss、迷宫、房间、敌人、战斗、数据和启动回归测试
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-VISUAL-001
+    requirement_ids:
+      - REQ-VISUAL-P0-001
+    summary: Created P0 placeholder visual profiles, VisualPreview scene, VFXProfile, VFXManager, registry links, and SUITE-VISUAL-P0 automated coverage; no final art or generated art asset is claimed.
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-SESSION-001
+    requirement_ids:
+      - REQ-P0-SESSION-001
+    summary: Added P0 playable session skeleton: keyboard dungeon navigation, room clear gating, Boss entry, settlement payload, Session test runner, and impacted regression coverage.
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-SAVE-001
+    requirement_ids:
+      - REQ-P0-SAVE-001
+    summary: Added P0 local session save/load core, P0 session save schema record, atomic temp promotion with backup, corrupt active save recovery, runtime session restore, and SUITE-SAVE-CORE coverage.
+    completed_at: 2026-07-15
+  - task_id: TASK-P0-PERFORMANCE-001
+    requirement_ids:
+      - REQ-P0-PERFORMANCE-001
+    summary: Added P0 headless performance smoke runner, metrics extraction, startup/session/save/node-count thresholds, performance report, and impacted save/session/bootstrap regressions.
+    completed_at: 2026-07-15
+partial:
+  - task_id: TASK-P0-QA-001
+    requirement_ids:
+      - REQ-P0-GATE-001
+    summary: P0 QA runner executed available regressions and report/registry checks; manual Godot runtime and VisualPreview screenshots captured.
+    partial_at: 2026-07-15
+blocked:
+  - task_id: TASK-P0-QA-001
+    reason: P0 Gate cannot pass until Playtest/gate scoring evidence exists and passes.
+    blocked_at: 2026-07-15
+next_tasks:
+  - task_id: TASK-P0-PLAYTEST-001
     status: NEXT
-    note: 仅登记下一任务；本轮不得自动执行
+    note: Capture P0 Playtest/gate scoring evidence next; do not start automatically until a new task turn.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -186,92 +239,80 @@ handoff
 
 状态值必须来自文件扫描、构建输出或测试结果。未验证内容使用`UNKNOWN`或`NOT_RUN`，不得推测为完成。
 
-## 7.1 初始测试状态
+## 7.1 Latest Test Status
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-BOOTSTRAP-TASK-P0-BOOTSTRAP-001
-  report_path: test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
+  run_id: RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001
+  report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
   suites_requested:
-    - SUITE-DOC-CONSISTENCY
-    - SUITE-P0-BOOTSTRAP
+    - SUITE-PERFORMANCE-P0
+    - save_session_bootstrap_regression
   suites_executed:
-    - SUITE-DOC-CONSISTENCY
+    - SUITE-PERFORMANCE-P0
+    - SUITE-SAVE-CORE
+    - SUITE-SESSION-P0
     - SUITE-P0-BOOTSTRAP
-  passed: 6
+  passed: 17
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
 last_changed_files:
-  - project.godot
   - production_registry.json
-  - core/boot/boot_manager.gd
-  - core/registry/project_registry.gd
-  - content/bootstrap/Main.tscn
-  - content/bootstrap/main.gd
-  - data/schemas/data_record_header.schema.json
-  - presentation/ui/icon_placeholder.svg
-  - tests/smoke/test_project_boot.gd
-  - tests/smoke_test.gd
-  - tools/run_bootstrap_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless bootstrap smoke passed on 2026-07-15
+  - CURRENT.md
+  - tests/performance/test_performance_p0.gd
+  - tools/run_performance_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/results.json
+  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
+  - test_reports/latest/test_report.md
+  - test_reports/latest/results.json
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Performance, Save, Session, and Bootstrap regressions passed, but P0 Gate remains blocked.
 known_issues:
-  - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
-  - No exported runtime build exists yet.
+  - No P0 Playtest/gate scoring evidence exists yet.
+  - Session is a playable placeholder skeleton only: room clear, Boss defeat, and settlement are test/placeholder-driven; no full reward choice UX is claimed.
 technical_debt:
-  - Bootstrap test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
+  - Performance test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
+  - Performance coverage is headless smoke/short-soak only; release-grade profiling remains future work.
+  - Save Core is local-only and P0 schema-only; cloud sync, accounts, release migration framework, and save UI remain outside current scope.
+  - Final art acceptance remains outside this placeholder session result.
 ```
 
-文档生成或修改本身不等于工程测试通过；首次开发AI应先执行文档一致性检查，再创建工程并执行Bootstrap套件。
-
-## 8. 交接模板
+## 8. Handoff
 
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-BOOTSTRAP-001
-  result: PASS
-  summary: Bootstrap工程骨架已创建并通过文档一致性与Godot启动冒烟测试
+  task_id: TASK-P0-PERFORMANCE-001
+  result: DONE
+  summary: P0 Performance smoke completed. Godot headless Performance, Save, Session, and Bootstrap regressions ran with 17 passes and 0 failures. P0 Gate remains blocked by missing Playtest/gate scoring.
   changed_files:
-    - project.godot
     - production_registry.json
-    - core/boot/boot_manager.gd
-    - core/registry/project_registry.gd
-    - content/bootstrap/Main.tscn
-    - content/bootstrap/main.gd
-    - data/schemas/data_record_header.schema.json
-    - presentation/ui/icon_placeholder.svg
-    - tests/smoke/test_project_boot.gd
-    - tests/smoke_test.gd
-    - tools/run_bootstrap_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/results.json
+    - CURRENT.md
+    - tests/performance/test_performance_p0.gd
+    - tools/run_performance_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/results.json
+    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
+    - test_reports/latest/test_report.md
+    - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-BOOTSTRAP-TASK-P0-BOOTSTRAP-001
-    report_path: test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
-    suites_requested: [SUITE-DOC-CONSISTENCY, SUITE-P0-BOOTSTRAP]
-    suites_executed: [SUITE-DOC-CONSISTENCY, SUITE-P0-BOOTSTRAP]
-    passed:
-      - SUITE-DOC-CONSISTENCY
-      - TEST-BOOT-PROJECT-001
-      - TEST-BOOT-MAIN-002
-      - TEST-BOOT-PATHS-005
-      - TEST-BOOT-REGISTRY-004
-      - TEST-BOOT-EXIT-003
-    failed: []
-    blocked: []
-    skipped: []
-    not_run: []
-  new_risks:
-    - GitHub PR creation unavailable because gh CLI is not installed.
-  blockers: []
-  next_task_id: TASK-P0-DATA-001
-  resume_instructions: 读取AGENTS、CURRENT、主设计§0、数据规格DataRecordHeader/Registry章节和TESTING中的SUITE-DATA-STATIC后，执行TASK-P0-DATA-001；不得自动启用P1/P2
+    run_id: RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001
+    report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+    metric_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
+    suites_requested: [SUITE-PERFORMANCE-P0, save_session_bootstrap_regression]
+    passed: 17
+    failed: 0
+    blocked: 0
+    skipped: 0
+    not_run: 0
+  blockers:
+    - SUITE-P0-GATE missing Playtest/gate scoring.
+  next_task_id: TASK-P0-PLAYTEST-001
+  resume_instructions: Start TASK-P0-PLAYTEST-001 next. Do not mark P0 Gate passed unless Playtest/gate scoring evidence exists and passes.
 ```
 
 ## 9. 新会话恢复协议

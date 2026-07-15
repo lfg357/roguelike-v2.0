@@ -1,0 +1,1 @@
+﻿No full session automation exists yet for start -> room -> dungeon -> Boss -> settlement.

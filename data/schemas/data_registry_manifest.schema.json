@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "res://data/schemas/data_registry_manifest.schema.json",
+  "title": "DataRegistryManifest",
+  "allOf": [
+    { "$ref": "res://data/schemas/data_record_header.schema.json" },
+    {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "registry_version",
+        "current_enabled_phase",
+        "record_count",
+        "content_pool_ids",
+        "requires_data_ids"
+      ],
+      "properties": {
+        "registry_version": { "type": "string" },
+        "current_enabled_phase": { "enum": ["P0", "P1", "P2"] },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "content_pool_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "requires_data_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        }
+      }
+    }
+  ]
+}

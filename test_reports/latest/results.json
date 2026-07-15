@@ -1,37 +1,47 @@
 ﻿{
-    "test_run_id":  "RUN-20260715-BOOTSTRAP-TASK-P0-BOOTSTRAP-001",
-    "task_id":  "TASK-P0-BOOTSTRAP-001",
+    "test_run_id":  "RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001",
+    "task_id":  "TASK-P0-PERFORMANCE-001",
     "spec_set_version":  "6.0",
-    "git_commit":  null,
-    "build_id":  null,
-    "data_snapshot":  null,
+    "data_snapshot":  "data/registry/data_registry.json",
     "suites_requested":  [
-                             "SUITE-DOC-CONSISTENCY",
-                             "SUITE-P0-BOOTSTRAP"
+                             "SUITE-PERFORMANCE-P0",
+                             "save_session_bootstrap_regression"
                          ],
     "suites_executed":  [
-                            "SUITE-DOC-CONSISTENCY",
+                            "SUITE-PERFORMANCE-P0",
+                            "SUITE-SAVE-CORE",
+                            "SUITE-SESSION-P0",
                             "SUITE-P0-BOOTSTRAP"
                         ],
-    "tests_total":  6,
-    "passed":  6,
+    "tests_total":  17,
+    "passed":  17,
     "failed":  0,
     "blocked":  0,
     "skipped":  0,
-    "duration_seconds":  0,
-    "environment":  {
-                        "os":  "Microsoft Windows NT 10.0.26200.0",
-                        "godot_exe":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe"
-                    },
-    "report_path":  "test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md",
+    "not_run":  0,
+    "report_path":  "test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md",
+    "metric_paths":  [
+                         "test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json"
+                     ],
     "conclusion":  "PASS",
     "passed_ids":  [
-                       "SUITE-DOC-CONSISTENCY",
-                       "TEST-BOOT-PROJECT-001",
-                       "TEST-BOOT-MAIN-002",
-                       "TEST-BOOT-PATHS-005",
-                       "TEST-BOOT-REGISTRY-004",
-                       "TEST-BOOT-EXIT-003"
+                       "TEST-PERF-STARTUP-001",
+                       "TEST-PERF-SESSION-002",
+                       "TEST-PERF-SAVE-003",
+                       "TEST-PERF-NODECOUNT-004",
+                       "TEST-PERF-METRICS-005",
+                       "TEST-SAVE-EMPTY-001",
+                       "TEST-SAVE-WRITE-002",
+                       "TEST-SAVE-READ-003",
+                       "TEST-SAVE-ATOMIC-004",
+                       "TEST-SAVE-CORRUPT-005",
+                       "TEST-SAVE-SESSION-006",
+                       "TEST-SESSION-NAV-001",
+                       "TEST-SESSION-ROOM-002",
+                       "TEST-SESSION-BOSS-003",
+                       "TEST-SESSION-SETTLEMENT-004",
+                       "TEST-SESSION-BLOCKERS-005",
+                       "TEST-PERF-BOOTSTRAP-006"
                    ],
     "failed_ids":  [
 

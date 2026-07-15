@@ -1,0 +1,55 @@
+﻿{
+    "test_run_id":  "RUN-20260715-SAVE-TASK-P0-SAVE-001",
+    "task_id":  "TASK-P0-SAVE-001",
+    "spec_set_version":  "6.0",
+    "data_snapshot":  "data/registry/data_registry.json",
+    "suites_requested":  [
+                             "SUITE-SAVE-CORE",
+                             "session_data_bootstrap_regression"
+                         ],
+    "suites_executed":  [
+                            "SUITE-SAVE-CORE",
+                            "SUITE-SESSION-P0",
+                            "SUITE-DATA-STATIC",
+                            "SUITE-P0-BOOTSTRAP"
+                        ],
+    "tests_total":  17,
+    "passed":  17,
+    "failed":  0,
+    "blocked":  0,
+    "skipped":  0,
+    "not_run":  0,
+    "report_path":  "test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md",
+    "conclusion":  "PASS",
+    "passed_ids":  [
+                       "TEST-SAVE-EMPTY-001",
+                       "TEST-SAVE-WRITE-002",
+                       "TEST-SAVE-READ-003",
+                       "TEST-SAVE-ATOMIC-004",
+                       "TEST-SAVE-CORRUPT-005",
+                       "TEST-SAVE-SESSION-006",
+                       "TEST-SESSION-NAV-001",
+                       "TEST-SESSION-ROOM-002",
+                       "TEST-SESSION-BOSS-003",
+                       "TEST-SESSION-SETTLEMENT-004",
+                       "TEST-SESSION-BLOCKERS-005",
+                       "TEST-DATA-SCHEMA-001",
+                       "TEST-DATA-ID-002",
+                       "TEST-DATA-REFERENCES-003",
+                       "TEST-DATA-PHASE-004",
+                       "TEST-DATA-REGISTRY-005",
+                       "TEST-SAVE-BOOTSTRAP-007"
+                   ],
+    "failed_ids":  [
+
+                   ],
+    "blocked_ids":  [
+
+                    ],
+    "skipped_ids":  [
+
+                    ],
+    "not_run_ids":  [
+
+                    ]
+}

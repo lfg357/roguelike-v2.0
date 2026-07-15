@@ -1,0 +1,1 @@
+﻿P0 Playtest and gate scoring are not complete; automated regressions cannot substitute for Playtest.

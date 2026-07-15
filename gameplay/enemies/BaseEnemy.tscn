@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://base_enemy_placeholder"]
+
+[ext_resource type="Script" path="res://gameplay/enemies/base_enemy.gd" id="1_enemy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 16.0
+
+[sub_resource type="Gradient" id="Gradient_enemy"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.18, 0.18, 0.18, 1, 0.72, 0.68, 0.48, 1)
+
+[node name="BaseEnemy" type="CharacterBody2D"]
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="BodyRenderer" type="Node2D" parent="."]
+
+[node name="Shadow" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.025, 0.025, 0.025, 0.32)
+polygon = PackedVector2Array(-18, 8, -10, 13, 10, 13, 18, 8, 10, 4, -10, 4)
+
+[node name="Body" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.72, 0.68, 0.48, 1)
+polygon = PackedVector2Array(0, -24, 16, -6, 12, 16, -12, 16, -16, -6)
+
+[node name="FacingMark" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.86, 0.32, 0.24, 1)
+polygon = PackedVector2Array(4, -8, 18, -2, 4, 4)

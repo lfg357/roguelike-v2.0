@@ -30,7 +30,7 @@
         "TEST-BOOT-PATHS-005"
       ],
       "dependencies": [],
-      "status": "TESTING",
+      "status": "LOCKED",
       "owner": "codex",
       "acceptance": "Godot project opens, main scene starts and exits, registry and required paths exist.",
       "last_updated": "2026-07-15",
@@ -43,22 +43,557 @@
       "system": "data",
       "title": "Data schema and registry implementation placeholder",
       "design_section": "data_spec:0.2,0.5,16",
-      "data_ids": [],
+      "data_ids": [
+        "registry_p0_data_manifest"
+      ],
       "prompt_ids": [],
       "asset_ids": [],
-      "code_modules": [],
+      "code_modules": [
+        "res://core/registry/data_registry.gd",
+        "res://data/schemas/data_record_header.schema.json",
+        "res://data/schemas/data_registry_manifest.schema.json",
+        "res://data/registry/data_registry.json"
+      ],
       "scene_paths": [],
       "test_ids": [
-        "SUITE-DATA-STATIC"
+        "TEST-DATA-SCHEMA-001",
+        "TEST-DATA-ID-002",
+        "TEST-DATA-REFERENCES-003",
+        "TEST-DATA-PHASE-004",
+        "TEST-DATA-REGISTRY-005"
       ],
       "dependencies": [
         "TASK-P0-BOOTSTRAP-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "LOCKED",
       "owner": "codex",
-      "acceptance": "Future task placeholder only.",
+      "acceptance": "DataRecordHeader schema, P0 data registry manifest, registry loader, ID/reference/phase validation, and SUITE-DATA-STATIC report exist.",
       "last_updated": "2026-07-15",
-      "notes": "Do not implement until CURRENT.md makes this the active task."
+      "notes": "P0 data registry contains only registry_p0_data_manifest; no gameplay values, content pools, P1, or P2 runtime data enabled. Report: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-PLAYER-YAN-001",
+      "task_id": "TASK-P0-PLAYER-001",
+      "phase": "P0",
+      "system": "player",
+      "title": "Yan Wugui placeholder player movement and state skeleton",
+      "design_section": "main_spec:2.4,23.2,27.1,27.3,A.1; data_spec:3.1,4",
+      "data_ids": [
+        "char_yan_wugui"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/characters/player_state.gd",
+        "res://gameplay/characters/player_movement.gd",
+        "res://gameplay/characters/yan_wugui_player.gd"
+      ],
+      "scene_paths": [
+        "res://gameplay/characters/YanWuguiPlayer.tscn"
+      ],
+      "test_ids": [
+        "TEST-PLAYER-COMPONENT-001",
+        "TEST-PLAYER-MOVEMENT-002",
+        "TEST-PLAYER-FACING-003",
+        "TEST-PLAYER-STATE-004",
+        "TEST-PLAYER-BOOTSTRAP-005"
+      ],
+      "dependencies": [
+        "TASK-P0-BOOTSTRAP-001",
+        "TASK-P0-DATA-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Yan Wugui placeholder scene instantiates, movement uses registered move_speed=230px/s, facing and idle/run/hurt/dead state skeleton pass tests, and bootstrap regression passes.",
+      "last_updated": "2026-07-15",
+      "notes": "Geometric placeholder only; no final art, combat, attack hitbox, damage, dodge iframe, or cooldown behavior claimed. Report: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-COMBAT-YAN-001",
+      "task_id": "TASK-P0-COMBAT-001",
+      "phase": "P0",
+      "system": "combat",
+      "title": "Yan Wugui three-hit attack, hitbox, damage, hurt, dodge, and feedback timeline placeholder",
+      "design_section": "main_spec:30.1,30.2,30.3; data_spec:5.1,6,6.2",
+      "data_ids": [
+        "atk_yan_combo_1",
+        "atk_yan_combo_2",
+        "atk_yan_combo_3"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/combat/attack_timeline.gd",
+        "res://gameplay/combat/combat_controller.gd",
+        "res://gameplay/combat/damage_calculator.gd",
+        "res://gameplay/characters/player_state.gd",
+        "res://gameplay/characters/yan_wugui_player.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/characters/YanWuguiPlayer.tscn"
+      ],
+      "test_ids": [
+        "TEST-COMBAT-ATTACKDATA-001",
+        "TEST-COMBAT-HITBOX-002",
+        "TEST-COMBAT-DAMAGE-003",
+        "TEST-COMBAT-HURT-DODGE-004",
+        "TEST-COMBAT-FEEDBACK-005"
+      ],
+      "dependencies": [
+        "TASK-P0-PLAYER-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Yan Wugui P0 combo AttackData records, combat timeline validation, placeholder hitbox activation, direct damage formula, dodge/hurt iframe skeleton, feedback timing data, and player/bootstrap/data regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 combat skeleton only; no enemy integration, final animation, formal VFX/audio assets, input binding, low-FPS/pause/object-pool scenarios, or visual QA claimed. Report: test_reports/2026-07-15/TASK-P0-COMBAT-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-ENEMY-P0-001",
+      "task_id": "TASK-P0-ENEMY-001",
+      "phase": "P0",
+      "system": "enemy",
+      "title": "First-layer normal enemy data, base scene, and AI skeleton",
+      "design_section": "main_spec:10,A.2,B.1,F.1.4; data_spec:11.1,11.5",
+      "data_ids": [
+        "enemy_blade_spirit",
+        "enemy_bronze_guard",
+        "enemy_dart_thrower"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_enemy_body"
+      ],
+      "code_modules": [
+        "res://gameplay/enemies/base_enemy.gd",
+        "res://gameplay/enemies/enemy_ai_controller.gd",
+        "res://gameplay/enemies/BaseEnemy.tscn",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/enemies/BaseEnemy.tscn"
+      ],
+      "test_ids": [
+        "TEST-ENEMY-DATA-001",
+        "TEST-ENEMY-COMPONENT-002",
+        "TEST-ENEMY-AI-003",
+        "TEST-ENEMY-HURT-DEATH-004",
+        "TEST-ENEMY-DROP-005",
+        "TEST-ENEMY-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-DATA-001",
+        "TASK-P0-PLAYER-001",
+        "TASK-P0-COMBAT-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Three first-layer normal EnemyData records, BaseEnemy scene, chase/shielder/ranged AI state skeleton, damage/death/drop guards, and combat/data/bootstrap regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 enemy skeleton only; no elite, Boss, room spawn pool, projectile object, shield-facing mitigation, formal art, or economy loop claimed. Report: test_reports/2026-07-15/TASK-P0-ENEMY-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-ROOM-P0-001",
+      "task_id": "TASK-P0-ROOM-001",
+      "phase": "P0",
+      "system": "room",
+      "title": "Single combat room lock, spawn, clear, and door skeleton",
+      "design_section": "main_spec:6,20.1,F.1.5; data_spec:14.1",
+      "data_ids": [
+        "room_p0_single_combat_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_room_bounds"
+      ],
+      "code_modules": [
+        "res://gameplay/rooms/combat_room_controller.gd",
+        "res://gameplay/rooms/SingleCombatRoom.tscn",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/rooms/SingleCombatRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-ROOM-DATA-001",
+        "TEST-ROOM-SCENE-002",
+        "TEST-ROOM-LOCK-003",
+        "TEST-ROOM-SPAWN-CLEAR-004",
+        "TEST-ROOM-COMBAT-SMOKE-005",
+        "TEST-ROOM-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-COMBAT-001",
+        "TASK-P0-ENEMY-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "RoomData, single combat room scene, lock-on-enter, enemy spawning, clear-on-all-dead, exit unlock, and enemy/combat/data/bootstrap regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 single-room skeleton only; no dungeon graph, room transition, reward pickup, Boss, economy loop, or formal art claimed. Report: test_reports/2026-07-15/TASK-P0-ROOM-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-DUNGEON-P0-001",
+      "task_id": "TASK-P0-DUNGEON-001",
+      "phase": "P0",
+      "system": "dungeon",
+      "title": "Seeded 5x6 dungeon skeleton and runtime entry",
+      "design_section": "main_spec:4.1,4.2,4.3,F.1.5; data_spec:14.2",
+      "data_ids": [
+        "dungeon_p0_floor_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_dungeon_grid",
+        "placeholder_boss_entrance"
+      ],
+      "code_modules": [
+        "res://gameplay/dungeon/dungeon_generator.gd",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://content/bootstrap/main.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://gameplay/rooms/SingleCombatRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-DUNGEON-DATA-001",
+        "TEST-DUNGEON-CONNECTIVITY-002",
+        "TEST-DUNGEON-DETERMINISM-003",
+        "TEST-DUNGEON-RNG-ISOLATION-004",
+        "TEST-DUNGEON-RUNTIME-ENTRY-005",
+        "TEST-DUNGEON-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-ROOM-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "5x6 seeded dungeon skeleton, START to BOSS connectivity, same-seed hash determinism, cosmetic RNG isolation, visible runtime entry, and required regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 dungeon skeleton only; Boss entrance is a placeholder and no Boss battle, rewards, economy, save/session flow, final minimap UI, or formal art is claimed. Report: test_reports/2026-07-15/TASK-P0-DUNGEON-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-BOSS-P0-001",
+      "task_id": "TASK-P0-BOSS-001",
+      "phase": "P0",
+      "system": "boss",
+      "title": "Tutorial Boss phase and settlement skeleton",
+      "design_section": "main_spec:15.1,20.8,21.1,F.1.10; data_spec:11.5,11.6,13.1",
+      "data_ids": [
+        "boss_jinjia_general_p0"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_boss_body",
+        "placeholder_boss_arena",
+        "placeholder_stage_clear_panel"
+      ],
+      "code_modules": [
+        "res://gameplay/bosses/tutorial_boss_controller.gd",
+        "res://gameplay/bosses/TutorialBossRoom.tscn",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/bosses/TutorialBossRoom.tscn",
+        "res://content/bootstrap/Main.tscn"
+      ],
+      "test_ids": [
+        "TEST-BOSS-DATA-001",
+        "TEST-BOSS-SCENE-002",
+        "TEST-BOSS-PHASE-003",
+        "TEST-BOSS-DEFEAT-SETTLEMENT-004",
+        "TEST-BOSS-RUNTIME-ENTRY-005",
+        "TEST-BOSS-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-DUNGEON-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Tutorial Boss data, scene, phase transition, defeat-triggered settlement placeholder, dungeon Boss runtime entry, and required regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 Boss skeleton only; no final skill AI, reward choice economy, save/session flow, final art, audio, or P1/P2 Boss content claimed. Report: test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-BUILD-P0-001",
+      "task_id": "TASK-P0-BUILD-001",
+      "phase": "P0",
+      "system": "build_economy",
+      "title": "P0 weapons, relics, formations, and stone economy skeleton",
+      "design_section": "main_spec:C.1,D,F.1.6,F.1.8,F.1.9; data_spec:7.1,7.2,9.1,9.3,13.1,13.3,13.4,16.2",
+      "data_ids": [
+        "weapon_yan_blank_sword",
+        "weapon_yan_duanshui",
+        "weapon_yan_shuangren",
+        "weapon_yan_mohong",
+        "weapon_yan_lieshan",
+        "weapon_yan_yinxue",
+        "ink_blade",
+        "swift_step",
+        "iron_body",
+        "wood_heart",
+        "water_talisman",
+        "fire_pearl",
+        "earth_stone",
+        "gold_ring",
+        "spirit_sword",
+        "jade_pendant",
+        "black_ink",
+        "flame_talisman",
+        "mountain_stele",
+        "five_elements",
+        "pattern_gen_metal_water",
+        "pattern_gen_water_wood",
+        "pattern_gen_wood_fire",
+        "pattern_gen_fire_earth",
+        "pattern_gen_earth_metal",
+        "pattern_opp_metal_wood",
+        "pattern_opp_earth_water",
+        "pattern_chain_mwf",
+        "pattern_mix_mwf",
+        "pattern_all_five",
+        "economy_p0_floor_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_weapon_icon",
+        "placeholder_relic_icon",
+        "placeholder_pattern_icon"
+      ],
+      "code_modules": [
+        "res://gameplay/build/build_economy_evaluator.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [],
+      "test_ids": [
+        "TEST-BUILD-WEAPON-001",
+        "TEST-BUILD-RELIC-002",
+        "TEST-BUILD-PATTERN-003",
+        "TEST-ECONOMY-SIM-004",
+        "TEST-BUILD-LOOP-005",
+        "TEST-BUILD-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-BOSS-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "P0 weapon, relic, formation, and economy data pools plus deterministic evaluator pass build economy tests and required regressions.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 build/economy skeleton only; final inventory UI, five-element plate drag/drop, shop UI, altar UI, save/session economy, final icons, and full player-driven reward choices are not claimed. Report: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-VISUAL-P0-001",
+      "task_id": "TASK-P0-VISUAL-001",
+      "phase": "P0",
+      "system": "visual",
+      "title": "P0 visual profile, preview, and VFX manager placeholder pipeline",
+      "design_section": "main_spec:29.1,29.2,29.3,F.1A,H",
+      "data_ids": [
+        "visual_profile_yan_wugui_placeholder",
+        "visual_profile_enemy_placeholder",
+        "visual_profile_boss_placeholder",
+        "vfx_profile_hit_t1_placeholder",
+        "visual_preview_p0_placeholder"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body",
+        "placeholder_enemy_body",
+        "placeholder_boss_body",
+        "placeholder_hit_t1"
+      ],
+      "code_modules": [
+        "res://presentation/visual/animation_clip_spec.gd",
+        "res://presentation/visual/entity_visual_profile.gd",
+        "res://presentation/visual/vfx_profile.gd",
+        "res://presentation/visual/vfx_manager.gd",
+        "res://presentation/visual/visual_preview.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://presentation/visual/VisualPreview.tscn"
+      ],
+      "test_ids": [
+        "TEST-VISUAL-PROFILE-001",
+        "TEST-VISUAL-PREVIEW-002",
+        "TEST-VISUAL-VFXMANAGER-003",
+        "TEST-VISUAL-PLACEHOLDER-004",
+        "TEST-VISUAL-BOOTSTRAP-005"
+      ],
+      "dependencies": [
+        "TASK-P0-BUILD-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "P0 placeholder visual profiles, preview scene, VFXManager registration/preload/spawn/release, placeholder scene checks, and required regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 visual pipeline skeleton only; no AI/concept/final art asset, animation sheet, formal VFX, audio, readability QA, or human visual acceptance is claimed. Report: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-P0-GATE-001",
+      "task_id": "TASK-P0-QA-001",
+      "phase": "P0",
+      "system": "qa",
+      "title": "P0 gate QA audit and visual runtime inspection",
+      "design_section": "main_spec:3.2,22.4,23.3,23.5,32.3,F.1.12; testing:5,11,14",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body",
+        "placeholder_enemy_body",
+        "placeholder_boss_body",
+        "placeholder_hit_t1"
+      ],
+      "code_modules": [
+        "res://tools/run_p0_gate_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://presentation/visual/VisualPreview.tscn"
+      ],
+      "test_ids": [
+        "TEST-P0-GATE-REPORTS-001",
+        "TEST-P0-GATE-REGISTRY-002",
+        "TEST-P0-GATE-RUNTIME-003",
+        "TEST-P0-GATE-VISUAL-004",
+        "TEST-P0-GATE-BLOCKERS-005"
+      ],
+      "dependencies": [
+        "TASK-P0-VISUAL-001"
+      ],
+      "status": "BLOCKED",
+      "owner": "codex",
+      "acceptance": "P0 gate is not approved: available regressions and manual visual runtime inspection ran, but session automation, save-core tests, performance soak, and Playtest/gate scoring are missing.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-QA-001/test_report.md. Screenshots: godot_runtime_start.png and godot_visual_preview.png."
+    },
+    {
+      "requirement_id": "REQ-P0-SESSION-001",
+      "task_id": "TASK-P0-SESSION-001",
+      "phase": "P0",
+      "system": "session",
+      "title": "P0 playable session skeleton",
+      "design_section": "main_spec:3.2,4.1,20.1,20.8,21.1,F.1.12; testing:5,9.2",
+      "data_ids": [
+        "dungeon_p0_floor_001",
+        "boss_jinjia_general_p0",
+        "economy_p0_floor_001"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_dungeon_grid",
+        "placeholder_boss_body",
+        "placeholder_stage_clear_panel"
+      ],
+      "code_modules": [
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://tests/integration/test_session_p0.gd",
+        "res://tests/integration/test_boss_p0.gd",
+        "res://tools/run_session_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://gameplay/rooms/SingleCombatRoom.tscn",
+        "res://gameplay/bosses/TutorialBossRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-SESSION-NAV-001",
+        "TEST-SESSION-ROOM-002",
+        "TEST-SESSION-BOSS-003",
+        "TEST-SESSION-SETTLEMENT-004",
+        "TEST-SESSION-BLOCKERS-005"
+      ],
+      "dependencies": [
+        "TASK-P0-QA-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Keyboard navigation, room clear gating, Boss entry, settlement payload, and required regressions pass for a P0 playable skeleton. Save, performance soak, Playtest scoring, final art, and full reward choice UX are not claimed.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-SESSION-001/test_report.md. P0 Gate remains incomplete until Save Core, Performance P0, and Playtest/gate scoring pass."
+    },
+    {
+      "requirement_id": "REQ-P0-SAVE-001",
+      "task_id": "TASK-P0-SAVE-001",
+      "phase": "P0",
+      "system": "save",
+      "title": "P0 local session save/load core",
+      "design_section": "main_spec:23.3; data_spec:15; testing:9.3",
+      "data_ids": [
+        "save_p0_session_schema"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [
+        "res://core/save/save_manager.gd",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://data/schemas/p0_session_save.schema.json",
+        "res://tests/save/test_save_core.gd",
+        "res://tools/run_save_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn"
+      ],
+      "test_ids": [
+        "TEST-SAVE-EMPTY-001",
+        "TEST-SAVE-WRITE-002",
+        "TEST-SAVE-READ-003",
+        "TEST-SAVE-ATOMIC-004",
+        "TEST-SAVE-CORRUPT-005",
+        "TEST-SAVE-SESSION-006",
+        "TEST-SAVE-BOOTSTRAP-007"
+      ],
+      "dependencies": [
+        "TASK-P0-SESSION-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Local P0 session save/load core, schema record, atomic temp promotion with backup, corrupt active save recovery, runtime session restore, and required regressions pass. Cloud sync, accounts, release migration framework, save UI, performance soak, and Playtest scoring are not claimed.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-SAVE-001/test_report.md. P0 Gate remains incomplete until Performance P0 and Playtest/gate scoring pass."
+    },
+    {
+      "requirement_id": "REQ-P0-PERFORMANCE-001",
+      "task_id": "TASK-P0-PERFORMANCE-001",
+      "phase": "P0",
+      "system": "performance",
+      "title": "P0 performance smoke and metrics runner",
+      "design_section": "main_spec:23.5; testing:10,17",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [
+        "res://tests/performance/test_performance_p0.gd",
+        "res://tools/run_performance_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn"
+      ],
+      "test_ids": [
+        "TEST-PERF-STARTUP-001",
+        "TEST-PERF-SESSION-002",
+        "TEST-PERF-SAVE-003",
+        "TEST-PERF-NODECOUNT-004",
+        "TEST-PERF-METRICS-005",
+        "TEST-PERF-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-SAVE-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "P0 headless performance smoke runner captures startup, session path, frame wait, node count, and save/load metrics; required save/session/bootstrap regressions pass. This is not a release-grade profiler pass and does not claim Playtest gate scoring.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md. Metrics: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json. P0 Gate remains incomplete until Playtest/gate scoring passes."
     }
   ]
 }

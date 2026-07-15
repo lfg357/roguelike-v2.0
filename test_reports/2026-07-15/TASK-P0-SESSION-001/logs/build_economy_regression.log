@@ -1,0 +1,12 @@
+﻿Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+SCRIPT ERROR: Invalid type in function 'evaluate_patterns' in base 'RefCounted (BuildEconomyEvaluator)'. The array of argument 1 (Array) does not have the same element type as the expected typed array argument.
+   at: _check_patterns (res://tests/integration/test_build_economy_p0.gd:73)
+   GDScript backtrace (most recent call first):
+       [0] _check_patterns (res://tests/integration/test_build_economy_p0.gd:73)
+       [1] _init (res://tests/integration/test_build_economy_p0.gd:22)
+TEST-BUILD-WEAPON-001 PASS
+TEST-BUILD-RELIC-002 PASS
+TEST-BUILD-PATTERN-003 PASS
+TEST-ECONOMY-SIM-004 PASS
+TEST-BUILD-LOOP-005 PASS

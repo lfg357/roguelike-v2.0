@@ -1,0 +1,64 @@
+{
+  "project_id": "xiantu_moyuan",
+  "spec_set_version": "6.0",
+  "registry_schema_version": "1.0",
+  "last_updated": "2026-07-15",
+  "records": [
+    {
+      "requirement_id": "REQ-FOUNDATION-PROJECT-001",
+      "task_id": "TASK-P0-BOOTSTRAP-001",
+      "phase": "P0",
+      "system": "foundation",
+      "title": "Godot project bootstrap skeleton",
+      "design_section": "main_spec:0.7,0.8",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [
+        "res://core/boot/boot_manager.gd",
+        "res://core/registry/project_registry.gd",
+        "res://content/bootstrap/main.gd"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn"
+      ],
+      "test_ids": [
+        "TEST-BOOT-PROJECT-001",
+        "TEST-BOOT-MAIN-002",
+        "TEST-BOOT-EXIT-003",
+        "TEST-BOOT-REGISTRY-004",
+        "TEST-BOOT-PATHS-005"
+      ],
+      "dependencies": [],
+      "status": "TESTING",
+      "owner": "codex",
+      "acceptance": "Godot project opens, main scene starts and exits, registry and required paths exist.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 bootstrap only; no gameplay data or final assets enabled."
+    },
+    {
+      "requirement_id": "REQ-DATA-REGISTRY-001",
+      "task_id": "TASK-P0-DATA-001",
+      "phase": "P0",
+      "system": "data",
+      "title": "Data schema and registry implementation placeholder",
+      "design_section": "data_spec:0.2,0.5,16",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [],
+      "scene_paths": [],
+      "test_ids": [
+        "SUITE-DATA-STATIC"
+      ],
+      "dependencies": [
+        "TASK-P0-BOOTSTRAP-001"
+      ],
+      "status": "NOT_STARTED",
+      "owner": "codex",
+      "acceptance": "Future task placeholder only.",
+      "last_updated": "2026-07-15",
+      "notes": "Do not implement until CURRENT.md makes this the active task."
+    }
+  ]
+}

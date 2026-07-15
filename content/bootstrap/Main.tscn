@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://xiantu_bootstrap_main"]
+
+[ext_resource type="Script" path="res://content/bootstrap/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://core/boot/boot_manager.gd" id="2_boot"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="BootManager" type="Node" parent="."]
+script = ExtResource("2_boot")

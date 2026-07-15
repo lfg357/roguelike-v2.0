@@ -18,7 +18,7 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: P0_PERFORMANCE_READY_PLAYTEST_BLOCKED
+project_state: P0_PLAYABLE_UX_READY_PLAYTEST_BLOCKED
 current_phase: P0
 current_subphase: P0_PLAYTEST_NEXT
 phase_gate: P0_GATE_BLOCKED
@@ -112,7 +112,8 @@ rollback: Revert TASK-P0-PERFORMANCE-001 commit to return to P0_SAVE_READY_PERFO
 | 12 | `TASK-P0-SESSION-001` | P0 playable session skeleton from dungeon navigation to Boss settlement | QA blockers | `SUITE-SESSION-P0` | `DONE` |
 | 13 | `TASK-P0-SAVE-001` | P0 save/load core for session state persistence | 12 | `SUITE-SAVE-CORE` | `DONE` |
 | 14 | `TASK-P0-PERFORMANCE-001` | P0 performance smoke/soak runner and metrics report | 13 | `SUITE-PERFORMANCE-P0` | `DONE` |
-| 15 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 14 | `SUITE-P0-GATE` | `NEXT` |
+| 15 | `TASK-P0-PLAYABLE-UX-001` | P0 human-verifiable playable UX pass before formal Playtest | 14 | `SUITE-PLAYABLE-UX-P0` | `DONE` |
+| 16 | `TASK-P0-PLAYTEST-001` | P0 playtest/gate scoring evidence and final P0 gate audit | 15 | `SUITE-P0-GATE` | `NEXT` |
 
 任务不得自动跳级。前一任务未达到验收条件时，后一任务最多进行不改变运行时的设计准备。
 
@@ -185,6 +186,11 @@ completed:
       - REQ-P0-PERFORMANCE-001
     summary: Added P0 headless performance smoke runner, metrics extraction, startup/session/save/node-count thresholds, performance report, and impacted save/session/bootstrap regressions.
     completed_at: 2026-07-15
+  - task_id: TASK-P0-PLAYABLE-UX-001
+    requirement_ids:
+      - REQ-P0-PLAYABLE-UX-001
+    summary: Added minimum human-verifiable P0 HUD, attack/confirm feedback, room state, exit guidance, combat log, Boss settlement readability, and playable UX regression coverage.
+    completed_at: 2026-07-15
 partial:
   - task_id: TASK-P0-QA-001
     requirement_ids:
@@ -243,38 +249,40 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001
-  report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+  run_id: RUN-20260715-PLAYABLE-UX-TASK-P0-PLAYABLE-UX-001
+  report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md
   suites_requested:
-    - SUITE-PERFORMANCE-P0
-    - save_session_bootstrap_regression
+    - SUITE-PLAYABLE-UX-P0
+    - save_session_performance_bootstrap_regression
   suites_executed:
-    - SUITE-PERFORMANCE-P0
-    - SUITE-SAVE-CORE
+    - SUITE-PLAYABLE-UX-P0
     - SUITE-SESSION-P0
+    - SUITE-SAVE-CORE
+    - SUITE-PERFORMANCE-P0
     - SUITE-P0-BOOTSTRAP
-  passed: 17
+  passed: 23
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md
 last_changed_files:
   - production_registry.json
   - CURRENT.md
-  - tests/performance/test_performance_p0.gd
-  - tools/run_performance_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/results.json
-  - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
+  - gameplay/dungeon/dungeon_runtime.gd
+  - tests/integration/test_playable_ux_p0.gd
+  - tools/run_playable_ux_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/results.json
   - test_reports/latest/test_report.md
   - test_reports/latest/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Performance, Save, Session, and Bootstrap regressions passed, but P0 Gate remains blocked.
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Playable UX, Session, Save, Performance, and Bootstrap regressions passed, but P0 Gate remains blocked until formal Playtest/gate scoring.
 known_issues:
   - No P0 Playtest/gate scoring evidence exists yet.
-  - Session is a playable placeholder skeleton only: room clear, Boss defeat, and settlement are test/placeholder-driven; no full reward choice UX is claimed.
+  - Runtime is now human-verifiable with placeholder HUD/attack/room/Boss feedback, but no full reward choice UX, balance approval, final art, or formal Playtest pass is claimed.
 technical_debt:
+  - Playable UX is implemented as a minimum HUD/log layer over placeholder scenes; it should be replaced or refined by later UI/art tasks after P0 Gate decisions.
   - Performance test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
   - Performance coverage is headless smoke/short-soak only; release-grade profiling remains future work.
   - Save Core is local-only and P0 schema-only; cloud sync, accounts, release migration framework, and save UI remain outside current scope.
@@ -286,33 +294,32 @@ technical_debt:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-PERFORMANCE-001
+  task_id: TASK-P0-PLAYABLE-UX-001
   result: DONE
-  summary: P0 Performance smoke completed. Godot headless Performance, Save, Session, and Bootstrap regressions ran with 17 passes and 0 failures. P0 Gate remains blocked by missing Playtest/gate scoring.
+  summary: P0 Playable UX pass completed. Godot headless Playable UX, Session, Save, Performance, and Bootstrap regressions ran with 23 passes and 0 failures. P0 Gate remains blocked by missing formal Playtest/gate scoring.
   changed_files:
     - production_registry.json
     - CURRENT.md
-    - tests/performance/test_performance_p0.gd
-    - tools/run_performance_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/results.json
-    - test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
+    - gameplay/dungeon/dungeon_runtime.gd
+    - tests/integration/test_playable_ux_p0.gd
+    - tools/run_playable_ux_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/results.json
     - test_reports/latest/test_report.md
     - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-PERFORMANCE-TASK-P0-PERFORMANCE-001
-    report_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md
-    metric_path: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json
-    suites_requested: [SUITE-PERFORMANCE-P0, save_session_bootstrap_regression]
-    passed: 17
+    run_id: RUN-20260715-PLAYABLE-UX-TASK-P0-PLAYABLE-UX-001
+    report_path: test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md
+    suites_requested: [SUITE-PLAYABLE-UX-P0, save_session_performance_bootstrap_regression]
+    passed: 23
     failed: 0
     blocked: 0
     skipped: 0
     not_run: 0
   blockers:
-    - SUITE-P0-GATE missing Playtest/gate scoring.
+    - SUITE-P0-GATE still missing formal Playtest/gate scoring.
   next_task_id: TASK-P0-PLAYTEST-001
-  resume_instructions: Start TASK-P0-PLAYTEST-001 next. Do not mark P0 Gate passed unless Playtest/gate scoring evidence exists and passes.
+  resume_instructions: Start TASK-P0-PLAYTEST-001 next using the new playable HUD/attack/room/Boss feedback. Do not mark P0 Gate passed unless Playtest/gate scoring evidence exists and passes.
 ```
 
 ## 9. 新会话恢复协议

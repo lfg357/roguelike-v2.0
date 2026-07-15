@@ -27,6 +27,13 @@ var autosave_enabled := true
 var map_layer: Node2D
 var room_layer: Node2D
 var status_label: Label
+var hud_layer: CanvasLayer
+var objective_label: Label
+var controls_label: Label
+var room_state_label: Label
+var combat_log_label: Label
+var exit_hint_label: Label
+var combat_log_lines: Array[String] = []
 
 
 func _ready() -> void:
@@ -85,19 +92,25 @@ func confirm_current_room() -> bool:
 	match str(node.get("type", "")):
 		"MONSTER", "ELITE":
 			if active_room != null and active_room.has_method("clear_alive_enemies_with_player_attack"):
-				active_room.clear_alive_enemies_with_player_attack(3)
+				var before_count := _get_alive_enemy_count()
+				var hit_count: int = active_room.clear_alive_enemies_with_player_attack(3)
 				_mark_current_node_cleared()
+				_push_combat_log("Attack confirmed: combo 3 hit %d/%d enemies. Room cleared, exits unlocked." % [hit_count, before_count])
 				_refresh_status_label()
+				_refresh_playable_hud()
 				if autosave_enabled:
 					save_current_session()
 				return true
 		"BOSS":
 			if active_room != null and active_room.has_method("force_defeat_for_test"):
+				_push_combat_log("Boss attack confirmed: tutorial boss defeated, settlement opened.")
 				active_room.force_defeat_for_test()
 				return session_state == "settlement"
 		_:
 			_mark_current_node_cleared()
+			_push_combat_log("%s confirmed. Exits are open." % str(node.get("type", "ROOM")))
 			_refresh_status_label()
+			_refresh_playable_hud()
 			if autosave_enabled:
 				save_current_session()
 			return true
@@ -139,6 +152,16 @@ func get_session_summary() -> Dictionary:
 	}
 
 
+func get_playable_status() -> Dictionary:
+	return {
+		"objective": objective_label.text if objective_label != null else "",
+		"controls": controls_label.text if controls_label != null else "",
+		"room_state": room_state_label.text if room_state_label != null else "",
+		"combat_log": combat_log_label.text if combat_log_label != null else "",
+		"exit_hint": exit_hint_label.text if exit_hint_label != null else "",
+	}
+
+
 func set_save_path(path: String) -> void:
 	save_path = path
 
@@ -170,7 +193,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			move_in_direction(Vector2i.UP)
 		KEY_DOWN, KEY_S:
 			move_in_direction(Vector2i.DOWN)
-		KEY_ENTER, KEY_SPACE:
+		KEY_ENTER, KEY_SPACE, KEY_J, KEY_F:
 			confirm_current_room()
 
 
@@ -181,6 +204,8 @@ func _build_runtime_nodes() -> void:
 		room_layer.queue_free()
 	if status_label != null:
 		status_label.queue_free()
+	if hud_layer != null:
+		hud_layer.queue_free()
 
 	map_layer = Node2D.new()
 	map_layer.name = "DungeonMap"
@@ -188,10 +213,7 @@ func _build_runtime_nodes() -> void:
 	room_layer = Node2D.new()
 	room_layer.name = "RoomLayer"
 	add_child(room_layer)
-	status_label = Label.new()
-	status_label.name = "DebugStatus"
-	status_label.position = Vector2(24, 20)
-	add_child(status_label)
+	_build_playable_hud()
 
 	var camera := Camera2D.new()
 	camera.name = "RuntimeCamera"
@@ -246,11 +268,12 @@ func _refresh_room() -> void:
 	else:
 		active_room = _make_placeholder_room(node["type"])
 		room_layer.add_child(active_room)
+	_refresh_playable_hud()
 
 
 func _refresh_status_label() -> void:
 	var node := get_current_node()
-	status_label.text = "Seed %s | %s | exits: %d | state: %s\nArrows/WASD move after clear, Enter/Space clears placeholder room" % [
+	status_label.text = "Seed %s | %s | exits: %d | state: %s" % [
 		layout["seed"],
 		node.get("type", ""),
 		get_available_exits().size(),
@@ -280,7 +303,12 @@ func _on_boss_defeated(settlement: Dictionary) -> void:
 	_mark_current_node_cleared()
 	settlement_payload = settlement
 	session_state = "settlement"
+	_push_combat_log("Stage clear: Stone +%d, reward %s." % [
+		int(settlement_payload.get("stone_reward", 0)),
+		str(settlement_payload.get("guaranteed_reward_tier", "")),
+	])
 	_refresh_status_label()
+	_refresh_playable_hud()
 	if autosave_enabled:
 		save_current_session()
 	session_settled.emit(settlement_payload)
@@ -321,6 +349,132 @@ func _make_placeholder_room(node_type: String) -> Node2D:
 	label.position = Vector2(112, 72)
 	root.add_child(label)
 	return root
+
+
+func _build_playable_hud() -> void:
+	hud_layer = CanvasLayer.new()
+	hud_layer.name = "PlayableHUD"
+	add_child(hud_layer)
+
+	var top_panel := ColorRect.new()
+	top_panel.name = "TopPanel"
+	top_panel.position = Vector2(24, 18)
+	top_panel.size = Vector2(820, 118)
+	top_panel.color = Color(0.06, 0.07, 0.07, 0.84)
+	hud_layer.add_child(top_panel)
+
+	objective_label = _make_hud_label("ObjectiveLabel", Vector2(42, 30), Vector2(780, 24), 18)
+	hud_layer.add_child(objective_label)
+	controls_label = _make_hud_label("ControlsLabel", Vector2(42, 58), Vector2(780, 22), 15)
+	hud_layer.add_child(controls_label)
+	room_state_label = _make_hud_label("RoomStateLabel", Vector2(42, 84), Vector2(780, 22), 15)
+	hud_layer.add_child(room_state_label)
+	exit_hint_label = _make_hud_label("ExitHintLabel", Vector2(42, 108), Vector2(780, 22), 14)
+	hud_layer.add_child(exit_hint_label)
+
+	var log_panel := ColorRect.new()
+	log_panel.name = "CombatLogPanel"
+	log_panel.position = Vector2(24, 540)
+	log_panel.size = Vector2(820, 100)
+	log_panel.color = Color(0.04, 0.05, 0.05, 0.80)
+	hud_layer.add_child(log_panel)
+
+	combat_log_label = _make_hud_label("CombatLogLabel", Vector2(42, 554), Vector2(780, 72), 14)
+	combat_log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hud_layer.add_child(combat_log_label)
+
+	status_label = _make_hud_label("DebugStatus", Vector2(880, 24), Vector2(360, 24), 13)
+	hud_layer.add_child(status_label)
+
+
+func _make_hud_label(label_name: String, label_position: Vector2, label_size: Vector2, font_size: int) -> Label:
+	var label := Label.new()
+	label.name = label_name
+	label.position = label_position
+	label.size = label_size
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", Color(0.94, 0.94, 0.88, 1.0))
+	label.clip_text = true
+	return label
+
+
+func _refresh_playable_hud() -> void:
+	if objective_label == null:
+		return
+	var node := get_current_node()
+	var node_type := str(node.get("type", "UNKNOWN"))
+	var alive_count := _get_alive_enemy_count()
+	if session_state == "settlement":
+		objective_label.text = "Stage Clear - P0 tutorial floor complete"
+		controls_label.text = "Verify: settlement payload is visible and autosave has completed."
+		room_state_label.text = "Settlement: Stone +%d | Reward %s | Next %s" % [
+			int(settlement_payload.get("stone_reward", 0)),
+			str(settlement_payload.get("guaranteed_reward_tier", "")),
+			str(settlement_payload.get("next_floor_preview", "")),
+		]
+		exit_hint_label.text = "P0 Gate still requires formal Playtest scoring; this screen is not final art."
+	elif node_type in ["MONSTER", "ELITE"]:
+		objective_label.text = "Objective: clear the %s room" % node_type
+		controls_label.text = "Move: WASD/Arrows after clear | Attack/Confirm: J, F, Enter, or Space"
+		room_state_label.text = "Room: %s | Enemies alive: %d | Door: %s" % [
+			node_type,
+			alive_count,
+			"open" if can_leave_current_room() else "locked",
+		]
+		exit_hint_label.text = _exit_hint_text()
+	elif node_type == "BOSS":
+		objective_label.text = "Objective: defeat Tutorial Boss - Jinjia General"
+		controls_label.text = "Attack/Confirm: J, F, Enter, or Space"
+		room_state_label.text = "Boss room: %s | Gate: %s" % [
+			active_room.get_phase() if active_room != null and active_room.has_method("get_phase") else "ready",
+			"settlement" if session_state == "settlement" else "locked",
+		]
+		exit_hint_label.text = "Defeat the boss to open the P0 settlement panel."
+	else:
+		objective_label.text = "Objective: resolve %s room" % node_type
+		controls_label.text = "Confirm: J, F, Enter, or Space | Move after clear: WASD/Arrows"
+		room_state_label.text = "Room: %s | Exits: %d | Seed: %s" % [node_type, get_available_exits().size(), layout.get("seed", "")]
+		exit_hint_label.text = _exit_hint_text()
+	combat_log_label.text = "\n".join(combat_log_lines)
+
+
+func _push_combat_log(message: String) -> void:
+	combat_log_lines.append(message)
+	while combat_log_lines.size() > 4:
+		combat_log_lines.pop_front()
+
+
+func _get_alive_enemy_count() -> int:
+	if active_room != null and active_room.has_method("get_alive_enemies"):
+		return active_room.get_alive_enemies().size()
+	return 0
+
+
+func _exit_hint_text() -> String:
+	if not can_leave_current_room():
+		return "Exit locked: clear or confirm this room first."
+	var exits := get_available_exits()
+	if exits.is_empty():
+		return "No exits from this node."
+	var labels: Array[String] = []
+	var current := get_current_node()
+	for node_id in exits:
+		var node: Dictionary = layout["nodes"].get(node_id, {})
+		var delta := Vector2i(int(node.get("x", 0)) - int(current.get("x", 0)), int(node.get("y", 0)) - int(current.get("y", 0)))
+		labels.append("%s %s" % [_direction_name(delta), str(node.get("type", "ROOM"))])
+	return "Open exits: %s" % ", ".join(labels)
+
+
+func _direction_name(delta: Vector2i) -> String:
+	if delta == Vector2i.LEFT:
+		return "Left"
+	if delta == Vector2i.RIGHT:
+		return "Right"
+	if delta == Vector2i.UP:
+		return "Up"
+	if delta == Vector2i.DOWN:
+		return "Down"
+	return "Linked"
 
 
 func _type_color(node_type: String) -> Color:

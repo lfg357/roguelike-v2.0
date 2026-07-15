@@ -594,6 +594,49 @@
       "acceptance": "P0 headless performance smoke runner captures startup, session path, frame wait, node count, and save/load metrics; required save/session/bootstrap regressions pass. This is not a release-grade profiler pass and does not claim Playtest gate scoring.",
       "last_updated": "2026-07-15",
       "notes": "Report: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/test_report.md. Metrics: test_reports/2026-07-15/TASK-P0-PERFORMANCE-001/metrics/performance_metrics.json. P0 Gate remains incomplete until Playtest/gate scoring passes."
+    },
+    {
+      "requirement_id": "REQ-P0-PLAYABLE-UX-001",
+      "task_id": "TASK-P0-PLAYABLE-UX-001",
+      "phase": "P0",
+      "system": "playable_ux",
+      "title": "P0 human-verifiable playable UX pass",
+      "design_section": "main_spec:2.3,3.2,20.1,20.8,21.1,23.5,F.1.12; testing:5,9.2,10",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_dungeon_grid",
+        "placeholder_enemy_body",
+        "placeholder_boss_body",
+        "placeholder_stage_clear_panel"
+      ],
+      "code_modules": [
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://tests/integration/test_playable_ux_p0.gd",
+        "res://tools/run_playable_ux_tests.ps1"
+      ],
+      "scene_paths": [
+        "res://content/bootstrap/Main.tscn",
+        "res://gameplay/rooms/SingleCombatRoom.tscn",
+        "res://gameplay/bosses/TutorialBossRoom.tscn"
+      ],
+      "test_ids": [
+        "TEST-UX-HUD-001",
+        "TEST-UX-ATTACK-002",
+        "TEST-UX-ENEMY-FEEDBACK-003",
+        "TEST-UX-ROOM-GUIDE-004",
+        "TEST-UX-BOSS-SETTLEMENT-005",
+        "TEST-UX-PLAYTEST-BLOCKER-006",
+        "TEST-UX-BOOTSTRAP-007"
+      ],
+      "dependencies": [
+        "TASK-P0-PERFORMANCE-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Runtime exposes readable HUD, attack/confirm controls, enemy clear feedback, exit guidance, Boss settlement feedback, and required UX/session/save/performance/bootstrap regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "Report: test_reports/2026-07-15/TASK-P0-PLAYABLE-UX-001/test_report.md. This corrects the prior implementation drift where the session skeleton was technically navigable but not sufficiently human-verifiable. P0 Gate still requires formal Playtest/gate scoring."
     }
   ]
 }

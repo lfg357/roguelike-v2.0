@@ -1,0 +1,50 @@
+﻿{
+    "test_run_id":  "RUN-20260715-PLAYER-TASK-P0-PLAYER-001",
+    "task_id":  "TASK-P0-PLAYER-001",
+    "spec_set_version":  "6.0",
+    "git_commit":  null,
+    "build_id":  null,
+    "data_snapshot":  "data/registry/data_registry.json",
+    "suites_requested":  [
+                             "SUITE-PLAYER-COMPONENT-P0",
+                             "SUITE-PLAYER-MOVEMENT-P0",
+                             "SUITE-P0-BOOTSTRAP"
+                         ],
+    "suites_executed":  [
+                            "SUITE-PLAYER-COMPONENT-P0",
+                            "SUITE-PLAYER-MOVEMENT-P0",
+                            "SUITE-P0-BOOTSTRAP"
+                        ],
+    "tests_total":  5,
+    "passed":  5,
+    "failed":  0,
+    "blocked":  0,
+    "skipped":  0,
+    "not_run":  0,
+    "duration_seconds":  0,
+    "environment":  {
+                        "os":  "Microsoft Windows NT 10.0.26200.0",
+                        "godot_exe":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe"
+                    },
+    "report_path":  "test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md",
+    "conclusion":  "PASS",
+    "passed_ids":  [
+                       "TEST-PLAYER-COMPONENT-001",
+                       "TEST-PLAYER-STATE-004",
+                       "TEST-PLAYER-MOVEMENT-002",
+                       "TEST-PLAYER-FACING-003",
+                       "TEST-PLAYER-BOOTSTRAP-005"
+                   ],
+    "failed_ids":  [
+
+                   ],
+    "blocked_ids":  [
+
+                    ],
+    "skipped_ids":  [
+
+                    ],
+    "not_run_ids":  [
+
+                    ]
+}

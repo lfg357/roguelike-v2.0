@@ -70,6 +70,69 @@
       "acceptance": "DataRecordHeader schema, P0 data registry manifest, registry loader, ID/reference/phase validation, and SUITE-DATA-STATIC report exist.",
       "last_updated": "2026-07-15",
       "notes": "P0 data registry contains only registry_p0_data_manifest; no gameplay values, content pools, P1, or P2 runtime data enabled. Report: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-PLAYER-YAN-001",
+      "task_id": "TASK-P0-PLAYER-001",
+      "phase": "P0",
+      "system": "player",
+      "title": "Yan Wugui placeholder player movement and state skeleton",
+      "design_section": "main_spec:2.4,23.2,27.1,27.3,A.1; data_spec:3.1,4",
+      "data_ids": [
+        "char_yan_wugui"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/characters/player_state.gd",
+        "res://gameplay/characters/player_movement.gd",
+        "res://gameplay/characters/yan_wugui_player.gd"
+      ],
+      "scene_paths": [
+        "res://gameplay/characters/YanWuguiPlayer.tscn"
+      ],
+      "test_ids": [
+        "TEST-PLAYER-COMPONENT-001",
+        "TEST-PLAYER-MOVEMENT-002",
+        "TEST-PLAYER-FACING-003",
+        "TEST-PLAYER-STATE-004",
+        "TEST-PLAYER-BOOTSTRAP-005"
+      ],
+      "dependencies": [
+        "TASK-P0-BOOTSTRAP-001",
+        "TASK-P0-DATA-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Yan Wugui placeholder scene instantiates, movement uses registered move_speed=230px/s, facing and idle/run/hurt/dead state skeleton pass tests, and bootstrap regression passes.",
+      "last_updated": "2026-07-15",
+      "notes": "Geometric placeholder only; no final art, combat, attack hitbox, damage, dodge iframe, or cooldown behavior claimed. Report: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-COMBAT-YAN-001",
+      "task_id": "TASK-P0-COMBAT-001",
+      "phase": "P0",
+      "system": "combat",
+      "title": "Yan Wugui three-hit attack, hitbox, damage, hurt, dodge, and feedback timeline placeholder",
+      "design_section": "main_spec:TBD; data_spec:TBD",
+      "data_ids": [],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [],
+      "scene_paths": [],
+      "test_ids": [
+        "SUITE-COMBAT-CORE"
+      ],
+      "dependencies": [
+        "TASK-P0-PLAYER-001"
+      ],
+      "status": "NOT_STARTED",
+      "owner": "codex",
+      "acceptance": "Future task placeholder only.",
+      "last_updated": "2026-07-15",
+      "notes": "Do not implement until CURRENT.md makes this the active task."
     }
   ]
 }

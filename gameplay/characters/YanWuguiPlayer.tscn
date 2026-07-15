@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://yan_wugui_player_placeholder"]
+
+[ext_resource type="Script" path="res://gameplay/characters/yan_wugui_player.gd" id="1_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 18.0
+
+[sub_resource type="Gradient" id="Gradient_body"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.109804, 0.12549, 0.12549, 1, 0.482353, 0.741176, 0.701961, 1)
+
+[node name="YanWuguiPlayer" type="CharacterBody2D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="BodyRenderer" type="Node2D" parent="."]
+
+[node name="Shadow" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.025, 0.025, 0.025, 0.36)
+polygon = PackedVector2Array(-20, 8, -12, 14, 12, 14, 20, 8, 12, 4, -12, 4)
+
+[node name="Body" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.48, 0.74, 0.7, 1)
+polygon = PackedVector2Array(0, -34, 16, -12, 11, 12, 0, 22, -11, 12, -16, -12)
+
+[node name="FacingMark" type="Polygon2D" parent="BodyRenderer"]
+color = Color(0.86, 0.76, 0.48, 1)
+polygon = PackedVector2Array(5, -10, 21, -3, 5, 4)

@@ -41,9 +41,61 @@
       "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
       "registry_version": "0.1.0",
       "current_enabled_phase": "P0",
-      "record_count": 1,
+      "record_count": 2,
       "content_pool_ids": [],
       "requires_data_ids": []
+    },
+    {
+      "id": "char_yan_wugui",
+      "schema": "CharacterData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-PLAYER-YAN-001"
+      ],
+      "design_sections": [
+        "data_spec:3.1",
+        "data_spec:4",
+        "main_spec:A.1"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body"
+      ],
+      "code_modules": [
+        "res://gameplay/characters/yan_wugui_player.gd",
+        "res://gameplay/characters/player_movement.gd",
+        "res://gameplay/characters/player_state.gd"
+      ],
+      "test_ids": [
+        "TEST-PLAYER-COMPONENT-001",
+        "TEST-PLAYER-MOVEMENT-002",
+        "TEST-PLAYER-FACING-003",
+        "TEST-PLAYER-STATE-004"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 Yan Wugui gameplay identity and base movement data only; combat, dodge, final art, and animation data remain out of scope.",
+      "max_hp": 100,
+      "attack": 10,
+      "attack_speed": 1.5,
+      "move_speed": 230,
+      "crit_rate": 0.08,
+      "crit_damage": 1.5,
+      "armor": 8,
+      "dodge_cooldown": 1.5,
+      "dodge_iframe": 0.5,
+      "dodge_distance": 120,
+      "hurt_iframe": 0.3,
+      "poise_max": 60,
+      "tenacity": 0.1,
+      "element_mastery": 100,
+      "requires_data_ids": [],
+      "content_pool_ids": []
     }
   ]
 }

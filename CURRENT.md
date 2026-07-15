@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: DATA_READY
+project_state: PLAYER_READY
 current_phase: P0
-current_subphase: P0_PLAYER_READY_TO_START
-phase_gate: DATA_STATIC_PASSED
-current_task_id: TASK-P0-PLAYER-001
+current_subphase: P0_COMBAT_READY_TO_START
+phase_gate: PLAYER_COMPONENT_PASSED
+current_task_id: TASK-P0-COMBAT-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: false
@@ -60,18 +60,19 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-PLAYER-001
-objective: 实现燕无归占位角色、移动、朝向和状态机骨架
+task_id: TASK-P0-COMBAT-001
+objective: 实现三段普攻、Hitbox、伤害、受击、闪避和反馈时间轴
 requirement_ids:
-  - REQ-PLAYER-YAN-001
+  - REQ-COMBAT-YAN-001
 allowed_scope:
-  - create_placeholder_player_scene
-  - create_player_movement_component
-  - create_player_facing_logic
-  - create_player_state_machine_skeleton
-  - create_player_component_tests
-  - create_player_movement_tests
-  - run_bootstrap_regression
+  - create_attack_timeline_data
+  - create_hitbox_skeleton
+  - create_damage_pipeline_skeleton
+  - create_hurt_state_integration
+  - create_dodge_skeleton
+  - create_feedback_timeline_skeleton
+  - create_combat_core_tests
+  - run_player_and_bootstrap_regression
   - update_production_registry
   - update_current
 forbidden_scope:
@@ -81,20 +82,19 @@ forbidden_scope:
   - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - res://gameplay/characters/
-  - res://tests/component/
-  - player component/movement/startup regression report paths to be determined by TASK-P0-PLAYER-001 contract
+  - combat module paths to be determined by TASK-P0-COMBAT-001 contract
+  - tests for SUITE-COMBAT-CORE
+  - combat test report path to be determined by TASK-P0-COMBAT-001 contract
 required_test_suites:
-  - player_component_tests
-  - player_movement_tests
-  - startup_regression
+  - SUITE-COMBAT-CORE
+  - player_and_bootstrap_regression
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_PLAYER_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_COMBAT_001_CONTRACT
 acceptance:
-  - 下一轮必须先读取玩家相关主设计/数据规格/TESTING章节并声明完整合同
+  - 下一轮必须先读取战斗相关主设计/数据规格/TESTING章节并声明完整合同
   - 不得在未声明合同前实现战斗、敌人、迷宫、P1或P2内容
-  - 必须实际运行玩家组件/移动/启动回归测试并保存报告
-rollback: 下一轮任务尚未开始；无需回滚本轮Data成果
+  - 必须实际运行SUITE-COMBAT-CORE和必要回归测试并保存报告
+rollback: 下一轮任务尚未开始；无需回滚本轮Player成果
 ```
 
 ## 4. 从零开发任务队列
@@ -129,10 +129,15 @@ completed:
       - REQ-DATA-REGISTRY-001
     summary: 创建通用数据Schema、P0数据Registry清单、DataRegistry加载/校验器和SUITE-DATA-STATIC测试报告
     completed_at: 2026-07-15
+  - task_id: TASK-P0-PLAYER-001
+    requirement_ids:
+      - REQ-PLAYER-YAN-001
+    summary: 创建燕无归占位角色场景、移动/朝向/状态机骨架，并通过玩家组件、移动和启动回归测试
+    completed_at: 2026-07-15
 partial: []
 blocked: []
 next_tasks:
-  - task_id: TASK-P0-PLAYER-001
+  - task_id: TASK-P0-COMBAT-001
     status: NEXT
     note: 仅登记下一任务；本轮不得自动执行
 do_not_touch:
@@ -179,30 +184,37 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-DATA-TASK-P0-DATA-001
-  report_path: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
+  run_id: RUN-20260715-PLAYER-TASK-P0-PLAYER-001
+  report_path: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
   suites_requested:
-    - SUITE-DATA-STATIC
+    - SUITE-PLAYER-COMPONENT-P0
+    - SUITE-PLAYER-MOVEMENT-P0
+    - SUITE-P0-BOOTSTRAP
   suites_executed:
-    - SUITE-DATA-STATIC
+    - SUITE-PLAYER-COMPONENT-P0
+    - SUITE-PLAYER-MOVEMENT-P0
+    - SUITE-P0-BOOTSTRAP
   passed: 5
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
 last_changed_files:
+  - project.godot
   - production_registry.json
-  - core/registry/data_registry.gd
-  - data/schemas/data_record_header.schema.json
-  - data/schemas/data_registry_manifest.schema.json
   - data/registry/data_registry.json
-  - tests/data/test_data_static.gd
-  - tools/run_data_static_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-DATA-001/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless data static tests passed on 2026-07-15
+  - gameplay/characters/player_state.gd
+  - gameplay/characters/player_movement.gd
+  - gameplay/characters/yan_wugui_player.gd
+  - gameplay/characters/YanWuguiPlayer.tscn
+  - tests/component/test_player_component.gd
+  - tests/component/test_player_movement.gd
+  - tools/run_player_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-PLAYER-001/results.json
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless player, data static, and bootstrap regression tests passed on 2026-07-15
 known_issues:
   - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
   - No exported runtime build exists yet.
@@ -230,30 +242,33 @@ tooling:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-DATA-001
+  task_id: TASK-P0-PLAYER-001
   result: PASS
-  summary: 通用数据Schema、P0数据Registry清单、DataRegistry加载/校验器和SUITE-DATA-STATIC报告已完成
+  summary: 燕无归占位角色场景、移动/朝向/状态机骨架已完成，并通过玩家组件、移动和启动回归测试
   changed_files:
+    - project.godot
     - production_registry.json
-    - core/registry/data_registry.gd
-    - data/schemas/data_record_header.schema.json
-    - data/schemas/data_registry_manifest.schema.json
     - data/registry/data_registry.json
-    - tests/data/test_data_static.gd
-    - tools/run_data_static_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-DATA-001/results.json
+    - gameplay/characters/player_state.gd
+    - gameplay/characters/player_movement.gd
+    - gameplay/characters/yan_wugui_player.gd
+    - gameplay/characters/YanWuguiPlayer.tscn
+    - tests/component/test_player_component.gd
+    - tests/component/test_player_movement.gd
+    - tools/run_player_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-PLAYER-001/results.json
   tests:
-    run_id: RUN-20260715-DATA-TASK-P0-DATA-001
-    report_path: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
-    suites_requested: [SUITE-DATA-STATIC]
-    suites_executed: [SUITE-DATA-STATIC]
+    run_id: RUN-20260715-PLAYER-TASK-P0-PLAYER-001
+    report_path: test_reports/2026-07-15/TASK-P0-PLAYER-001/test_report.md
+    suites_requested: [SUITE-PLAYER-COMPONENT-P0, SUITE-PLAYER-MOVEMENT-P0, SUITE-P0-BOOTSTRAP]
+    suites_executed: [SUITE-PLAYER-COMPONENT-P0, SUITE-PLAYER-MOVEMENT-P0, SUITE-P0-BOOTSTRAP]
     passed:
-      - TEST-DATA-SCHEMA-001
-      - TEST-DATA-ID-002
-      - TEST-DATA-REFERENCES-003
-      - TEST-DATA-PHASE-004
-      - TEST-DATA-REGISTRY-005
+      - TEST-PLAYER-COMPONENT-001
+      - TEST-PLAYER-STATE-004
+      - TEST-PLAYER-MOVEMENT-002
+      - TEST-PLAYER-FACING-003
+      - TEST-PLAYER-BOOTSTRAP-005
     failed: []
     blocked: []
     skipped: []
@@ -262,9 +277,10 @@ handoff:
     - GitHub PR creation unavailable because gh CLI is not installed.
     - GitHub connector did not list lfg357 repositories during audit.
     - User-level Skill validator quick_validate.py is blocked by missing PyYAML; custom helper scripts passed.
+    - Player uses geometric placeholder only; no final art, combat, dodge iframe, or damage behavior is claimed.
   blockers: []
-  next_task_id: TASK-P0-PLAYER-001
-  resume_instructions: 读取AGENTS、CURRENT、主设计玩家/移动相关章节、数据规格相关P0记录和TESTING中的玩家组件/移动/启动回归要求后，执行TASK-P0-PLAYER-001；不得自动启用P1/P2
+  next_task_id: TASK-P0-COMBAT-001
+  resume_instructions: 读取AGENTS、CURRENT、主设计战斗/攻击链相关章节、数据规格AttackData/燕无归普攻章节和TESTING中的SUITE-COMBAT-CORE要求后，执行TASK-P0-COMBAT-001；不得自动启用P1/P2
 ```
 
 ## 9. 新会话恢复协议

@@ -1,24 +1,28 @@
-﻿# Data Static Test Report
+﻿# Player Component Test Report
 
-test_run_id: RUN-20260715-DATA-TASK-P0-DATA-001
-task_id: TASK-P0-DATA-001
+test_run_id: RUN-20260715-PLAYER-TASK-P0-PLAYER-001
+task_id: TASK-P0-PLAYER-001
 conclusion: PASS
 
 ## Requested
 
-- SUITE-DATA-STATIC
+- SUITE-PLAYER-COMPONENT-P0
+- SUITE-PLAYER-MOVEMENT-P0
+- SUITE-P0-BOOTSTRAP
 
 ## Executed
 
-- SUITE-DATA-STATIC
+- SUITE-PLAYER-COMPONENT-P0
+- SUITE-PLAYER-MOVEMENT-P0
+- SUITE-P0-BOOTSTRAP
 
 ## Passed
 
-- TEST-DATA-SCHEMA-001
-- TEST-DATA-ID-002
-- TEST-DATA-REFERENCES-003
-- TEST-DATA-PHASE-004
-- TEST-DATA-REGISTRY-005
+- TEST-PLAYER-COMPONENT-001
+- TEST-PLAYER-STATE-004
+- TEST-PLAYER-MOVEMENT-002
+- TEST-PLAYER-FACING-003
+- TEST-PLAYER-BOOTSTRAP-005
 
 
 ## Failed
@@ -39,9 +43,12 @@ conclusion: PASS
 
 ## Logs
 
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DATA-001\logs\godot_data_static.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-PLAYER-001\logs\player_component.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-PLAYER-001\logs\player_movement.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-PLAYER-001\logs\bootstrap_regression.log
 
 ## Risks
 
-- Data registry contains only the P0 manifest placeholder required for TASK-P0-DATA-001.
-- No gameplay values, content pools, P1, or P2 runtime data were enabled.
+- Player uses a geometric placeholder only; no final art asset is claimed.
+- Combat, attack hitboxes, damage, dodge iframe, and cooldown behavior remain out of scope.
+- Movement uses existing Yan Wugui move_speed=230px/s; no new gameplay tuning values were introduced.

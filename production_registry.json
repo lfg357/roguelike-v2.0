@@ -389,6 +389,54 @@
       "acceptance": "P0 weapon, relic, formation, and economy data pools plus deterministic evaluator pass build economy tests and required regressions.",
       "last_updated": "2026-07-15",
       "notes": "P0 build/economy skeleton only; final inventory UI, five-element plate drag/drop, shop UI, altar UI, save/session economy, final icons, and full player-driven reward choices are not claimed. Report: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-VISUAL-P0-001",
+      "task_id": "TASK-P0-VISUAL-001",
+      "phase": "P0",
+      "system": "visual",
+      "title": "P0 visual profile, preview, and VFX manager placeholder pipeline",
+      "design_section": "main_spec:29.1,29.2,29.3,F.1A,H",
+      "data_ids": [
+        "visual_profile_yan_wugui_placeholder",
+        "visual_profile_enemy_placeholder",
+        "visual_profile_boss_placeholder",
+        "vfx_profile_hit_t1_placeholder",
+        "visual_preview_p0_placeholder"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_yan_wugui_body",
+        "placeholder_enemy_body",
+        "placeholder_boss_body",
+        "placeholder_hit_t1"
+      ],
+      "code_modules": [
+        "res://presentation/visual/animation_clip_spec.gd",
+        "res://presentation/visual/entity_visual_profile.gd",
+        "res://presentation/visual/vfx_profile.gd",
+        "res://presentation/visual/vfx_manager.gd",
+        "res://presentation/visual/visual_preview.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://presentation/visual/VisualPreview.tscn"
+      ],
+      "test_ids": [
+        "TEST-VISUAL-PROFILE-001",
+        "TEST-VISUAL-PREVIEW-002",
+        "TEST-VISUAL-VFXMANAGER-003",
+        "TEST-VISUAL-PLACEHOLDER-004",
+        "TEST-VISUAL-BOOTSTRAP-005"
+      ],
+      "dependencies": [
+        "TASK-P0-BUILD-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "P0 placeholder visual profiles, preview scene, VFXManager registration/preload/spawn/release, placeholder scene checks, and required regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 visual pipeline skeleton only; no AI/concept/final art asset, animation sheet, formal VFX, audio, readability QA, or human visual acceptance is claimed. Report: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md"
     }
   ]
 }

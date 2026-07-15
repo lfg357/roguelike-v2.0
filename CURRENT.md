@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: BUILD_READY
+project_state: VISUAL_READY
 current_phase: P0
-current_subphase: P0_VISUAL_READY_TO_START
-phase_gate: BUILD_ECONOMY_PASSED
-current_task_id: TASK-P0-VISUAL-001
+current_subphase: P0_QA_READY_TO_START
+phase_gate: VISUAL_PIPELINE_PASSED
+current_task_id: TASK-P0-QA-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: false
@@ -60,41 +60,36 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-VISUAL-001
-objective: 建立Profile、Preview、VFXManager并接入通过验收的P0视觉资产
+task_id: TASK-P0-QA-001
+objective: Complete P0 gate QA after all P0 implementation tasks have passed their required automated suites.
 requirement_ids:
-  - REQ-VISUAL-P0-001
+  - REQ-P0-GATE-001
 allowed_scope:
-  - create_visual_profile_skeleton
-  - create_preview_scene_skeleton
-  - create_vfx_manager_skeleton
-  - connect_approved_placeholder_p0_visuals
-  - create_visual_loading_tests
-  - run_build_boss_dungeon_room_enemy_combat_bootstrap_regression
+  - run_p0_gate_tests
+  - verify_p0_task_reports
+  - verify_registry_and_current_consistency
+  - record_playtest_blockers_or_results
   - update_production_registry
   - update_current
 forbidden_scope:
-  - generate_or_claim_final_art_assets_without_visual_acceptance
-  - batch_generate_p1_or_p2_assets
-  - replace_placeholder_assets_with_unapproved_outputs
+  - implement_new_gameplay_systems
   - generate_or_claim_final_art_assets
   - enable_p1_or_p2_content
   - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - visual module paths to be determined by TASK-P0-VISUAL-001 contract
-  - tests for SUITE-VISUAL-P0
-  - visual test report path to be determined by TASK-P0-VISUAL-001 contract
+  - P0 gate QA report
+  - registry/current consistency result
+  - explicit playable verification status
 required_test_suites:
-  - SUITE-VISUAL-P0
-  - build_boss_dungeon_room_enemy_combat_bootstrap_regression
+  - SUITE-P0-GATE
 required_test_ids:
-  - TO_BE_DECLARED_BY_TASK_P0_VISUAL_001_CONTRACT
+  - TO_BE_DECLARED_BY_TASK_P0_QA_001_CONTRACT
 acceptance:
-  - 下一轮必须先读取视觉Profile、Preview、VFX、占位资产验收相关主设计、美术Prompt和TESTING章节并声明完整合同
-  - 不得把未验收AI图或概念图声明为正式资产
-  - 必须实际运行视觉装载测试和必要Build、Boss、迷宫、房间、敌人、战斗、启动回归并保存报告
-rollback: 下一轮任务尚未开始；无需回滚本轮Build成果
+  - Must read TESTING.md P0 gate requirements before writing.
+  - Must not expand beyond QA/gate verification without a new task.
+  - Must save actual test evidence and clearly distinguish PASS, FAIL, BLOCKED, SKIPPED, and NOT_RUN.
+rollback: Next task has not started; revert TASK-P0-VISUAL-001 commit to return to BUILD_READY.
 ```
 
 ## 4. 从零开发任务队列
@@ -164,12 +159,17 @@ completed:
       - REQ-BUILD-P0-001
     summary: 创建P0白板武器、燕无归5把正式武器、14件遗物、10条格局、基础灵石经济配置和Build经济评估器，并通过Build经济、Boss、迷宫、房间、敌人、战斗、数据和启动回归测试
     completed_at: 2026-07-15
+  - task_id: TASK-P0-VISUAL-001
+    requirement_ids:
+      - REQ-VISUAL-P0-001
+    summary: Created P0 placeholder visual profiles, VisualPreview scene, VFXProfile, VFXManager, registry links, and SUITE-VISUAL-P0 automated coverage; no final art or generated art asset is claimed.
+    completed_at: 2026-07-15
 partial: []
 blocked: []
 next_tasks:
-  - task_id: TASK-P0-VISUAL-001
+  - task_id: TASK-P0-QA-001
     status: NEXT
-    note: 仅登记下一任务；本轮不得自动执行
+    note: Registered only; do not execute automatically in the visual task handoff.
 do_not_touch:
   - AGENTS.md
   - TESTING.md
@@ -210,23 +210,17 @@ handoff
 
 状态值必须来自文件扫描、构建输出或测试结果。未验证内容使用`UNKNOWN`或`NOT_RUN`，不得推测为完成。
 
-## 7.1 初始测试状态
+## 7.1 Latest Test Status
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-BUILD-TASK-P0-BUILD-001
-  report_path: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
+  run_id: RUN-20260715-VISUAL-TASK-P0-VISUAL-001
+  report_path: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
   suites_requested:
-    - SUITE-BUILD-ECONOMY-P0
-    - SUITE-BOSS-P0
-    - SUITE-DUNGEON-SEED
-    - SUITE-ENEMY-ROOM
-    - SUITE-ENEMY-COMPONENT-P0
-    - SUITE-ENEMY-AI-P0
-    - SUITE-COMBAT-CORE
-    - SUITE-DATA-STATIC
-    - SUITE-P0-BOOTSTRAP
+    - SUITE-VISUAL-P0
+    - build_boss_dungeon_room_enemy_combat_bootstrap_regression
   suites_executed:
+    - SUITE-VISUAL-P0
     - SUITE-BUILD-ECONOMY-P0
     - SUITE-BOSS-P0
     - SUITE-DUNGEON-SEED
@@ -236,46 +230,40 @@ last_test_results:
     - SUITE-COMBAT-CORE
     - SUITE-DATA-STATIC
     - SUITE-P0-BOOTSTRAP
-  passed: 36
+  passed: 40
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
 last_changed_files:
   - production_registry.json
   - data/registry/data_registry.json
-  - gameplay/build/build_economy_evaluator.gd
-  - tests/integration/test_build_economy_p0.gd
-  - tools/run_build_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-BUILD-001/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Build economy, Boss, dungeon seed, combat room, enemy component/AI, combat core, data static, and bootstrap regression tests passed on 2026-07-15
+  - presentation/visual/animation_clip_spec.gd
+  - presentation/visual/entity_visual_profile.gd
+  - presentation/visual/vfx_profile.gd
+  - presentation/visual/vfx_manager.gd
+  - presentation/visual/visual_preview.gd
+  - presentation/visual/VisualPreview.tscn
+  - tests/visual/test_visual_p0.gd
+  - tools/run_visual_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-VISUAL-001/results.json
+  - test_reports/latest/test_report.md
+  - test_reports/latest/results.json
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless Visual, Build, Boss, dungeon seed, combat room, enemy component/AI, combat core, data static, and bootstrap regression tests passed on 2026-07-15
 known_issues:
   - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
   - No exported runtime build exists yet.
-  - GitHub connector tools are installed, but listing owner lfg357 returned no repositories in this session.
-  - skill-creator quick_validate.py could not run because PyYAML is not installed in the bundled Python environment.
+  - Visual task creates code-drawn placeholder pipeline only; final art still requires human-reviewed asset production and visual acceptance.
 technical_debt:
-  - Bootstrap test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Data static test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Combat test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Enemy test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Room test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Dungeon test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Boss test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Build test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
-  - Combat skeleton does not yet cover TESTING.md future integration scenarios requiring enemies/rooms/object pools: low FPS, pause/resume, target death, attacker death, and object pool reuse.
-  - Enemy skeleton does not yet implement projectile objects, shield-facing mitigation, room spawn pools, elite/Boss behavior, or economy pickup flow.
-  - Room skeleton does not yet implement dungeon graph transitions, reward pickup, interactive attack input, Boss rooms, or economy loop.
-  - Dungeon skeleton uses a debug map/runtime entry and placeholder START/BOSS rooms; formal minimap UI, save/session, rewards, and Boss battle remain later tasks.
-  - Boss skeleton uses placeholder phase/settlement flow; full skill AI, player-driven Boss combat, reward choice economy, save/session, final art, and audio remain later tasks.
-  - Build/economy skeleton provides data pools, pattern evaluation, and deterministic economy simulation only; inventory UI, drag/drop five-element plate, shop UI, altar UI, reward choice UI, save/session economy, and final icons remain later tasks.
+  - Visual test runner uses a fixed run id for this task; future test tooling should add timestamp granularity.
+  - Visual pipeline does not yet include final spritesheets, animation continuity QA, particle/audio assets, readability QA, performance budgets, or human art approval.
 tooling:
   user_skill:
     name: xiantu-task-executor
-    path: C:\Users\AdminLFG\.agents\skills\xiantu-task-executor
+    path: C:\\Users\\AdminLFG\\.agents\\skills\\xiantu-task-executor
     status: CREATED_USER_LEVEL
     validation:
       - verify_spec_set.py: PASS
@@ -284,78 +272,45 @@ tooling:
       - quick_validate.py: BLOCKED_MISSING_PYYAML
 ```
 
-文档生成或修改本身不等于工程测试通过；首次开发AI应先执行文档一致性检查，再创建工程并执行Bootstrap套件。
-
-## 8. 交接模板
+## 8. Handoff
 
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-BUILD-001
+  task_id: TASK-P0-VISUAL-001
   result: PASS
-  summary: P0 Build经济骨架已完成：白板武器、燕无归5把武器、14遗物、10格局、灵石经济配置、格局评估和经济模拟均通过自动测试
+  summary: P0 visual pipeline skeleton completed: placeholder EntityVisualProfile, AnimationClipSpec, VFXProfile, VFXManager, VisualPreview scene, data registry records, and automated visual coverage all passed. No final art, generated art asset, audio, or human visual acceptance is claimed.
   changed_files:
     - production_registry.json
     - data/registry/data_registry.json
-    - gameplay/build/build_economy_evaluator.gd
-    - tests/integration/test_build_economy_p0.gd
-    - tools/run_build_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-BUILD-001/results.json
+    - presentation/visual/animation_clip_spec.gd
+    - presentation/visual/entity_visual_profile.gd
+    - presentation/visual/vfx_profile.gd
+    - presentation/visual/vfx_manager.gd
+    - presentation/visual/visual_preview.gd
+    - presentation/visual/VisualPreview.tscn
+    - tests/visual/test_visual_p0.gd
+    - tools/run_visual_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-VISUAL-001/results.json
+    - test_reports/latest/test_report.md
+    - test_reports/latest/results.json
   tests:
-    run_id: RUN-20260715-BUILD-TASK-P0-BUILD-001
-    report_path: test_reports/2026-07-15/TASK-P0-BUILD-001/test_report.md
-    suites_requested: [SUITE-BUILD-ECONOMY-P0, SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
-    suites_executed: [SUITE-BUILD-ECONOMY-P0, SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
-    passed:
-      - TEST-BUILD-WEAPON-001
-      - TEST-BUILD-RELIC-002
-      - TEST-BUILD-PATTERN-003
-      - TEST-ECONOMY-SIM-004
-      - TEST-BUILD-LOOP-005
-      - TEST-BOSS-DATA-001
-      - TEST-BOSS-SCENE-002
-      - TEST-BOSS-PHASE-003
-      - TEST-BOSS-DEFEAT-SETTLEMENT-004
-      - TEST-BOSS-RUNTIME-ENTRY-005
-      - TEST-DUNGEON-DATA-001
-      - TEST-DUNGEON-CONNECTIVITY-002
-      - TEST-DUNGEON-DETERMINISM-003
-      - TEST-DUNGEON-RNG-ISOLATION-004
-      - TEST-DUNGEON-RUNTIME-ENTRY-005
-      - TEST-ROOM-DATA-001
-      - TEST-ROOM-SCENE-002
-      - TEST-ROOM-LOCK-003
-      - TEST-ROOM-SPAWN-CLEAR-004
-      - TEST-ROOM-COMBAT-SMOKE-005
-      - TEST-ENEMY-DATA-001
-      - TEST-ENEMY-COMPONENT-002
-      - TEST-ENEMY-HURT-DEATH-004
-      - TEST-ENEMY-DROP-005
-      - TEST-ENEMY-AI-003
-      - TEST-COMBAT-ATTACKDATA-001
-      - TEST-COMBAT-HITBOX-002
-      - TEST-COMBAT-FEEDBACK-005
-      - TEST-COMBAT-DAMAGE-003
-      - TEST-COMBAT-HURT-DODGE-004
-      - TEST-DATA-SCHEMA-001
-      - TEST-DATA-ID-002
-      - TEST-DATA-REFERENCES-003
-      - TEST-DATA-PHASE-004
-      - TEST-DATA-REGISTRY-005
-      - TEST-BUILD-BOOTSTRAP-006
-    failed: []
-    blocked: []
-    skipped: []
-    not_run: []
+    run_id: RUN-20260715-VISUAL-TASK-P0-VISUAL-001
+    report_path: test_reports/2026-07-15/TASK-P0-VISUAL-001/test_report.md
+    suites_requested: [SUITE-VISUAL-P0, build_boss_dungeon_room_enemy_combat_bootstrap_regression]
+    suites_executed: [SUITE-VISUAL-P0, SUITE-BUILD-ECONOMY-P0, SUITE-BOSS-P0, SUITE-DUNGEON-SEED, SUITE-ENEMY-ROOM, SUITE-ENEMY-COMPONENT-P0, SUITE-ENEMY-AI-P0, SUITE-COMBAT-CORE, SUITE-DATA-STATIC, SUITE-P0-BOOTSTRAP]
+    passed: 40
+    failed: 0
+    blocked: 0
+    skipped: 0
+    not_run: 0
   new_risks:
-    - GitHub PR creation unavailable because gh CLI is not installed.
-    - GitHub connector did not list lfg357 repositories during audit.
-    - User-level Skill validator quick_validate.py is blocked by missing PyYAML; custom helper scripts passed.
-    - Build/economy implementation is a P0 skeleton only; final inventory UI, drag/drop five-element plate, shop UI, altar UI, reward choice UI, save/session economy, final icons, and full player-driven reward choices are not claimed.
+    - Visuals are code-drawn placeholders only; final art production and human visual QA remain later work.
+    - No exported runtime build exists yet; F5/editor play remains the current manual verification path.
   blockers: []
-  next_task_id: TASK-P0-VISUAL-001
-  resume_instructions: 读取AGENTS、CURRENT、主设计视觉Profile/Preview/VFX相关章节、美术Prompt P0占位/验收要求和TESTING中的SUITE-VISUAL-P0要求后，执行TASK-P0-VISUAL-001；不得把未验收AI图或概念图声明为正式资产
+  next_task_id: TASK-P0-QA-001
+  resume_instructions: Read AGENTS.md, CURRENT.md, TESTING.md P0 gate requirements, production_registry.json, and all latest task reports before executing TASK-P0-QA-001. Do not implement new gameplay or final art during QA unless CURRENT.md is explicitly updated by a separate task.
 ```
 
 ## 9. 新会话恢复协议

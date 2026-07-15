@@ -1,11 +1,12 @@
 ﻿{
-    "test_run_id":  "RUN-20260715-DUNGEON-TASK-P0-DUNGEON-001",
-    "task_id":  "TASK-P0-DUNGEON-001",
+    "test_run_id":  "RUN-20260715-BOSS-TASK-P0-BOSS-001",
+    "task_id":  "TASK-P0-BOSS-001",
     "spec_set_version":  "6.0",
     "git_commit":  null,
     "build_id":  null,
     "data_snapshot":  "data/registry/data_registry.json",
     "suites_requested":  [
+                             "SUITE-BOSS-P0",
                              "SUITE-DUNGEON-SEED",
                              "SUITE-ENEMY-ROOM",
                              "SUITE-ENEMY-COMPONENT-P0",
@@ -15,6 +16,7 @@
                              "SUITE-P0-BOOTSTRAP"
                          ],
     "suites_executed":  [
+                            "SUITE-BOSS-P0",
                             "SUITE-DUNGEON-SEED",
                             "SUITE-ENEMY-ROOM",
                             "SUITE-ENEMY-COMPONENT-P0",
@@ -23,8 +25,8 @@
                             "SUITE-DATA-STATIC",
                             "SUITE-P0-BOOTSTRAP"
                         ],
-    "tests_total":  26,
-    "passed":  26,
+    "tests_total":  31,
+    "passed":  31,
     "failed":  0,
     "blocked":  0,
     "skipped":  0,
@@ -34,9 +36,14 @@
                         "os":  "Microsoft Windows NT 10.0.26200.0",
                         "godot_exe":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe"
                     },
-    "report_path":  "test_reports/2026-07-15/TASK-P0-DUNGEON-001/test_report.md",
+    "report_path":  "test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md",
     "conclusion":  "PASS",
     "passed_ids":  [
+                       "TEST-BOSS-DATA-001",
+                       "TEST-BOSS-SCENE-002",
+                       "TEST-BOSS-PHASE-003",
+                       "TEST-BOSS-DEFEAT-SETTLEMENT-004",
+                       "TEST-BOSS-RUNTIME-ENTRY-005",
                        "TEST-DUNGEON-DATA-001",
                        "TEST-DUNGEON-CONNECTIVITY-002",
                        "TEST-DUNGEON-DETERMINISM-003",
@@ -62,7 +69,7 @@
                        "TEST-DATA-REFERENCES-003",
                        "TEST-DATA-PHASE-004",
                        "TEST-DATA-REGISTRY-005",
-                       "TEST-DUNGEON-BOOTSTRAP-006"
+                       "TEST-BOSS-BOOTSTRAP-006"
                    ],
     "failed_ids":  [
 

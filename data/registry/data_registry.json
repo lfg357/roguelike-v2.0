@@ -41,7 +41,7 @@
       "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
       "registry_version": "0.1.0",
       "current_enabled_phase": "P0",
-      "record_count": 10,
+      "record_count": 11,
       "content_pool_ids": [],
       "requires_data_ids": []
     },
@@ -686,6 +686,87 @@
       "requires_data_ids": [
         "room_p0_single_combat_001"
       ],
+      "content_pool_ids": []
+    },
+    {
+      "id": "boss_jinjia_general_p0",
+      "schema": "EnemyData",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-BOSS-P0-001"
+      ],
+      "design_sections": [
+        "main_spec:15.1",
+        "main_spec:20.8",
+        "main_spec:21.1",
+        "main_spec:F.1.10",
+        "data_spec:11.5",
+        "data_spec:11.6",
+        "data_spec:13.1"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_boss_body",
+        "placeholder_boss_arena",
+        "placeholder_stage_clear_panel"
+      ],
+      "code_modules": [
+        "res://gameplay/bosses/tutorial_boss_controller.gd",
+        "res://gameplay/bosses/TutorialBossRoom.tscn",
+        "res://gameplay/dungeon/dungeon_runtime.gd"
+      ],
+      "test_ids": [
+        "TEST-BOSS-DATA-001",
+        "TEST-BOSS-SCENE-002",
+        "TEST-BOSS-PHASE-003",
+        "TEST-BOSS-DEFEAT-SETTLEMENT-004",
+        "TEST-BOSS-RUNTIME-ENTRY-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 tutorial Boss skeleton only; placeholder phase state, readable warning shape, and settlement panel are claimed, but full skill AI, rewards economy, final art, audio, and save/session flow are deferred.",
+      "display_name": "金甲将军",
+      "tier": "Boss",
+      "region": 1,
+      "floor": 1,
+      "element": "metal",
+      "ai_type": "boss_phase_skeleton",
+      "max_hp": 650,
+      "shield_hp": 150,
+      "attack": 24,
+      "attack_min": 18,
+      "attack_max": 28,
+      "armor": 20,
+      "move_speed": 150,
+      "poise": 450,
+      "status_resist": 0.7,
+      "knockback_resist": 0.8,
+      "phase_thresholds": [
+        0.5
+      ],
+      "phase_scripts": [
+        "slash_a",
+        "slash_a",
+        "sweep_b",
+        "slash_a",
+        "charge_c"
+      ],
+      "telegraph_min": 0.8,
+      "ultimate_telegraph_min": 1.2,
+      "stone_drop": 80,
+      "stone_drop_min": 75,
+      "stone_drop_max": 90,
+      "guaranteed_reward_tier": "PURPLE",
+      "relic_drop_table": [],
+      "threat_cost": 450,
+      "visual_profile_id": "placeholder_boss_body",
+      "death_vfx_id": "placeholder_boss_death",
+      "requires_data_ids": [],
       "content_pool_ids": []
     }
   ]

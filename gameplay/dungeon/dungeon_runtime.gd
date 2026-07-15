@@ -3,6 +3,7 @@ class_name DungeonRuntime
 
 const DungeonGeneratorScript := preload("res://gameplay/dungeon/dungeon_generator.gd")
 const CombatRoomScene := preload("res://gameplay/rooms/SingleCombatRoom.tscn")
+const BossRoomScene := preload("res://gameplay/bosses/TutorialBossRoom.tscn")
 
 const CELL_SIZE := Vector2(72, 56)
 const MAP_ORIGIN := Vector2(-160, -220)
@@ -109,6 +110,10 @@ func _refresh_room() -> void:
 		room_layer.add_child(active_room)
 		active_room.position = Vector2(240, 40)
 		active_room.enter_room()
+	elif node["type"] == "BOSS":
+		active_room = BossRoomScene.instantiate()
+		room_layer.add_child(active_room)
+		active_room.position = Vector2(240, 40)
 	else:
 		active_room = _make_placeholder_room(node["type"])
 		room_layer.add_child(active_room)

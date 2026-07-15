@@ -1,11 +1,12 @@
-﻿# Dungeon Seed Test Report
+﻿# P0 Boss Test Report
 
-test_run_id: RUN-20260715-DUNGEON-TASK-P0-DUNGEON-001
-task_id: TASK-P0-DUNGEON-001
+test_run_id: RUN-20260715-BOSS-TASK-P0-BOSS-001
+task_id: TASK-P0-BOSS-001
 conclusion: PASS
 
 ## Requested
 
+- SUITE-BOSS-P0
 - SUITE-DUNGEON-SEED
 - SUITE-ENEMY-ROOM
 - SUITE-ENEMY-COMPONENT-P0
@@ -16,6 +17,7 @@ conclusion: PASS
 
 ## Executed
 
+- SUITE-BOSS-P0
 - SUITE-DUNGEON-SEED
 - SUITE-ENEMY-ROOM
 - SUITE-ENEMY-COMPONENT-P0
@@ -26,6 +28,11 @@ conclusion: PASS
 
 ## Passed
 
+- TEST-BOSS-DATA-001
+- TEST-BOSS-SCENE-002
+- TEST-BOSS-PHASE-003
+- TEST-BOSS-DEFEAT-SETTLEMENT-004
+- TEST-BOSS-RUNTIME-ENTRY-005
 - TEST-DUNGEON-DATA-001
 - TEST-DUNGEON-CONNECTIVITY-002
 - TEST-DUNGEON-DETERMINISM-003
@@ -51,7 +58,7 @@ conclusion: PASS
 - TEST-DATA-REFERENCES-003
 - TEST-DATA-PHASE-004
 - TEST-DATA-REGISTRY-005
-- TEST-DUNGEON-BOOTSTRAP-006
+- TEST-BOSS-BOOTSTRAP-006
 
 
 ## Failed
@@ -70,19 +77,7 @@ conclusion: PASS
 
 
 
-## Logs
-
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\dungeon_seed.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_room_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\enemy_component_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\enemy_ai_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_attack_data_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_damage_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\combat_controller_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\data_static_regression.log
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DUNGEON-001\logs\bootstrap_regression.log
-
 ## Risks
 
-- Dungeon is a P0 skeleton: deterministic graph, visible debug map, room transition API, and Boss entrance placeholder only.
-- Boss battle, rewards, economy, save/session, formal minimap UI, and final art are not claimed.
+- Boss is a P0 skeleton: phase state, readable placeholder telegraph, forced defeat test path, and settlement panel only.
+- Full skill AI, player-driven Boss combat, reward choice economy, save/session flow, final art, audio, and P1/P2 Bosses are not claimed.

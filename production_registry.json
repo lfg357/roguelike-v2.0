@@ -278,6 +278,49 @@
       "acceptance": "5x6 seeded dungeon skeleton, START to BOSS connectivity, same-seed hash determinism, cosmetic RNG isolation, visible runtime entry, and required regressions pass.",
       "last_updated": "2026-07-15",
       "notes": "P0 dungeon skeleton only; Boss entrance is a placeholder and no Boss battle, rewards, economy, save/session flow, final minimap UI, or formal art is claimed. Report: test_reports/2026-07-15/TASK-P0-DUNGEON-001/test_report.md"
+    },
+    {
+      "requirement_id": "REQ-BOSS-P0-001",
+      "task_id": "TASK-P0-BOSS-001",
+      "phase": "P0",
+      "system": "boss",
+      "title": "Tutorial Boss phase and settlement skeleton",
+      "design_section": "main_spec:15.1,20.8,21.1,F.1.10; data_spec:11.5,11.6,13.1",
+      "data_ids": [
+        "boss_jinjia_general_p0"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [
+        "placeholder_boss_body",
+        "placeholder_boss_arena",
+        "placeholder_stage_clear_panel"
+      ],
+      "code_modules": [
+        "res://gameplay/bosses/tutorial_boss_controller.gd",
+        "res://gameplay/bosses/TutorialBossRoom.tscn",
+        "res://gameplay/dungeon/dungeon_runtime.gd",
+        "res://data/registry/data_registry.json"
+      ],
+      "scene_paths": [
+        "res://gameplay/bosses/TutorialBossRoom.tscn",
+        "res://content/bootstrap/Main.tscn"
+      ],
+      "test_ids": [
+        "TEST-BOSS-DATA-001",
+        "TEST-BOSS-SCENE-002",
+        "TEST-BOSS-PHASE-003",
+        "TEST-BOSS-DEFEAT-SETTLEMENT-004",
+        "TEST-BOSS-RUNTIME-ENTRY-005",
+        "TEST-BOSS-BOOTSTRAP-006"
+      ],
+      "dependencies": [
+        "TASK-P0-DUNGEON-001"
+      ],
+      "status": "LOCKED",
+      "owner": "codex",
+      "acceptance": "Tutorial Boss data, scene, phase transition, defeat-triggered settlement placeholder, dungeon Boss runtime entry, and required regressions pass.",
+      "last_updated": "2026-07-15",
+      "notes": "P0 Boss skeleton only; no final skill AI, reward choice economy, save/session flow, final art, audio, or P1/P2 Boss content claimed. Report: test_reports/2026-07-15/TASK-P0-BOSS-001/test_report.md"
     }
   ]
 }

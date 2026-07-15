@@ -18,11 +18,11 @@ spec_set:
   data: "《仙途·墨渊》游戏数据设计规格 v2.1.md"
   art: "《仙途·墨渊》美术资源Prompts清单 v2.1.md"
   testing: "TESTING.md"
-project_state: BOOTSTRAPPED
+project_state: DATA_READY
 current_phase: P0
-current_subphase: P0_DATA_READY_TO_START
-phase_gate: BOOTSTRAP_PASSED
-current_task_id: TASK-P0-DATA-001
+current_subphase: P0_PLAYER_READY_TO_START
+phase_gate: DATA_STATIC_PASSED
+current_task_id: TASK-P0-PLAYER-001
 current_enabled_phase: P0
 future_content_enabled: false
 runtime_build_exists: false
@@ -60,19 +60,19 @@ save_compatibility_required: false
 ## 3. 当前唯一任务
 
 ```yaml
-task_id: TASK-P0-BOOTSTRAP-001
-objective: 从空目录建立可启动、可测试、可继续扩展的Godot 4.7工程骨架
+task_id: TASK-P0-PLAYER-001
+objective: 实现燕无归占位角色、移动、朝向和状态机骨架
 requirement_ids:
-  - REQ-FOUNDATION-PROJECT-001
+  - REQ-PLAYER-YAN-001
 allowed_scope:
-  - create_project_godot
-  - create_directory_structure
-  - create_boot_scene
-  - create_minimal_main_scene
-  - create_core_registry_skeleton
-  - create_production_registry
-  - create_test_scaffold
-  - create_test_report_directory
+  - create_placeholder_player_scene
+  - create_player_movement_component
+  - create_player_facing_logic
+  - create_player_state_machine_skeleton
+  - create_player_component_tests
+  - create_player_movement_tests
+  - run_bootstrap_regression
+  - update_production_registry
   - update_current
 forbidden_scope:
   - implement_full_combat
@@ -81,36 +81,20 @@ forbidden_scope:
   - invent_unregistered_gameplay_values
   - mark_unrun_tests_as_passed
 required_outputs:
-  - project.godot
-  - res://core/boot/
-  - res://core/registry/
-  - res://data/schemas/
-  - res://gameplay/
-  - res://presentation/
-  - res://content/
-  - res://tools/
-  - res://tests/
-  - production_registry.json
-  - tests/smoke/test_project_boot.gd
-  - test_reports/latest/
+  - res://gameplay/characters/
+  - res://tests/component/
+  - player component/movement/startup regression report paths to be determined by TASK-P0-PLAYER-001 contract
 required_test_suites:
-  - SUITE-DOC-CONSISTENCY
-  - SUITE-P0-BOOTSTRAP
+  - player_component_tests
+  - player_movement_tests
+  - startup_regression
 required_test_ids:
-  - TEST-BOOT-PROJECT-001
-  - TEST-BOOT-MAIN-002
-  - TEST-BOOT-EXIT-003
-  - TEST-BOOT-REGISTRY-004
-  - TEST-BOOT-PATHS-005
+  - TO_BE_DECLARED_BY_TASK_P0_PLAYER_001_CONTRACT
 acceptance:
-  - Godot项目可无错误打开
-  - 最小主场景可启动和退出
-  - 目录与依赖方向符合主设计§0.7
-  - production_registry包含本任务和后续P0任务占位记录
-  - `SUITE-DOC-CONSISTENCY`与`SUITE-P0-BOOTSTRAP`被实际执行并生成报告
-  - 冒烟测试只是Bootstrap套件的一部分，不代替目录、Registry和文档一致性检查
-  - CURRENT.md更新为工程实际状态，并记录`last_test_results.report_path`
-rollback: 删除本任务新增的工程文件即可恢复空目录；六份活动Markdown不得删除
+  - 下一轮必须先读取玩家相关主设计/数据规格/TESTING章节并声明完整合同
+  - 不得在未声明合同前实现战斗、敌人、迷宫、P1或P2内容
+  - 必须实际运行玩家组件/移动/启动回归测试并保存报告
+rollback: 下一轮任务尚未开始；无需回滚本轮Data成果
 ```
 
 ## 4. 从零开发任务队列
@@ -140,10 +124,15 @@ completed:
       - REQ-FOUNDATION-PROJECT-001
     summary: 创建Godot 4.7工程骨架、启动场景、核心注册表骨架、生产注册表、测试骨架和Bootstrap测试报告
     completed_at: 2026-07-15
+  - task_id: TASK-P0-DATA-001
+    requirement_ids:
+      - REQ-DATA-REGISTRY-001
+    summary: 创建通用数据Schema、P0数据Registry清单、DataRegistry加载/校验器和SUITE-DATA-STATIC测试报告
+    completed_at: 2026-07-15
 partial: []
 blocked: []
 next_tasks:
-  - task_id: TASK-P0-DATA-001
+  - task_id: TASK-P0-PLAYER-001
     status: NEXT
     note: 仅登记下一任务；本轮不得自动执行
 do_not_touch:
@@ -190,41 +179,48 @@ handoff
 
 ```yaml
 last_test_results:
-  run_id: RUN-20260715-BOOTSTRAP-TASK-P0-BOOTSTRAP-001
-  report_path: test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
+  run_id: RUN-20260715-DATA-TASK-P0-DATA-001
+  report_path: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
   suites_requested:
-    - SUITE-DOC-CONSISTENCY
-    - SUITE-P0-BOOTSTRAP
+    - SUITE-DATA-STATIC
   suites_executed:
-    - SUITE-DOC-CONSISTENCY
-    - SUITE-P0-BOOTSTRAP
-  passed: 6
+    - SUITE-DATA-STATIC
+  passed: 5
   failed: 0
   blocked: 0
   skipped: 0
   not_run: 0
   conclusion: PASS
-last_test_report_path: test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
+last_test_report_path: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
 last_changed_files:
-  - project.godot
   - production_registry.json
-  - core/boot/boot_manager.gd
-  - core/registry/project_registry.gd
-  - content/bootstrap/Main.tscn
-  - content/bootstrap/main.gd
+  - core/registry/data_registry.gd
   - data/schemas/data_record_header.schema.json
-  - presentation/ui/icon_placeholder.svg
-  - tests/smoke/test_project_boot.gd
-  - tests/smoke_test.gd
-  - tools/run_bootstrap_tests.ps1
-  - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
-  - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/results.json
-last_known_good_build: NOT_EXPORTED; Godot 4.7 headless bootstrap smoke passed on 2026-07-15
+  - data/schemas/data_registry_manifest.schema.json
+  - data/registry/data_registry.json
+  - tests/data/test_data_static.gd
+  - tools/run_data_static_tests.ps1
+  - test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
+  - test_reports/2026-07-15/TASK-P0-DATA-001/results.json
+last_known_good_build: NOT_EXPORTED; Godot 4.7 headless data static tests passed on 2026-07-15
 known_issues:
   - gh CLI is not installed; GitHub PR creation via gh is unavailable in this environment.
   - No exported runtime build exists yet.
+  - GitHub connector tools are installed, but listing owner lfg357 returned no repositories in this session.
+  - skill-creator quick_validate.py could not run because PyYAML is not installed in the bundled Python environment.
 technical_debt:
   - Bootstrap test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
+  - Data static test runner uses a fixed run id for this initial task; future test tooling should add timestamp granularity.
+tooling:
+  user_skill:
+    name: xiantu-task-executor
+    path: C:\Users\AdminLFG\.agents\skills\xiantu-task-executor
+    status: CREATED_USER_LEVEL
+    validation:
+      - verify_spec_set.py: PASS
+      - scan_project_state.py: PASS
+      - validate_registry.py: PASS
+      - quick_validate.py: BLOCKED_MISSING_PYYAML
 ```
 
 文档生成或修改本身不等于工程测试通过；首次开发AI应先执行文档一致性检查，再创建工程并执行Bootstrap套件。
@@ -234,44 +230,41 @@ technical_debt:
 ```yaml
 handoff:
   timestamp: 2026-07-15
-  task_id: TASK-P0-BOOTSTRAP-001
+  task_id: TASK-P0-DATA-001
   result: PASS
-  summary: Bootstrap工程骨架已创建并通过文档一致性与Godot启动冒烟测试
+  summary: 通用数据Schema、P0数据Registry清单、DataRegistry加载/校验器和SUITE-DATA-STATIC报告已完成
   changed_files:
-    - project.godot
     - production_registry.json
-    - core/boot/boot_manager.gd
-    - core/registry/project_registry.gd
-    - content/bootstrap/Main.tscn
-    - content/bootstrap/main.gd
+    - core/registry/data_registry.gd
     - data/schemas/data_record_header.schema.json
-    - presentation/ui/icon_placeholder.svg
-    - tests/smoke/test_project_boot.gd
-    - tests/smoke_test.gd
-    - tools/run_bootstrap_tests.ps1
-    - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
-    - test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/results.json
+    - data/schemas/data_registry_manifest.schema.json
+    - data/registry/data_registry.json
+    - tests/data/test_data_static.gd
+    - tools/run_data_static_tests.ps1
+    - test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
+    - test_reports/2026-07-15/TASK-P0-DATA-001/results.json
   tests:
-    run_id: RUN-20260715-BOOTSTRAP-TASK-P0-BOOTSTRAP-001
-    report_path: test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md
-    suites_requested: [SUITE-DOC-CONSISTENCY, SUITE-P0-BOOTSTRAP]
-    suites_executed: [SUITE-DOC-CONSISTENCY, SUITE-P0-BOOTSTRAP]
+    run_id: RUN-20260715-DATA-TASK-P0-DATA-001
+    report_path: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md
+    suites_requested: [SUITE-DATA-STATIC]
+    suites_executed: [SUITE-DATA-STATIC]
     passed:
-      - SUITE-DOC-CONSISTENCY
-      - TEST-BOOT-PROJECT-001
-      - TEST-BOOT-MAIN-002
-      - TEST-BOOT-PATHS-005
-      - TEST-BOOT-REGISTRY-004
-      - TEST-BOOT-EXIT-003
+      - TEST-DATA-SCHEMA-001
+      - TEST-DATA-ID-002
+      - TEST-DATA-REFERENCES-003
+      - TEST-DATA-PHASE-004
+      - TEST-DATA-REGISTRY-005
     failed: []
     blocked: []
     skipped: []
     not_run: []
   new_risks:
     - GitHub PR creation unavailable because gh CLI is not installed.
+    - GitHub connector did not list lfg357 repositories during audit.
+    - User-level Skill validator quick_validate.py is blocked by missing PyYAML; custom helper scripts passed.
   blockers: []
-  next_task_id: TASK-P0-DATA-001
-  resume_instructions: 读取AGENTS、CURRENT、主设计§0、数据规格DataRecordHeader/Registry章节和TESTING中的SUITE-DATA-STATIC后，执行TASK-P0-DATA-001；不得自动启用P1/P2
+  next_task_id: TASK-P0-PLAYER-001
+  resume_instructions: 读取AGENTS、CURRENT、主设计玩家/移动相关章节、数据规格相关P0记录和TESTING中的玩家组件/移动/启动回归要求后，执行TASK-P0-PLAYER-001；不得自动启用P1/P2
 ```
 
 ## 9. 新会话恢复协议

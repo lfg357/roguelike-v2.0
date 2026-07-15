@@ -1,0 +1,49 @@
+{
+  "project_id": "xiantu_moyuan",
+  "spec_set_version": "6.0",
+  "registry_version": "0.1.0",
+  "current_enabled_phase": "P0",
+  "last_updated": "2026-07-15",
+  "records": [
+    {
+      "id": "registry_p0_data_manifest",
+      "schema": "DataRegistryManifest",
+      "schema_version": "1.0",
+      "content_version": "0.1.0",
+      "phase": "P0",
+      "enabled": true,
+      "unlock_condition_id": null,
+      "balance_status": "TESTING",
+      "requirement_ids": [
+        "REQ-DATA-REGISTRY-001"
+      ],
+      "design_sections": [
+        "data_spec:0.2",
+        "data_spec:0.4",
+        "data_spec:0.5",
+        "data_spec:16.1",
+        "data_spec:34.2"
+      ],
+      "prompt_ids": [],
+      "asset_ids": [],
+      "code_modules": [
+        "res://core/registry/data_registry.gd"
+      ],
+      "test_ids": [
+        "TEST-DATA-SCHEMA-001",
+        "TEST-DATA-ID-002",
+        "TEST-DATA-REFERENCES-003",
+        "TEST-DATA-PHASE-004",
+        "TEST-DATA-REGISTRY-005"
+      ],
+      "owner": "codex",
+      "last_updated": "2026-07-15",
+      "notes": "P0 registry manifest placeholder only; no gameplay values or content pools enabled.",
+      "registry_version": "0.1.0",
+      "current_enabled_phase": "P0",
+      "record_count": 1,
+      "content_pool_ids": [],
+      "requires_data_ids": []
+    }
+  ]
+}

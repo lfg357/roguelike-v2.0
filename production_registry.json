@@ -30,7 +30,7 @@
         "TEST-BOOT-PATHS-005"
       ],
       "dependencies": [],
-      "status": "TESTING",
+      "status": "LOCKED",
       "owner": "codex",
       "acceptance": "Godot project opens, main scene starts and exits, registry and required paths exist.",
       "last_updated": "2026-07-15",
@@ -43,22 +43,33 @@
       "system": "data",
       "title": "Data schema and registry implementation placeholder",
       "design_section": "data_spec:0.2,0.5,16",
-      "data_ids": [],
+      "data_ids": [
+        "registry_p0_data_manifest"
+      ],
       "prompt_ids": [],
       "asset_ids": [],
-      "code_modules": [],
+      "code_modules": [
+        "res://core/registry/data_registry.gd",
+        "res://data/schemas/data_record_header.schema.json",
+        "res://data/schemas/data_registry_manifest.schema.json",
+        "res://data/registry/data_registry.json"
+      ],
       "scene_paths": [],
       "test_ids": [
-        "SUITE-DATA-STATIC"
+        "TEST-DATA-SCHEMA-001",
+        "TEST-DATA-ID-002",
+        "TEST-DATA-REFERENCES-003",
+        "TEST-DATA-PHASE-004",
+        "TEST-DATA-REGISTRY-005"
       ],
       "dependencies": [
         "TASK-P0-BOOTSTRAP-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "LOCKED",
       "owner": "codex",
-      "acceptance": "Future task placeholder only.",
+      "acceptance": "DataRecordHeader schema, P0 data registry manifest, registry loader, ID/reference/phase validation, and SUITE-DATA-STATIC report exist.",
       "last_updated": "2026-07-15",
-      "notes": "Do not implement until CURRENT.md makes this the active task."
+      "notes": "P0 data registry contains only registry_p0_data_manifest; no gameplay values, content pools, P1, or P2 runtime data enabled. Report: test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md"
     }
   ]
 }

@@ -1,27 +1,24 @@
-﻿# Bootstrap Test Report
+﻿# Data Static Test Report
 
-test_run_id: RUN-20260715-BOOTSTRAP-TASK-P0-BOOTSTRAP-001
-task_id: TASK-P0-BOOTSTRAP-001
+test_run_id: RUN-20260715-DATA-TASK-P0-DATA-001
+task_id: TASK-P0-DATA-001
 conclusion: PASS
 
 ## Requested
 
-- SUITE-DOC-CONSISTENCY
-- SUITE-P0-BOOTSTRAP
+- SUITE-DATA-STATIC
 
 ## Executed
 
-- SUITE-DOC-CONSISTENCY
-- SUITE-P0-BOOTSTRAP
+- SUITE-DATA-STATIC
 
 ## Passed
 
-- SUITE-DOC-CONSISTENCY
-- TEST-BOOT-PROJECT-001
-- TEST-BOOT-MAIN-002
-- TEST-BOOT-PATHS-005
-- TEST-BOOT-REGISTRY-004
-- TEST-BOOT-EXIT-003
+- TEST-DATA-SCHEMA-001
+- TEST-DATA-ID-002
+- TEST-DATA-REFERENCES-003
+- TEST-DATA-PHASE-004
+- TEST-DATA-REGISTRY-005
 
 
 ## Failed
@@ -42,9 +39,9 @@ conclusion: PASS
 
 ## Logs
 
-- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-BOOTSTRAP-001\logs\godot_smoke.log
+- D:\gpt-projects\roguelike-v2.0\test_reports\2026-07-15\TASK-P0-DATA-001\logs\godot_data_static.log
 
 ## Risks
 
-- No final art, gameplay systems, P1, or P2 runtime content was created.
-- GitHub push requires a git repository and remote access outside this test suite.
+- Data registry contains only the P0 manifest placeholder required for TASK-P0-DATA-001.
+- No gameplay values, content pools, P1, or P2 runtime data were enabled.

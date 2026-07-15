@@ -1,37 +1,35 @@
 ﻿{
-    "test_run_id":  "RUN-20260715-BOOTSTRAP-TASK-P0-BOOTSTRAP-001",
-    "task_id":  "TASK-P0-BOOTSTRAP-001",
+    "test_run_id":  "RUN-20260715-DATA-TASK-P0-DATA-001",
+    "task_id":  "TASK-P0-DATA-001",
     "spec_set_version":  "6.0",
     "git_commit":  null,
     "build_id":  null,
-    "data_snapshot":  null,
+    "data_snapshot":  "data/registry/data_registry.json",
     "suites_requested":  [
-                             "SUITE-DOC-CONSISTENCY",
-                             "SUITE-P0-BOOTSTRAP"
+                             "SUITE-DATA-STATIC"
                          ],
     "suites_executed":  [
-                            "SUITE-DOC-CONSISTENCY",
-                            "SUITE-P0-BOOTSTRAP"
+                            "SUITE-DATA-STATIC"
                         ],
-    "tests_total":  6,
-    "passed":  6,
+    "tests_total":  5,
+    "passed":  5,
     "failed":  0,
     "blocked":  0,
     "skipped":  0,
+    "not_run":  0,
     "duration_seconds":  0,
     "environment":  {
                         "os":  "Microsoft Windows NT 10.0.26200.0",
                         "godot_exe":  "C:\\Users\\AdminLFG\\AppData\\Local\\Programs\\Godot\\Godot_v4.7-stable_win64_console.exe"
                     },
-    "report_path":  "test_reports/2026-07-15/TASK-P0-BOOTSTRAP-001/test_report.md",
+    "report_path":  "test_reports/2026-07-15/TASK-P0-DATA-001/test_report.md",
     "conclusion":  "PASS",
     "passed_ids":  [
-                       "SUITE-DOC-CONSISTENCY",
-                       "TEST-BOOT-PROJECT-001",
-                       "TEST-BOOT-MAIN-002",
-                       "TEST-BOOT-PATHS-005",
-                       "TEST-BOOT-REGISTRY-004",
-                       "TEST-BOOT-EXIT-003"
+                       "TEST-DATA-SCHEMA-001",
+                       "TEST-DATA-ID-002",
+                       "TEST-DATA-REFERENCES-003",
+                       "TEST-DATA-PHASE-004",
+                       "TEST-DATA-REGISTRY-005"
                    ],
     "failed_ids":  [
 
